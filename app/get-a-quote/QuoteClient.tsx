@@ -123,8 +123,8 @@ export default function QuoteClient() {
   };
 
   const generateWhatsAppLink = () => {
-    const text = `Hi Peekabooth\n\nI'd like a quote for:\nEvent: ${currentEvent?.name}\nCity: ${cities.find(c => c.id === city)?.name}\nBooth: ${currentBooth?.name}\nHours: ${hours}\nAdd-ons: ${addons.length > 0 ? addons.map(a => addonsList.find(x => x.id === a)?.name).join(", ") : "None"}\nVenue: ${details.venue}\nDate: ${details.date}\n\nEstimated Budget: PKR ${formatPKR(estimatedTotal)}\n\nMy name is ${details.firstName} ${details.lastName}. Please contact me with more details!`;
-    return `https://wa.me/923260760786?text=${encodeURIComponent(text)}`;
+    const text = "Hi Peekabooth\n\nI'd like a quote for:\nEvent: " + (currentEvent?.name || "") + "\nCity: " + (cities.find(c => c.id === city)?.name || "") + "\nBooth: " + (currentBooth?.name || "") + "\nHours: " + hours + "\nAdd-ons: " + (addons.length > 0 ? addons.map(a => addonsList.find(x => x.id === a)?.name).join(", ") : "None") + "\nVenue: " + details.venue + "\nDate: " + details.date + "\n\nEstimated Budget: PKR " + formatPKR(estimatedTotal) + "\n\nMy name is " + details.firstName + " " + details.lastName + ". Please contact me with more details!";
+    return "https://wa.me/923260760786?text=" + encodeURIComponent(text);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -153,9 +153,11 @@ export default function QuoteClient() {
     }
   };
 
+  const wrapperClass = "min-h-screen text-white selection:bg-brand-neon/30 pt-28 pb-32 transition-colors duration-1000 bg-gradient-to-br " + (currentEvent?.theme || "from-[#0a0a0a] via-black to-[#050505]");
+
   return (
-    <div className={`min-h-screen text-white selection:bg-brand-neon/30 pt-28 pb-32 transition-colors duration-1000 bg-gradient-to-br ${currentEvent?.theme || "from-[#0a0a0a] via-black to-[#050505]"}`}>
-      <div className="fixed inset-0 z-0 pointer-events-none opacity-[0.03]" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")", backgroundSize: "128px" }} />
+    <div className={wrapperClass}>
+      <div className="fixed inset-0 z-0 pointer-events-none opacity-[0.03]" style={{ backgroundImage: "url('data:image/svg+xml,%3Csvg viewBox=%270 0 256 256%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.9%27 numOctaves=%274%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E')", backgroundSize: "128px" }} />
       <div className="container mx-auto px-6 max-w-7xl relative z-10">
         <div className="text-center mb-16">
           <motion.h1 initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
@@ -170,13 +172,13 @@ export default function QuoteClient() {
         <div className="w-full lg:w-2/3">
           <div className="mb-10 flex items-center justify-between relative">
             <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-white/10 rounded-full z-0" />
-            <motion.div className="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-brand-neon rounded-full z-0" initial={{ width: "0%" }} animate={{ width: `${((step - 1) / 3) * 100}%` }} transition={{ duration: 0.5, ease: "easeInOut" }} />
+            <motion.div className="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-brand-neon rounded-full z-0" initial={{ width: "0%" }} animate={{ width: String(((step - 1) / 3) * 100) + "%" }} transition={{ duration: 0.5, ease: "easeInOut" }} />
             {steps.map((s) => (
               <div key={s.id} className="relative z-10 flex flex-col items-center gap-2">
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-500 ${step >= s.id ? "bg-brand-neon text-white shadow-[0_0_15px_rgba(247,54,168,0.5)]" : "bg-[#111] border border-white/20 text-white/50"}`}>
+                <div className={"w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-500 " + (step >= s.id ? "bg-brand-neon text-white shadow-[0_0_15px_rgba(247,54,168,0.5)]" : "bg-[#111] border border-white/20 text-white/50")}>
                   {step > s.id ? <Check className="w-4 h-4" /> : s.id}
                 </div>
-                <span className={`absolute top-10 text-[10px] tracking-widest uppercase whitespace-nowrap transition-colors ${step >= s.id ? "text-brand-neon font-bold" : "text-white/30"}`}>{s.title}</span>
+                <span className={"absolute top-10 text-[10px] tracking-widest uppercase whitespace-nowrap transition-colors " + (step >= s.id ? "text-brand-neon font-bold" : "text-white/30")}>{s.title}</span>
               </div>
             ))}
           </div>
@@ -192,7 +194,7 @@ export default function QuoteClient() {
                     <h3 className="text-sm font-bold tracking-widest uppercase text-brand-neon mb-4 flex items-center gap-2"><MapPin className="w-4 h-4" /> Select City</h3>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                       {cities.map(c => (
-                        <button key={c.id} onClick={() => setCity(c.id)} className={`py-3 px-2 rounded-xl text-sm font-bold transition-all border ${city === c.id ? "bg-brand-neon border-brand-neon text-white shadow-[0_0_20px_rgba(247,54,168,0.4)]" : "bg-[#111] border-white/10 text-white/60 hover:bg-white/5 hover:border-white/30"}`}>
+                        <button key={c.id} onClick={() => setCity(c.id)} className={"py-3 px-2 rounded-xl text-sm font-bold transition-all border " + (city === c.id ? "bg-brand-neon border-brand-neon text-white shadow-[0_0_20px_rgba(247,54,168,0.4)]" : "bg-[#111] border-white/10 text-white/60 hover:bg-white/5 hover:border-white/30")}>
                           {c.name}
                         </button>
                       ))}
@@ -202,7 +204,7 @@ export default function QuoteClient() {
                     <h3 className="text-sm font-bold tracking-widest uppercase text-brand-neon mb-4">Event Type</h3>
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                       {eventTypes.map(ev => (
-                        <motion.div key={ev.id} whileHover={{ scale: 1.03, y: -5 }} whileTap={{ scale: 0.98 }} onClick={() => { setEventType(ev.id); }} className={`cursor-pointer rounded-2xl p-6 border-2 transition-all duration-300 flex flex-col items-center justify-center text-center gap-3 ${eventType === ev.id ? "border-brand-neon bg-brand-neon/10 shadow-[0_0_30px_rgba(247,54,168,0.3)]" : "border-white/5 bg-white/5 hover:border-white/20 hover:bg-white/10"}`}>
+                        <motion.div key={ev.id} whileHover={{ scale: 1.03, y: -5 }} whileTap={{ scale: 0.98 }} onClick={() => { setEventType(ev.id); }} className={"cursor-pointer rounded-2xl p-6 border-2 transition-all duration-300 flex flex-col items-center justify-center text-center gap-3 " + (eventType === ev.id ? "border-brand-neon bg-brand-neon/10 shadow-[0_0_30px_rgba(247,54,168,0.3)]" : "border-white/5 bg-white/5 hover:border-white/20 hover:bg-white/10")}>
                           <span className="text-4xl drop-shadow-lg">{ev.icon}</span>
                           <span className="font-bold tracking-wide">{ev.name}</span>
                         </motion.div>
@@ -229,9 +231,9 @@ export default function QuoteClient() {
                     {booths.map(booth => {
                       const basePrice = booth.prices[city as keyof typeof booth.prices] || booth.prices.LHE;
                       return (
-                        <div key={booth.id} onClick={() => setSelectedBooth(booth.id)} className={`relative aspect-[4/3] rounded-3xl overflow-hidden cursor-pointer group transition-all duration-500 transform ${selectedBooth === booth.id ? "ring-2 ring-brand-neon ring-offset-4 ring-offset-black scale-[1.02]" : "hover:scale-[1.02]"}`}>
+                        <div key={booth.id} onClick={() => setSelectedBooth(booth.id)} className={"relative aspect-[4/3] rounded-3xl overflow-hidden cursor-pointer group transition-all duration-500 transform " + (selectedBooth === booth.id ? "ring-2 ring-brand-neon ring-offset-4 ring-offset-black scale-[1.02]" : "hover:scale-[1.02]")}>
                           <Image src={booth.img} alt={booth.name} fill className="object-cover opacity-50 group-hover:opacity-70 transition-opacity duration-500" />
-                          <div className={`absolute inset-0 bg-gradient-to-t transition-colors duration-500 ${selectedBooth === booth.id ? "from-brand-neon/90 via-black/40 to-transparent" : "from-black/90 via-black/40 to-transparent group-hover:from-brand-neon/60"}`} />
+                          <div className={"absolute inset-0 bg-gradient-to-t transition-colors duration-500 " + (selectedBooth === booth.id ? "from-brand-neon/90 via-black/40 to-transparent" : "from-black/90 via-black/40 to-transparent group-hover:from-brand-neon/60")} />
                           <div className="absolute top-4 left-4 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10">
                             <span className="text-xs font-bold text-white uppercase tracking-wider">Base: PKR {formatPKR(basePrice)}</span>
                           </div>
@@ -285,10 +287,10 @@ export default function QuoteClient() {
                       {addonsList.map(addon => {
                         const isSelected = addons.includes(addon.id);
                         return (
-                          <div key={addon.id} onClick={() => toggleAddon(addon.id)} className={`cursor-pointer rounded-xl p-4 border transition-all duration-300 flex flex-col items-center justify-center text-center gap-2 group ${isSelected ? "border-brand-neon bg-brand-neon/10 shadow-[0_0_15px_rgba(247,54,168,0.2)]" : "border-white/10 bg-[#111] hover:bg-white/5 hover:border-white/30"}`}>
+                          <div key={addon.id} onClick={() => toggleAddon(addon.id)} className={"cursor-pointer rounded-xl p-4 border transition-all duration-300 flex flex-col items-center justify-center text-center gap-2 group " + (isSelected ? "border-brand-neon bg-brand-neon/10 shadow-[0_0_15px_rgba(247,54,168,0.2)]" : "border-white/10 bg-[#111] hover:bg-white/5 hover:border-white/30")}>
                             <span className="text-2xl mb-1">{addon.icon}</span>
                             <span className="text-xs font-bold leading-tight">{addon.name}</span>
-                            <span className={`text-[10px] font-bold ${isSelected ? "text-brand-neon" : "text-white/40"}`}>+PKR {formatPKR(addon.price)}</span>
+                            <span className={"text-[10px] font-bold " + (isSelected ? "text-brand-neon" : "text-white/40")}>+PKR {formatPKR(addon.price)}</span>
                           </div>
                         );
                       })}
