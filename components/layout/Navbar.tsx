@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, useMotionValueEvent, useScroll, AnimatePresence } from "framer-motion";
-import { Menu, X, Facebook, Instagram, ChevronDown, Phone, Mail, Youtube, ArrowRight } from "lucide-react";
+import { Menu, X, Facebook, Instagram, ChevronDown, Phone, Mail, Youtube, ArrowRight, Sparkles } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import ThemeToggle from "@/components/ui/ThemeToggle";
@@ -34,13 +34,10 @@ const boothDropdown = [
   },
 ];
 
-
-
 const navLinks = [
   { name: "HOME", href: "/" },
   { name: "PHOTO BOOTHS", href: "#services", hasDropdown: true },
-  { name: "ABOUT", href: "/about-us" },
-  { name: "GALLERY", href: "/gallery" },
+  { name: "AI STUDIO", href: "/ai-studio", icon: true },
   { name: "EVENTS", href: "/events" },
   { name: "CORPORATE", href: "/corporate-event-photo-booth-rental" },
   { name: "PRICING", href: "/pricing" },
@@ -61,12 +58,12 @@ export default function Navbar() {
     <header className="fixed top-0 left-0 right-0 z-50 flex flex-col">
       {/* TOP BAR */}
       <div 
-        className={`w-full bg-surface transition-all duration-300 overflow-hidden flex items-center border-b border-white/5 ${
+        className={`w-full bg-[#0d0d0d] transition-all duration-300 overflow-hidden flex items-center border-b border-white/5 ${
           isScrolled ? "h-0 opacity-0 pointer-events-none" : "h-10 opacity-100"
         }`}
       >
         <div className="container mx-auto px-4 md:px-6 flex justify-between items-center h-full">
-          <div className="flex items-center gap-6 text-[11px] md:text-xs text-foreground/80 font-medium tracking-wide">
+          <div className="flex items-center gap-6 text-[11px] md:text-xs text-white/80 font-medium tracking-wide">
             <a href="tel:+923260760786" className="flex items-center gap-2 hover:text-brand-neon transition-colors">
               <Phone size={12} className="text-brand-neon" />
               +92 326 0760786
@@ -101,30 +98,41 @@ export default function Navbar() {
       {/* MAIN NAVBAR */}
       <div 
         className={`w-full transition-all duration-300 ${
-          isScrolled ? "bg-background/95 backdrop-blur-md shadow-lg py-2 md:py-3 border-b border-border" : "bg-transparent py-4 md:py-5"
+          isScrolled ? "bg-black/95 backdrop-blur-md shadow-lg py-2 md:py-3 border-b border-white/10" : "bg-transparent py-4 md:py-6"
         }`}
       >
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex items-center justify-between">
-            {/* Logo & Toggle */}
-            <div className="flex items-center gap-4 relative z-10">
-              <Link href="/" className="flex items-center hover:scale-105 transition-transform duration-300">
-                <Image 
-                  src="/1.png" 
-                  alt="Peek-A-Booth PK Logo" 
-                  width={300}
-                  height={106}
-                  className="h-9 md:h-12 lg:h-14 w-auto object-contain transition-all duration-300 dark:invert-0 light:invert"
-                  id="navbar-logo"
-                />
-              </Link>
-              <div>
-                <ThemeToggle />
+            {/* Logo */}
+            <Link href="/" className="flex items-center gap-2 relative z-10 group">
+              <div className="flex items-center">
+                <span className="text-xl md:text-2xl font-black tracking-tighter text-white uppercase">PEEK</span>
+                <span className="text-xl md:text-2xl font-black tracking-tighter text-brand-neon uppercase">A</span>
+                <span className="text-xl md:text-2xl font-black tracking-tighter text-white uppercase flex items-center">
+                  B
+                  <span className="relative inline-block">
+                    O
+                    <span className="absolute inset-0 flex items-center justify-center text-[8px] mt-0.5">··</span>
+                  </span>
+                  <span className="relative inline-block">
+                    O
+                    <span className="absolute inset-0 flex items-center justify-center text-[8px] mt-0.5">··</span>
+                  </span>
+                  TH
+                </span>
               </div>
-            </div>
+              {/* Optional: if you still want the image logo, you can overlay it or use it as fallback */}
+              <Image 
+                src="/1.png" 
+                alt="Peek-A-Booth" 
+                width={200}
+                height={70}
+                className="hidden" // Hiding image for now to match screenshot text logo
+              />
+            </Link>
 
             {/* Desktop Nav */}
-            <nav className="hidden lg:flex items-center gap-8 xl:gap-10">
+            <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
               {navLinks.map((link) => (
                 link.hasDropdown ? (
                   <div
@@ -133,7 +141,7 @@ export default function Navbar() {
                     onMouseEnter={() => setDropdownOpen(true)}
                     onMouseLeave={() => setDropdownOpen(false)}
                   >
-                    <button className="text-xs xl:text-sm font-bold tracking-widest text-foreground hover:text-brand-neon transition-colors flex items-center gap-1 group relative py-2">
+                    <button className="text-[11px] xl:text-xs font-extrabold tracking-[0.2em] text-white/90 hover:text-brand-neon transition-colors flex items-center gap-1 group relative py-2">
                       {link.name}
                       <ChevronDown size={14} className={`mt-0.5 transition-transform duration-300 ${dropdownOpen ? "rotate-180 text-brand-neon" : ""}`} />
                       <span className={`absolute bottom-0 left-0 h-[2px] bg-brand-neon transition-all duration-300 ${dropdownOpen ? "w-full" : "w-0 group-hover:w-full"}`}></span>
@@ -162,18 +170,23 @@ export default function Navbar() {
                   <Link
                     key={link.name}
                     href={link.href}
-                    className="text-xs xl:text-sm font-bold tracking-widest text-foreground hover:text-brand-neon transition-colors flex items-center gap-1 group relative py-2"
+                    className="text-[11px] xl:text-xs font-extrabold tracking-[0.2em] text-white/90 hover:text-brand-neon transition-colors flex items-center gap-1 group relative py-2"
                   >
-                    {link.name}
+                    {link.name} {link.icon && <Sparkles className="w-3 h-3 text-brand-neon" />}
                     <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-brand-neon transition-all duration-300 group-hover:w-full"></span>
                   </Link>
                 )
               ))}
             </nav>
 
+            {/* Right side widgets (Optional if needed) */}
+            <div className="hidden lg:flex items-center gap-4">
+               <ThemeToggle />
+            </div>
+
             {/* Mobile Menu Toggle */}
             <button
-              className="lg:hidden relative z-10 text-foreground hover:text-brand-neon transition-colors p-2 -mr-2"
+              className="lg:hidden relative z-10 text-white hover:text-brand-neon transition-colors p-2"
               onClick={() => setIsMobileOpen(!isMobileOpen)}
             >
               {isMobileOpen ? <X size={28} /> : <Menu size={28} />}
@@ -198,7 +211,7 @@ export default function Navbar() {
             } 
           }
         }}
-        className="absolute top-0 left-0 w-full h-screen bg-background/98 backdrop-blur-2xl z-40 flex flex-col overflow-y-auto pt-28 pb-12 px-8 lg:hidden"
+        className="absolute top-0 left-0 w-full h-screen bg-black z-40 flex flex-col overflow-y-auto pt-28 pb-12 px-8 lg:hidden"
         style={{ pointerEvents: isMobileOpen ? "auto" : "none" }}
       >
         <div className="flex items-center justify-between mb-8 border-b border-white/10 pb-4">
@@ -247,9 +260,9 @@ export default function Navbar() {
               <Link
                 href={link.href}
                 onClick={() => setIsMobileOpen(false)}
-                className="block py-5 text-xl font-bold tracking-widest text-white hover:text-brand-neon transition-colors uppercase"
+                className="block py-5 text-xl font-bold tracking-widest text-white hover:text-brand-neon transition-colors uppercase flex items-center gap-2"
               >
-                {link.name}
+                {link.name} {link.icon && <Sparkles className="w-5 h-5 text-brand-neon" />}
               </Link>
             )}
           </motion.div>
