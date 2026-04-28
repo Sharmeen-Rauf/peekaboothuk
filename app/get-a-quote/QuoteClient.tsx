@@ -10,12 +10,12 @@ import { createBooking } from "@/lib/actions/booking";
 /* --- DATA & CONFIG --- */
 
 const eventTypes = [
-  { id: "wedding", name: "Wedding", icon: "💍", theme: "from-purple-900/60 via-[#050505] to-black" },
-  { id: "birthday", name: "Birthday", icon: "🎉", theme: "from-pink-900/60 via-[#050505] to-black" },
-  { id: "corporate", name: "Corporate", icon: "🏢", theme: "from-blue-900/60 via-[#050505] to-black" },
-  { id: "graduation", name: "Graduation", icon: "🎓", theme: "from-yellow-900/60 via-[#050505] to-black" },
-  { id: "party", name: "Party", icon: "🎈", theme: "from-teal-900/60 via-[#050505] to-black" },
-  { id: "luxury", name: "Luxury Event", icon: "✨", theme: "from-emerald-900/60 via-[#050505] to-black" },
+  { id: "wedding", name: "Wedding", icon: "WED", theme: "from-purple-900/60 via-[#050505] to-black" },
+  { id: "birthday", name: "Birthday", icon: "BIRT", theme: "from-pink-900/60 via-[#050505] to-black" },
+  { id: "corporate", name: "Corporate", icon: "CORP", theme: "from-blue-900/60 via-[#050505] to-black" },
+  { id: "graduation", name: "Graduation", icon: "GRAD", theme: "from-yellow-900/60 via-[#050505] to-black" },
+  { id: "party", name: "Party", icon: "PART", theme: "from-teal-900/60 via-[#050505] to-black" },
+  { id: "luxury", name: "Luxury Event", icon: "LUX", theme: "from-emerald-900/60 via-[#050505] to-black" },
 ];
 
 const cities = [
@@ -33,9 +33,9 @@ const booths = [
 ];
 
 const addonsList = [
-  { id: "guestbook", name: "Guest Book", price: 10000, icon: "📖" },
-  { id: "props", name: "Premium Neon Props", price: 5000, icon: "🎭" },
-  { id: "redcarpet", name: "Red Carpet Setup", price: 15000, icon: "📸" },
+  { id: "guestbook", name: "Guest Book", price: 10000, icon: "BOOK" },
+  { id: "props", name: "Premium Neon Props", price: 5000, icon: "PROP" },
+  { id: "redcarpet", name: "Red Carpet Setup", price: 15000, icon: "CAM" },
 ];
 
 const steps = [
@@ -102,7 +102,7 @@ export default function QuoteClient() {
     if (eventType === "wedding" && !addons.includes("guestbook")) return "Most wedding clients add a Guest Book for lifelong memories!";
     if (eventType === "corporate" && !addons.includes("redcarpet")) return "A Red Carpet Setup makes corporate events feel premium.";
     if (eventType === "birthday" && !addons.includes("props")) return "Level up the fun with Custom Neon Props!";
-    return "Your package looks amazing! ✨";
+    return "Your package looks amazing!";
   }, [eventType, addons]);
 
   // Handlers
@@ -132,7 +132,7 @@ export default function QuoteClient() {
   };
 
   const generateWhatsAppLink = () => {
-    const text = `Hi Peekabooth 👋\n\nI'd like a quote for:\nEvent: ${currentEvent?.name}\nCity: ${cities.find(c => c.id === city)?.name}\nBooth: ${currentBooth?.name}\nHours: ${hours}\nAdd-ons: ${addons.length > 0 ? addons.map(a => addonsList.find(x => x.id === a)?.name).join(", ") : "None"}\nVenue: ${details.venue}\nDate: ${details.date}\n\nEstimated Budget: PKR ${formatPKR(estimatedTotal)}\n\nMy name is ${details.firstName} ${details.lastName}. Please contact me with more details!`;
+    const text = `Hi Peekabooth\n\nI'd like a quote for:\nEvent: ${currentEvent?.name}\nCity: ${cities.find(c => c.id === city)?.name}\nBooth: ${currentBooth?.name}\nHours: ${hours}\nAdd-ons: ${addons.length > 0 ? addons.map(a => addonsList.find(x => x.id === a)?.name).join(", ") : "None"}\nVenue: ${details.venue}\nDate: ${details.date}\n\nEstimated Budget: PKR ${formatPKR(estimatedTotal)}\n\nMy name is ${details.firstName} ${details.lastName}. Please contact me with more details!`;
     return `https://wa.me/923260760786?text=${encodeURIComponent(text)}`;
   };
 
