@@ -46,7 +46,7 @@ export default function Loader() {
             ></motion.div>
             
             <Image 
-              src="/2.png" 
+              src="/1.png" 
               alt="Peek-A-Booth PK Loading"
               width={300}
               height={106}

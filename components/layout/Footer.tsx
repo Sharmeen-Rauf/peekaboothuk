@@ -15,7 +15,7 @@ export default function Footer() {
         {/* Logo */}
         <Link href="/" className="mb-6 relative z-10 hover:scale-105 transition-transform duration-300">
           <Image 
-            src="/2.png" 
+            src="/1.png" 
             alt="Peek-A-Booth PK" 
             width={400}
             height={141}

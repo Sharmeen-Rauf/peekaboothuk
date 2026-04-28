@@ -110,7 +110,7 @@ export default function Navbar() {
             <div className="flex items-center gap-4 relative z-10">
               <Link href="/" className="flex items-center hover:scale-105 transition-transform duration-300">
                 <Image 
-                  src="/2.png" 
+                  src="/1.png" 
                   alt="Peek-A-Booth PK Logo" 
                   width={300}
                   height={106}
