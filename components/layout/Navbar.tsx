@@ -115,8 +115,8 @@ export default function Navbar() {
               />
             </Link>
 
-            {/* Desktop Nav - Left Aligned */}
-            <nav className="hidden lg:flex items-center gap-6 xl:gap-8 flex-1">
+            {/* Desktop Nav - Right Aligned */}
+            <nav className="hidden lg:flex items-center gap-6 xl:gap-8 ml-auto">
               {navLinks.map((link) => (
                 link.hasDropdown ? (
                   <div
@@ -164,7 +164,7 @@ export default function Navbar() {
             </nav>
 
             {/* Right side widgets */}
-            <div className="hidden lg:flex items-center gap-4 ml-auto">
+            <div className="hidden lg:flex items-center gap-4 ml-8 xl:ml-12">
                <ThemeToggle />
             </div>
 
