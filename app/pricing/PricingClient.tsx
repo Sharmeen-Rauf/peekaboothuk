@@ -5,9 +5,56 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Contact from "@/components/sections/Contact";
 import Testimonials from "@/components/sections/Testimonials";
-import { CheckCircle2, ArrowRight, Plus, Minus } from "lucide-react";
+import { 
+  CheckCircle2, ArrowRight, Plus, Minus, 
+  Palette, Sparkles, Zap, Image as ImageIcon, 
+  Camera, Share2, Layers, Gift, Star, 
+  Tv, Maximize, Layout, Film, Printer
+} from "lucide-react";
 
 /* ΓöÇΓöÇΓöÇ DATA ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
+
+const addonCategories = [
+  {
+    title: "Decor & Station Upgrades",
+    icon: <Sparkles className="w-5 h-5" />,
+    items: [
+      { name: "Red Carpet & Ropes", price: "10,000", icon: <Star className="w-5 h-5" />, size: "large" },
+      { name: "Balloon Garland", price: "20,000", icon: <Gift className="w-5 h-5" />, size: "small" },
+      { name: "Flower Frame", price: "20,000", icon: <Palette className="w-5 h-5" />, size: "small" },
+    ]
+  },
+  {
+    title: "Tech & Lighting",
+    icon: <Zap className="w-5 h-5" />,
+    items: [
+      { name: "LED RGB Lighting", price: "15,000", icon: <Zap className="w-5 h-5" />, size: "small" },
+      { name: "Extra Lighting", price: "5,000", icon: <Sparkles className="w-5 h-5" />, size: "small" },
+      { name: "LED Inflatable Oval", price: "15,000", icon: <Maximize className="w-5 h-5" />, size: "large" },
+      { name: "LED Inflatable Box", price: "15,000", icon: <Layout className="w-5 h-5" />, size: "small" },
+    ]
+  },
+  {
+    title: "Premium Backdrops",
+    icon: <ImageIcon className="w-5 h-5" />,
+    items: [
+      { name: "Grass Wall Backdrop", price: "20,000", icon: <Layers className="w-5 h-5" />, size: "small" },
+      { name: "Premium Backdrop", price: "13,000", icon: <ImageIcon className="w-5 h-5" />, size: "small" },
+    ]
+  },
+  {
+    title: "Digital & Services",
+    icon: <Camera className="w-5 h-5" />,
+    items: [
+      { name: "Video Scrap Book", price: "25,000", icon: <Film className="w-5 h-5" />, size: "large" },
+      { name: "Customized Template", price: "5,000", icon: <Layout className="w-5 h-5" />, size: "small" },
+      { name: "Unlimited Printing", price: "30,000", icon: <Printer className="w-5 h-5" />, size: "small" },
+      { name: "Scrapbook Service", price: "10,000", icon: <Gift className="w-5 h-5" />, size: "small" },
+      { name: "Digital Sharing", price: "20,000", icon: <Share2 className="w-5 h-5" />, size: "small" },
+      { name: "Full Customized Design", price: "20,000", icon: <Palette className="w-5 h-5" />, size: "small" },
+    ]
+  }
+];
 
 const packages = [
   {
@@ -78,24 +125,6 @@ const packages = [
     ],
     isPopular: false
   }
-];
-
-const addons = [
-  { name: "Red Carpet & Ropes", price: "10,000" },
-  { name: "Customized Template", price: "5,000" },
-  { name: "LED RGB Lighting", price: "15,000" },
-  { name: "Extra Lighting", price: "5,000" },
-  { name: "LED Inflatable Oval", price: "15,000" },
-  { name: "LED Inflatable Box", price: "15,000" },
-  { name: "Premium Backdrop", price: "13,000" },
-  { name: "Grass Wall Backdrop", price: "20,000" },
-  { name: "Balloon Garland", price: "20,000" },
-  { name: "Video Scrap Book", price: "25,000" },
-  { name: "Unlimited Printing", price: "30,000" },
-  { name: "Scrapbook Service", price: "10,000" },
-  { name: "Digital Sharing", price: "20,000" },
-  { name: "Full Customized Design", price: "20,000" },
-  { name: "Flower Frame", price: "20,000" }
 ];
 
 const faqs = [
@@ -224,41 +253,81 @@ export default function PricingClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ CREATIVE ADD-ONS MARQUEE ΓöÇΓöÇ */}
-      <section className="py-24 bg-[#080808] border-y border-white/5 overflow-hidden">
-        <div className="container mx-auto px-6 mb-12">
-           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-              <div>
-                <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">Premium <span className="text-brand-neon">Add-Ons</span></h2>
-                <p className="text-white/50 max-w-xl font-light">Elevate your experience with our exclusive optional extras. Mix and match to create your perfect setup.</p>
-              </div>
-              <Link href="/get-a-quote" className="inline-flex items-center gap-2 text-brand-neon font-bold text-xs tracking-widest uppercase hover:text-brand-glow transition-colors">
-                Customise My Package <ArrowRight className="w-4 h-4" />
+      {/* ΓöÇΓöÇ PREMIUM ADD-ONS BENTO GRID ΓöÇΓöÇ */}
+      <section className="py-24 bg-[#080808] border-y border-white/5">
+        <div className="container mx-auto px-6 max-w-7xl">
+           <div className="text-center mb-16">
+              <motion.h2 
+                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+                className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4"
+              >
+                Optional <span className="text-brand-neon">Add-Ons</span>
+              </motion.h2>
+              <p className="text-white/50 max-w-2xl mx-auto font-light text-sm md:text-base">
+                Tailor your photo booth experience with these premium upgrades. Choose from a variety of decor, tech, and service enhancements.
+              </p>
+           </div>
+
+           <div className="grid grid-cols-1 gap-16">
+              {addonCategories.map((category, catIdx) => (
+                <div key={category.title} className="space-y-8">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 rounded-full bg-brand-neon/10 text-brand-neon flex items-center justify-center border border-brand-neon/20 shadow-[0_0_15px_rgba(247,54,168,0.1)]">
+                      {category.icon}
+                    </div>
+                    <h3 className="text-xl md:text-2xl font-bold tracking-tight text-white/90">{category.title}</h3>
+                    <div className="h-px bg-white/5 flex-grow" />
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                    {category.items.map((item, itemIdx) => (
+                      <motion.div 
+                        key={item.name}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.5, delay: (catIdx * 0.1) + (itemIdx * 0.05) }}
+                        className={`group relative overflow-hidden p-6 rounded-[2rem] border transition-all duration-500 hover:scale-[1.02] ${
+                          item.size === "large" 
+                            ? "md:col-span-2 bg-gradient-to-br from-[#111] to-[#0a0a0a] border-white/10 hover:border-brand-neon/40" 
+                            : "bg-[#0d0d0d] border-white/5 hover:border-brand-neon/40"
+                        }`}
+                      >
+                        {/* Interactive Spotlight Glow Effect */}
+                        <div className="absolute inset-0 bg-brand-neon/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-[60px] pointer-events-none" />
+                        
+                        <div className="relative z-10 flex flex-col h-full justify-between gap-4">
+                          <div className="flex items-start justify-between">
+                            <div className="w-10 h-10 rounded-2xl bg-white/5 flex items-center justify-center text-white/40 group-hover:text-brand-neon group-hover:bg-brand-neon/10 transition-all duration-300">
+                              {item.icon}
+                            </div>
+                            <span className="text-[10px] font-bold text-white/30 tracking-widest uppercase group-hover:text-brand-neon/60 transition-colors">Upgrade</span>
+                          </div>
+
+                          <div>
+                            <h4 className="text-base md:text-lg font-bold text-white group-hover:text-white transition-colors leading-tight mb-2">{item.name}</h4>
+                            <div className="flex items-center gap-2">
+                              <span className="text-xl font-black text-white/90 group-hover:text-white transition-colors">Rs {item.price}</span>
+                              <div className="w-1 h-1 rounded-full bg-brand-neon/40" />
+                              <span className="text-[10px] font-bold text-white/30 tracking-widest uppercase">One-time</span>
+                            </div>
+                          </div>
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+           </div>
+
+           <div className="mt-20 text-center">
+              <Link 
+                href="/get-a-quote" 
+                className="inline-flex items-center gap-3 px-10 py-5 bg-white text-black hover:bg-brand-neon hover:text-white rounded-full font-black text-sm tracking-[0.2em] uppercase transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_50px_rgba(247,54,168,0.3)] group"
+              >
+                Customise Your Build <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Link>
            </div>
-        </div>
-
-        <div className="relative group">
-          {/* Gradients for fading edges */}
-          <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#080808] to-transparent z-10" />
-          <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#080808] to-transparent z-10" />
-
-          <div className="flex gap-6 animate-marquee hover:pause whitespace-nowrap py-10 px-6">
-            {[...addons, ...addons].map((addon, i) => (
-              <div 
-                key={i} 
-                className="inline-flex flex-col justify-between w-64 h-40 p-6 bg-[#0d0d0d] border border-white/5 rounded-[2rem] hover:border-brand-neon/40 hover:bg-white/[0.02] transition-all group/card shrink-0"
-              >
-                <div className="flex flex-col">
-                  <span className="text-[10px] font-bold text-brand-neon tracking-widest uppercase mb-1 opacity-60 group-hover/card:opacity-100 transition-opacity">Upgrade</span>
-                  <h4 className="text-lg font-bold text-white group-hover/card:text-brand-neon transition-colors leading-tight">{addon.name}</h4>
-                </div>
-                <div className="flex items-baseline gap-1">
-                  <span className="text-xl font-black text-white">Rs {addon.price}</span>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
