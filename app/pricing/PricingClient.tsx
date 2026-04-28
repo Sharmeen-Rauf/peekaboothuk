@@ -11,52 +11,91 @@ import { CheckCircle2, ArrowRight, Plus, Minus } from "lucide-react";
 
 const packages = [
   {
-    name: "Starter Package",
-    desc: "Great for Small Events & Parties",
+    name: "Digital Photo Booth",
+    desc: "Instant GIFs, boomerangs & digital delivery.",
+    rates: { "2h": "25,000", "3h": "35,000", "4h": "40,000" },
+    extraHour: "5,000",
     features: [
-      "2 Hours of Booth Operation",
-      "Open Air or Digital Setup",
-      "Custom backdrop selection",
-      "Unlimited photo sessions",
-      "Instant WhatsApp sharing",
-      "Professional attendant",
-      "Basic print template"
+      "Unlimited digital pictures",
+      "Personalized Template",
+      "Instant sharing (Text & QR)",
+      "GIFs, Boomerang & Filters",
+      "Fun Party Props",
+      "Standard Lighting",
+      "Shimmery Backdrop",
+      "Live Attendant"
     ],
     isPopular: false
   },
   {
-    name: "Standard Package",
-    desc: "Our Most Popular Choice",
+    name: "Printer Photo Booth",
+    desc: "Classic prints with modern sharing features.",
+    rates: { "2h": "35,000", "3h": "45,000", "4h": "55,000" },
+    extraHour: "10,000",
     features: [
-      "3ΓÇö4 Hours of Operation",
-      "Choice of Open Air, Digital, or 360",
-      "Custom backdrop range",
-      "Unlimited photo sessions",
-      "Custom branded overlay",
-      "Fun props kit included",
-      "Instant WhatsApp & email",
-      "Professional attendant",
-      "Digital event gallery"
+      "Unlimited digital pictures",
+      "150 Instant Prints included",
+      "Personalized Template",
+      "Instant sharing (Text & QR)",
+      "GIFs, Boomerang & Filters",
+      "Fun Party Props",
+      "Standard Lighting",
+      "Shimmery Backdrop",
+      "Live Attendant"
     ],
     isPopular: true
   },
   {
-    name: "Premium Package",
-    desc: "The Ultimate Event Experience",
+    name: "360° Video Booth",
+    desc: "Viral slow-motion 360° video experience.",
+    rates: { "2h": "45,000", "3h": "55,000", "4h": "65,000" },
+    extraHour: "10,000",
     features: [
-      "5+ Hours of Operation",
-      "Choice of any booth type (inc. Vogue)",
-      "Fully custom themed backdrop",
-      "Unlimited photo sessions",
-      "Fully custom branded template",
-      "Premium props kit",
-      "WhatsApp, Email, AirDrop sharing",
-      "Dedicated coordinator + attendant",
-      "Digital event gallery",
-      "Priority booking"
+      "Unlimited 360° Videos",
+      "Personalized Template",
+      "Instant sharing (Text & QR)",
+      "1 Song Choice",
+      "Slow Motion, Boomerang & Filters",
+      "Fun Party Props",
+      "Standard Lighting",
+      "Shimmery Backdrop",
+      "Live Attendant"
+    ],
+    isPopular: false
+  },
+  {
+    name: "Vogue Magazine Box",
+    desc: "Life-size magazine cover showstopper.",
+    rates: { "2h": "75,000", "3h": "100,000", "4h": "125,000" },
+    extraHour: "25,000",
+    features: [
+      "Unlimited digital pictures",
+      "Vogue Magazine Headline",
+      "Basic Customization",
+      "LED Lighting",
+      "White Backdrop",
+      "Set Up & Take Down Included"
     ],
     isPopular: false
   }
+];
+
+const addons = [
+  { name: "Red Carpet & Ropes", price: "10,000" },
+  { name: "Customized Template", price: "5,000" },
+  { name: "LED RGB Lighting", price: "15,000" },
+  { name: "Extra Lighting", price: "5,000" },
+  { name: "LED Inflatable Oval", price: "15,000" },
+  { name: "LED Inflatable Box", price: "15,000" },
+  { name: "Premium Backdrop", price: "13,000" },
+  { name: "Grass Wall Backdrop", price: "20,000" },
+  { name: "Balloon Garland", price: "20,000" },
+  { name: "Video Scrap Book", price: "25,000" },
+  { name: "Unlimited Printing", price: "30,000" },
+  { name: "Scrapbook Service", price: "10,000" },
+  { name: "Digital Sharing", price: "20,000" },
+  { name: "Full Customized Design", price: "20,000" },
+  { name: "Flower Frame", price: "20,000" }
 ];
 
 const faqs = [
@@ -69,6 +108,12 @@ const faqs = [
 /* ΓöÇΓöÇΓöÇ MAIN COMPONENT ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
 
 export default function PricingClient() {
+  const [selectedHours, setSelectedHours] = useState<{ [key: string]: string }>({
+    "Digital Photo Booth": "2h",
+    "Printer Photo Booth": "2h",
+    "360° Video Booth": "2h",
+    "Vogue Magazine Box": "2h"
+  });
 
   return (
     <div className="bg-[#050505] min-h-screen text-white selection:bg-brand-neon/30 pt-32">
@@ -88,26 +133,19 @@ export default function PricingClient() {
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }}
             className="text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight leading-[1.1] mb-6"
           >
-            Photo Booth Rental<br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Pricing in Pakistan</span>
+            Premium Photo Booth<br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Packages & Rates</span>
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }} className="text-white/70 text-base md:text-lg max-w-3xl mx-auto font-light leading-relaxed mb-10">
-            At Peek-A-Booth PK, we believe premium photo booth experiences should be accessible for every type of event and budget. Explore our range of flexible packages designed for Karachi, Lahore, Islamabad, and Multan.
+            Transparent pricing for the best photo booth experience in Pakistan. Choose your booth type and duration below.
           </motion.p>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3 }}>
-            <Link href="/get-a-quote" className="inline-flex items-center gap-2 bg-brand-neon hover:bg-brand-glow text-white px-8 py-4 rounded-full font-bold text-sm transition-all shadow-[0_0_30px_rgba(247,54,168,0.5)] group">
-              Get a Free Custom Quote <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </motion.div>
         </div>
       </section>
-
-
 
       {/* ΓöÇΓöÇ PRICING CARDS ΓöÇΓöÇ */}
       <section className="relative z-10 pb-24 pt-10">
         <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-7xl mx-auto items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-[1400px] mx-auto items-stretch">
             {packages.map((plan, i) => (
               <motion.div 
                 key={plan.name}
@@ -115,7 +153,7 @@ export default function PricingClient() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.1 }}
-                className={`relative flex flex-col bg-[#0a0a0a] rounded-3xl overflow-hidden transition-all duration-300 border ${plan.isPopular ? "border-brand-neon shadow-[0_0_30px_rgba(247,54,168,0.15)] scale-105 z-10" : "border-white/5 hover:border-white/20"}`}
+                className={`relative flex flex-col bg-[#0a0a0a] rounded-3xl overflow-hidden transition-all duration-300 border ${plan.isPopular ? "border-brand-neon shadow-[0_0_30px_rgba(247,54,168,0.15)] scale-[1.02] lg:scale-105 z-10" : "border-white/5 hover:border-white/20"}`}
               >
                 {/* Popular Badge */}
                 {plan.isPopular && (
@@ -124,21 +162,46 @@ export default function PricingClient() {
                   </div>
                 )}
 
-                <div className={`p-8 md:p-10 flex flex-col h-full ${plan.isPopular ? "pt-12" : ""}`}>
-                  <h3 className={`text-2xl font-extrabold mb-2 ${plan.isPopular ? "text-brand-neon" : "text-white"}`}>
+                <div className={`p-6 md:p-8 flex flex-col h-full ${plan.isPopular ? "pt-10" : ""}`}>
+                  <h3 className={`text-xl font-extrabold mb-1 ${plan.isPopular ? "text-brand-neon" : "text-white"}`}>
                     {plan.name}
                   </h3>
-                  <p className="text-white/50 text-sm mb-8">{plan.desc}</p>
+                  <p className="text-white/40 text-[11px] mb-6 leading-relaxed">{plan.desc}</p>
                   
-                  <div className="w-full h-px bg-white/10 mb-8" />
+                  {/* Pricing Display */}
+                  <div className="mb-6">
+                    <div className="flex items-baseline gap-1">
+                      <span className="text-3xl font-extrabold text-white">Rs {plan.rates[selectedHours[plan.name] as keyof typeof plan.rates]}</span>
+                      <span className="text-white/40 text-xs font-medium italic">for {selectedHours[plan.name]}</span>
+                    </div>
+                    <p className="text-brand-neon/80 text-[10px] font-bold mt-1 tracking-wider uppercase">+ Rs {plan.extraHour} per extra hour</p>
+                  </div>
 
-                  <div className="flex-grow mb-10">
-                    <p className="text-sm font-semibold text-white/90 mb-4 tracking-wider uppercase">Features Include:</p>
-                    <ul className="space-y-4">
+                  {/* Hour Switcher */}
+                  <div className="flex p-1 bg-white/5 rounded-xl mb-8 border border-white/5">
+                    {["2h", "3h", "4h"].map((h) => (
+                      <button
+                        key={h}
+                        onClick={() => setSelectedHours(prev => ({ ...prev, [plan.name]: h }))}
+                        className={`flex-1 py-2 text-[10px] font-bold tracking-widest uppercase rounded-lg transition-all ${
+                          selectedHours[plan.name] === h 
+                            ? "bg-brand-neon text-white shadow-lg" 
+                            : "text-white/40 hover:text-white/70"
+                        }`}
+                      >
+                        {h}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="w-full h-px bg-white/10 mb-6" />
+
+                  <div className="flex-grow mb-8">
+                    <ul className="space-y-3">
                       {plan.features.map((feature, idx) => (
-                        <li key={idx} className="flex items-start gap-3">
-                          <CheckCircle2 className={`w-5 h-5 shrink-0 ${plan.isPopular ? "text-brand-neon" : "text-white/60"}`} strokeWidth={1.5} />
-                          <span className="text-white/80 text-sm leading-tight pt-0.5">{feature}</span>
+                        <li key={idx} className="flex items-start gap-2.5">
+                          <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${plan.isPopular ? "text-brand-neon" : "text-white/40"}`} strokeWidth={2} />
+                          <span className="text-white/70 text-[12px] leading-tight font-medium">{feature}</span>
                         </li>
                       ))}
                     </ul>
@@ -146,13 +209,13 @@ export default function PricingClient() {
 
                   <Link 
                     href="/get-a-quote" 
-                    className={`inline-flex items-center justify-center w-full gap-2 py-4 rounded-full font-bold text-sm tracking-widest transition-all group ${
+                    className={`inline-flex items-center justify-center w-full gap-2 py-3.5 rounded-xl font-bold text-xs tracking-widest transition-all group ${
                       plan.isPopular 
                         ? "bg-brand-neon text-white shadow-[0_0_20px_rgba(247,54,168,0.4)]" 
                         : "bg-white/10 border border-white/20 text-white hover:bg-white/20"
                     }`}
                   >
-                    Select Plan <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    SELECT {selectedHours[plan.name]} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
               </motion.div>
@@ -161,57 +224,84 @@ export default function PricingClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ ADD-ONS & LOCATIONS ΓöÇΓöÇ */}
-      <section className="py-20 bg-[#0a0a0a] border-t border-white/5">
-        <div className="container mx-auto px-6 max-w-7xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Add-ons */}
-            <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="bg-black/40 border border-white/10 rounded-[2.5rem] p-10">
-              <h2 className="text-3xl font-extrabold mb-8">Optional <span className="text-brand-neon">Add-Ons</span></h2>
-              <ul className="space-y-4 mb-10">
-                {[
-                  "Additional hours of booth operation",
-                  "Custom designed backdrop (bespoke)",
-                  "Premium prop kit upgrade",
-                  "Red carpet, stanchions & velvet ropes",
-                  "LED or floral photo station backdrop",
-                  "Custom event hashtag & social integration",
-                  "Post-event photo album or USB delivery"
-                ].map((item, i) => (
-                  <li key={i} className="flex items-center gap-3 text-white/70">
-                    <div className="w-1.5 h-1.5 rounded-full bg-brand-neon" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <Link href="/get-a-quote" className="inline-flex items-center gap-2 text-brand-neon font-bold text-sm tracking-widest uppercase hover:text-brand-glow transition-colors">
-                Customise Your Package <ArrowRight className="w-4 h-4" />
+      {/* ΓöÇΓöÇ CREATIVE ADD-ONS MARQUEE ΓöÇΓöÇ */}
+      <section className="py-24 bg-[#080808] border-y border-white/5 overflow-hidden">
+        <div className="container mx-auto px-6 mb-12">
+           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div>
+                <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">Premium <span className="text-brand-neon">Add-Ons</span></h2>
+                <p className="text-white/50 max-w-xl font-light">Elevate your experience with our exclusive optional extras. Mix and match to create your perfect setup.</p>
+              </div>
+              <Link href="/get-a-quote" className="inline-flex items-center gap-2 text-brand-neon font-bold text-xs tracking-widest uppercase hover:text-brand-glow transition-colors">
+                Customise My Package <ArrowRight className="w-4 h-4" />
               </Link>
-            </motion.div>
+           </div>
+        </div>
 
-            {/* City-wise */}
-            <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="bg-black/40 border border-white/10 rounded-[2.5rem] p-10 flex flex-col justify-center">
-              <h2 className="text-3xl font-extrabold mb-6">Service Areas</h2>
-              <p className="text-white/60 mb-8 leading-relaxed">
-                Our pricing may vary slightly based on your event location. We serve all major cities across Pakistan with dedicated teams.
-              </p>
-              <div className="grid grid-cols-2 gap-4 mb-10">
+        <div className="relative group">
+          {/* Gradients for fading edges */}
+          <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#080808] to-transparent z-10" />
+          <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#080808] to-transparent z-10" />
+
+          <div className="flex gap-6 animate-marquee hover:pause whitespace-nowrap py-10 px-6">
+            {[...addons, ...addons].map((addon, i) => (
+              <div 
+                key={i} 
+                className="inline-flex flex-col justify-between w-64 h-40 p-6 bg-[#0d0d0d] border border-white/5 rounded-[2rem] hover:border-brand-neon/40 hover:bg-white/[0.02] transition-all group/card shrink-0"
+              >
+                <div className="flex flex-col">
+                  <span className="text-[10px] font-bold text-brand-neon tracking-widest uppercase mb-1 opacity-60 group-hover/card:opacity-100 transition-opacity">Upgrade</span>
+                  <h4 className="text-lg font-bold text-white group-hover/card:text-brand-neon transition-colors leading-tight">{addon.name}</h4>
+                </div>
+                <div className="flex items-baseline gap-1">
+                  <span className="text-xl font-black text-white">Rs {addon.price}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ΓöÇΓöÇ LOCATIONS ΓöÇΓöÇ */}
+      <section className="py-24 bg-black">
+        <div className="container mx-auto px-6 max-w-7xl">
+          <div className="bg-gradient-to-b from-[#0d0d0d] to-black border border-white/10 rounded-[3rem] p-8 md:p-16 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-neon/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2" />
+            
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
+              <div>
+                <h2 className="text-3xl md:text-5xl font-extrabold mb-6">Service <span className="text-brand-neon">Areas</span></h2>
+                <p className="text-white/60 mb-10 leading-relaxed text-lg font-light">
+                  Our premium photo booth rentals are available across all major cities in Pakistan. We provide a full-service experience including delivery, setup, and a professional attendant.
+                </p>
+                <div className="flex flex-wrap gap-3 mb-10">
+                   {["Karachi", "Lahore", "Islamabad", "Multan", "Faisalabad", "Sialkot"].map(city => (
+                     <span key={city} className="px-5 py-2.5 bg-white/5 border border-white/10 rounded-full text-[11px] font-bold tracking-widest text-white/80 uppercase">
+                       {city}
+                     </span>
+                   ))}
+                </div>
+                <Link href="/contact-us" className="inline-flex items-center gap-3 px-8 py-4 bg-brand-neon text-white rounded-full font-bold text-sm tracking-widest uppercase hover:bg-brand-glow transition-all shadow-[0_10px_30px_rgba(247,54,168,0.3)]">
+                   Contact For Your City <ArrowRight size={16} />
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
                 {[
                   { name: "Karachi", href: "/karachi-photo-booth-rental" },
                   { name: "Lahore", href: "/lahore-photo-booth-rental" },
                   { name: "Islamabad", href: "/islamabad-photo-booth-rental" },
                   { name: "Multan", href: "/photo-booth-rental-multan" }
                 ].map((city) => (
-                  <Link key={city.name} href={city.href} className="flex items-center gap-3 px-6 py-4 bg-white/5 border border-white/10 rounded-2xl hover:border-brand-neon/40 transition-all group">
-                    <div className="w-2 h-2 rounded-full bg-brand-neon" />
-                    <span className="font-bold text-sm tracking-wide uppercase group-hover:text-white transition-colors">{city.name}</span>
+                  <Link key={city.name} href={city.href} className="flex flex-col p-6 bg-white/5 border border-white/10 rounded-3xl hover:border-brand-neon/40 transition-all group">
+                    <div className="w-8 h-8 rounded-full bg-brand-neon/20 text-brand-neon flex items-center justify-center mb-4 group-hover:bg-brand-neon group-hover:text-white transition-all">
+                      <Plus size={16} />
+                    </div>
+                    <span className="font-bold text-sm tracking-wide uppercase text-white/60 group-hover:text-white transition-colors">{city.name}</span>
                   </Link>
                 ))}
               </div>
-              <Link href="/contact-us" className="inline-flex items-center gap-2 text-white/60 font-bold text-sm tracking-widest uppercase hover:text-white transition-colors">
-                Check City Availability <ArrowRight className="w-4 h-4" />
-              </Link>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
