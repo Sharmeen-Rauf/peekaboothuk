@@ -102,7 +102,7 @@ export default function QuoteClient() {
     if (eventType === "wedding" && !addons.includes("guestbook")) return "Most wedding clients add a Guest Book for lifelong memories!";
     if (eventType === "corporate" && !addons.includes("redcarpet")) return "A Red Carpet Setup makes corporate events feel premium.";
     if (eventType === "birthday" && !addons.includes("props")) return "Level up the fun with Custom Neon Props!";
-    return "Your package looks amazing! Γ£¿";
+    return "Your package looks amazing! ✨";
   }, [eventType, addons]);
 
   // Handlers
@@ -161,9 +161,6 @@ export default function QuoteClient() {
       setError(result.error || "Failed to submit quote. Please try again.");
     }
   };
-
-  // --- VIEWS --- //
-
   return (
     <div className={`min-h-screen text-white selection:bg-brand-neon/30 pt-28 pb-32 transition-colors duration-1000 bg-gradient-to-br ${currentEvent?.theme || "from-[#0a0a0a] via-black to-[#050505]"}`}>
       
