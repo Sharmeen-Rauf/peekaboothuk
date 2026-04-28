@@ -48,18 +48,18 @@ const steps = [
 export default function QuoteClient() {
   const router = useRouter();
   const [step, setStep] = useState(1);
-  const [eventType, setEventType] = useState<string | null>(null);
-  const [city, setCity] = useState<string>("LHE");
-  const [selectedBooth, setSelectedBooth] = useState<string | null>(null);
+  const [eventType, setEventType] = useState(null as string | null);
+  const [city, setCity] = useState("LHE");
+  const [selectedBooth, setSelectedBooth] = useState(null as string | null);
   const [hours, setHours] = useState(4);
-  const [addons, setAddons] = useState<string[]>([]);
+  const [addons, setAddons] = useState([] as string[]);
   
   const [details, setDetails] = useState({
     firstName: "", lastName: "", email: "", phone: "", date: "", startTime: "", venue: "", notes: ""
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState(null as string | null);
 
   const currentEvent = eventTypes.find(e => e.id === eventType);
   const currentBooth = booths.find(b => b.id === selectedBooth);
@@ -75,7 +75,8 @@ export default function QuoteClient() {
   const estimatedTotal = useMemo(() => {
     let total = 0;
     if (currentBooth) {
-      const basePrice = currentBooth.prices[city as keyof typeof currentBooth.prices] || currentBooth.prices.LHE;
+      const priceMap = currentBooth.prices as Record<string, number>;
+      const basePrice = priceMap[city] || currentBooth.prices.LHE;
       total += basePrice;
       if (hours > currentBooth.baseHours) {
         const extra = hours - currentBooth.baseHours;
@@ -114,7 +115,7 @@ export default function QuoteClient() {
     setAddons(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
   };
 
-  const handleDetailChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleDetailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setDetails({ ...details, [e.target.name]: e.target.value });
   };
 
@@ -127,7 +128,7 @@ export default function QuoteClient() {
     return "https://wa.me/923260760786?text=" + encodeURIComponent(text);
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
     setError(null);
