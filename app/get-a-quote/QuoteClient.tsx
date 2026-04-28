@@ -154,10 +154,11 @@ export default function QuoteClient() {
     }
   };
 
-  // wrapperClass removed
+  const themeClass = currentEvent?.theme || "from-[#0a0a0a] via-black to-[#050505]";
+  const fullClass = "min-h-screen text-white selection:bg-brand-neon/30 pt-28 pb-32 transition-colors duration-1000 bg-gradient-to-br " + themeClass;
 
   return (
-    <div className={"min-h-screen text-white selection:bg-brand-neon/30 pt-28 pb-32 transition-colors duration-1000 bg-gradient-to-br " + (currentEvent?.theme || "from-[#0a0a0a] via-black to-[#050505]")}>
+    <main className={fullClass}>
       <div className="container mx-auto px-6 max-w-7xl relative z-10">
         <div className="text-center mb-16">
           <motion.h1 initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
@@ -463,6 +464,6 @@ export default function QuoteClient() {
           </motion.div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }
