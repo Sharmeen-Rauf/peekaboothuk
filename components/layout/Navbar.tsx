@@ -102,37 +102,21 @@ export default function Navbar() {
         }`}
       >
         <div className="container mx-auto px-4 md:px-6">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center">
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-2 relative z-10 group">
-              <div className="flex items-center">
-                <span className="text-xl md:text-2xl font-black tracking-tighter text-white uppercase">PEEK</span>
-                <span className="text-xl md:text-2xl font-black tracking-tighter text-brand-neon uppercase">A</span>
-                <span className="text-xl md:text-2xl font-black tracking-tighter text-white uppercase flex items-center">
-                  B
-                  <span className="relative inline-block">
-                    O
-                    <span className="absolute inset-0 flex items-center justify-center text-[8px] mt-0.5">··</span>
-                  </span>
-                  <span className="relative inline-block">
-                    O
-                    <span className="absolute inset-0 flex items-center justify-center text-[8px] mt-0.5">··</span>
-                  </span>
-                  TH
-                </span>
-              </div>
-              {/* Optional: if you still want the image logo, you can overlay it or use it as fallback */}
+            <Link href="/" className="flex items-center hover:scale-105 transition-transform duration-300 mr-12 xl:mr-16 shrink-0">
               <Image 
                 src="/1.png" 
-                alt="Peek-A-Booth" 
-                width={200}
-                height={70}
-                className="hidden" // Hiding image for now to match screenshot text logo
+                alt="Peek-A-Booth PK Logo" 
+                width={300}
+                height={106}
+                className="h-9 md:h-12 lg:h-14 w-auto object-contain transition-all duration-300 dark:invert-0 light:invert"
+                id="navbar-logo"
               />
             </Link>
 
-            {/* Desktop Nav */}
-            <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
+            {/* Desktop Nav - Left Aligned */}
+            <nav className="hidden lg:flex items-center gap-6 xl:gap-8 flex-1">
               {navLinks.map((link) => (
                 link.hasDropdown ? (
                   <div
@@ -179,18 +163,21 @@ export default function Navbar() {
               ))}
             </nav>
 
-            {/* Right side widgets (Optional if needed) */}
-            <div className="hidden lg:flex items-center gap-4">
+            {/* Right side widgets */}
+            <div className="hidden lg:flex items-center gap-4 ml-auto">
                <ThemeToggle />
             </div>
 
             {/* Mobile Menu Toggle */}
-            <button
-              className="lg:hidden relative z-10 text-white hover:text-brand-neon transition-colors p-2"
-              onClick={() => setIsMobileOpen(!isMobileOpen)}
-            >
-              {isMobileOpen ? <X size={28} /> : <Menu size={28} />}
-            </button>
+            <div className="lg:hidden flex items-center gap-4 ml-auto">
+              <ThemeToggle />
+              <button
+                className="relative z-10 text-white hover:text-brand-neon transition-colors p-2"
+                onClick={() => setIsMobileOpen(!isMobileOpen)}
+              >
+                {isMobileOpen ? <X size={28} /> : <Menu size={28} />}
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -215,8 +202,8 @@ export default function Navbar() {
         style={{ pointerEvents: isMobileOpen ? "auto" : "none" }}
       >
         <div className="flex items-center justify-between mb-8 border-b border-white/10 pb-4">
-          <span className="text-white/60 text-sm font-bold tracking-widest uppercase">Theme</span>
-          <ThemeToggle />
+          <span className="text-white/60 text-sm font-bold tracking-widest uppercase">Navigation Menu</span>
+          <X size={24} className="text-white/40" onClick={() => setIsMobileOpen(false)} />
         </div>
 
         {navLinks.map((link) => (
