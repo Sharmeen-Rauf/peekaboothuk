@@ -3,19 +3,19 @@
 import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { Check, ArrowRight, ChevronLeft, Send, Phone, MapPin } from "lucide-react";
+import { Check, ArrowRight, ChevronLeft, Send, Phone, MapPin, Sparkles, Star, Plus, Minus } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { createBooking } from "@/lib/actions/booking";
 
 /* --- DATA & CONFIG --- */
 
 const eventTypes = [
-  { id: "wedding", name: "Wedding", icon: "WED", theme: "from-purple-900/60 via-[#050505] to-black" },
-  { id: "birthday", name: "Birthday", icon: "BIRT", theme: "from-pink-900/60 via-[#050505] to-black" },
-  { id: "corporate", name: "Corporate", icon: "CORP", theme: "from-blue-900/60 via-[#050505] to-black" },
-  { id: "graduation", name: "Graduation", icon: "GRAD", theme: "from-yellow-900/60 via-[#050505] to-black" },
-  { id: "party", name: "Party", icon: "PART", theme: "from-teal-900/60 via-[#050505] to-black" },
-  { id: "luxury", name: "Luxury Event", icon: "LUX", theme: "from-emerald-900/60 via-[#050505] to-black" },
+  { id: "wedding", name: "Wedding", icon: "💍", theme: "from-purple-900/60 via-[#050505] to-black" },
+  { id: "birthday", name: "Birthday", icon: "🎂", theme: "from-pink-900/60 via-[#050505] to-black" },
+  { id: "corporate", name: "Corporate", icon: "👔", theme: "from-blue-900/60 via-[#050505] to-black" },
+  { id: "graduation", name: "Graduation", icon: "🎓", theme: "from-yellow-900/60 via-[#050505] to-black" },
+  { id: "party", name: "Party", icon: "🎉", theme: "from-teal-900/60 via-[#050505] to-black" },
+  { id: "luxury", name: "Luxury Event", icon: "💎", theme: "from-emerald-900/60 via-[#050505] to-black" },
 ];
 
 const cities = [
@@ -33,9 +33,9 @@ const booths = [
 ];
 
 const addonsList = [
-  { id: "guestbook", name: "Guest Book", price: 10000, icon: "BOOK" },
-  { id: "props", name: "Premium Neon Props", price: 5000, icon: "PROP" },
-  { id: "redcarpet", name: "Red Carpet Setup", price: 15000, icon: "CAM" },
+  { id: "guestbook", name: "Guest Book", price: 10000, icon: "📖" },
+  { id: "props", name: "Premium Neon Props", price: 5000, icon: "🎭" },
+  { id: "redcarpet", name: "Red Carpet Setup", price: 15000, icon: "🎥" },
 ];
 
 const stepsConfig = [
@@ -44,6 +44,8 @@ const stepsConfig = [
   { id: 3, title: "Customize" },
   { id: 4, title: "Final Details" },
 ];
+
+const NOISE_SVG = "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
 export default function QuoteClient() {
   const router = useRouter();
@@ -146,14 +148,17 @@ export default function QuoteClient() {
 
   return (
     <div className={containerClass}>
+      <div className="fixed inset-0 z-0 pointer-events-none opacity-[0.03]" style={{ backgroundImage: NOISE_SVG, backgroundSize: "128px" }} />
+      
       <div className="container mx-auto px-6 max-w-7xl relative z-10">
         <div className="text-center mb-16">
           <motion.h1 initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
-            Get a Free Photo Booth Rental Quote
+            Get a Free Photo Booth <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Rental Quote</span>
           </motion.h1>
-          <p className="text-white/70 text-lg max-w-3xl mx-auto font-light leading-relaxed">
-            Ready to make your event unforgettable? Fill out our quick quote form below.
-          </p>
+          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-white/70 text-lg max-w-3xl mx-auto font-light leading-relaxed">
+            Ready to make your event unforgettable? Fill out our quick quote form below and we'll prepare a custom photo booth rental quote tailored to your event.
+          </motion.p>
         </div>
 
         <div className="flex flex-col lg:flex-row gap-12 items-start">
@@ -166,41 +171,64 @@ export default function QuoteClient() {
                 animate={{ width: progressPercent + "%" }} 
                 transition={{ duration: 0.5 }} 
               />
-              {stepsConfig.map((s) => (
-                <div key={s.id} className="relative z-10 flex flex-col items-center gap-2">
-                  <div className={"w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-500 " + (step >= s.id ? "bg-brand-neon text-white" : "bg-[#111] border border-white/20 text-white/50")}>
-                    {step > s.id ? <Check className="w-4 h-4" /> : s.id}
+              {stepsConfig.map((s) => {
+                const isActive = step >= s.id;
+                const isCompleted = step > s.id;
+                const circleClass = "w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-500 " + (isActive ? "bg-brand-neon text-white shadow-[0_0_15px_rgba(247,54,168,0.5)]" : "bg-[#111] border border-white/20 text-white/50");
+                const textClass = "absolute top-12 text-[10px] tracking-widest uppercase whitespace-nowrap transition-colors " + (isActive ? "text-brand-neon font-bold" : "text-white/30");
+                
+                return (
+                  <div key={s.id} className="relative z-10 flex flex-col items-center gap-2">
+                    <div className={circleClass}>
+                      {isCompleted ? <Check className="w-5 h-5" /> : s.id}
+                    </div>
+                    <span className={textClass}>{s.title}</span>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
-            <div className="mt-16 bg-black/40 backdrop-blur-xl border border-white/10 rounded-[2.5rem] p-8 md:p-12 shadow-2xl relative min-h-[500px]">
+            <div className="mt-20 bg-black/40 backdrop-blur-xl border border-white/10 rounded-[2.5rem] p-8 md:p-12 shadow-2xl relative min-h-[500px]">
               <AnimatePresence mode="wait">
                 {step === 1 && (
                   <motion.div key="step1" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-10">
+                    <div className="text-center md:text-left">
+                      <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Event Basics</h2>
+                      <p className="text-white/50">Where is the event and what are we celebrating?</p>
+                    </div>
+                    
                     <div>
-                      <h2 className="text-3xl font-extrabold mb-2">Event Basics</h2>
-                      <p className="text-white/50">Select your city and event type.</p>
+                      <h3 className="text-sm font-bold tracking-widest uppercase text-brand-neon mb-4 flex items-center gap-2"><MapPin className="w-4 h-4" /> Select City</h3>
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        {cities.map(c => {
+                          const btnClass = "py-3 px-2 rounded-xl text-sm font-bold transition-all border " + (city === c.id ? "bg-brand-neon border-brand-neon text-white shadow-[0_0_20px_rgba(247,54,168,0.4)]" : "bg-[#111] border-white/10 text-white/60 hover:bg-white/5");
+                          return (
+                            <button key={c.id} onClick={() => setCity(c.id)} className={btnClass}>
+                              {c.name}
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                      {cities.map(c => (
-                        <button key={c.id} onClick={() => setCity(c.id)} className={"py-3 px-2 rounded-xl text-sm font-bold border " + (city === c.id ? "bg-brand-neon border-brand-neon text-white" : "bg-[#111] border-white/10 text-white/60")}>
-                          {c.name}
-                        </button>
-                      ))}
+
+                    <div>
+                      <h3 className="text-sm font-bold tracking-widest uppercase text-brand-neon mb-4">Event Type</h3>
+                      <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        {eventTypes.map(ev => {
+                          const cardClass = "cursor-pointer rounded-2xl p-6 border-2 transition-all duration-300 flex flex-col items-center justify-center text-center gap-3 " + (eventType === ev.id ? "border-brand-neon bg-brand-neon/10 shadow-[0_0_30px_rgba(247,54,168,0.3)]" : "border-white/5 bg-white/5 hover:border-white/20");
+                          return (
+                            <motion.div key={ev.id} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }} onClick={() => setEventType(ev.id)} className={cardClass}>
+                              <span className="text-4xl drop-shadow-lg">{ev.icon}</span>
+                              <span className="font-bold tracking-wide">{ev.name}</span>
+                            </motion.div>
+                          );
+                        })}
+                      </div>
                     </div>
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                      {eventTypes.map(ev => (
-                        <div key={ev.id} onClick={() => setEventType(ev.id)} className={"cursor-pointer rounded-2xl p-6 border-2 transition-all flex flex-col items-center justify-center gap-3 " + (eventType === ev.id ? "border-brand-neon bg-brand-neon/10" : "border-white/5 bg-white/5")}>
-                          <span className="text-4xl">{ev.icon}</span>
-                          <span className="font-bold">{ev.name}</span>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="flex justify-end">
-                      <button onClick={nextStep} disabled={!eventType} className="bg-brand-neon text-white px-8 py-4 rounded-full font-bold uppercase tracking-widest text-sm disabled:opacity-50">
-                        Continue
+                    
+                    <div className="flex justify-end pt-4">
+                      <button onClick={nextStep} disabled={!eventType} className="bg-brand-neon hover:bg-white text-white hover:text-brand-neon px-10 py-4 rounded-full font-bold uppercase tracking-widest text-sm transition-all shadow-[0_0_20px_rgba(247,54,168,0.4)] disabled:opacity-50 flex items-center gap-2 group">
+                        Continue <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                       </button>
                     </div>
                   </motion.div>
@@ -209,48 +237,84 @@ export default function QuoteClient() {
                 {step === 2 && (
                   <motion.div key="step2" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-8">
                     <div className="flex items-center justify-between">
-                      <h2 className="text-3xl font-extrabold">Choose Booth</h2>
-                      <button onClick={prevStep} className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center"><ChevronLeft className="w-5 h-5" /></button>
+                      <div>
+                        <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Choose Booth</h2>
+                        <p className="text-white/50">Select the perfect experience for your event.</p>
+                      </div>
+                      <button onClick={prevStep} className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors"><ChevronLeft className="w-5 h-5" /></button>
                     </div>
+                    
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      {booths.map(booth => (
-                        <div key={booth.id} onClick={() => setSelectedBooth(booth.id)} className={"relative aspect-[4/3] rounded-3xl overflow-hidden cursor-pointer border-2 transition-all " + (selectedBooth === booth.id ? "border-brand-neon" : "border-transparent")}>
-                          <Image src={booth.img} alt={booth.name} fill className="object-cover opacity-50" />
-                          <div className="absolute bottom-5 left-5">
-                            <h3 className="text-xl font-extrabold text-white">{booth.name}</h3>
+                      {booths.map(booth => {
+                        const isSelected = selectedBooth === booth.id;
+                        const cardClass = "relative aspect-[4/3] rounded-3xl overflow-hidden cursor-pointer group transition-all duration-500 transform " + (isSelected ? "ring-2 ring-brand-neon ring-offset-4 ring-offset-black scale-[1.02]" : "hover:scale-[1.02]");
+                        const overlayClass = "absolute inset-0 bg-gradient-to-t transition-colors duration-500 " + (isSelected ? "from-brand-neon/90 via-black/40 to-transparent" : "from-black/90 via-black/40 to-transparent group-hover:from-brand-neon/60");
+                        
+                        return (
+                          <div key={booth.id} onClick={() => setSelectedBooth(booth.id)} className={cardClass}>
+                            <Image src={booth.img} alt={booth.name} fill className="object-cover opacity-50 group-hover:opacity-70 transition-opacity" />
+                            <div className={overlayClass} />
+                            <div className="absolute bottom-5 left-5 right-5">
+                              <h3 className="text-xl font-extrabold text-white mb-1">{booth.name}</h3>
+                              <p className="text-white/70 text-sm">{booth.desc}</p>
+                            </div>
+                            {isSelected && (
+                              <div className="absolute top-4 right-4 w-8 h-8 rounded-full bg-brand-neon flex items-center justify-center shadow-lg">
+                                <Check className="w-4 h-4 text-white" />
+                              </div>
+                            )}
                           </div>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
-                    <div className="flex justify-end">
-                      <button onClick={nextStep} disabled={!selectedBooth} className="bg-brand-neon text-white px-8 py-4 rounded-full font-bold uppercase tracking-widest text-sm disabled:opacity-50">
-                        Continue
+                    
+                    <div className="flex justify-end pt-4">
+                      <button onClick={nextStep} disabled={!selectedBooth} className="bg-brand-neon text-white px-10 py-4 rounded-full font-bold uppercase tracking-widest text-sm disabled:opacity-50 flex items-center gap-2 group">
+                        Continue <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                       </button>
                     </div>
                   </motion.div>
                 )}
 
                 {step === 3 && (
-                  <motion.div key="step3" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-8">
+                  <motion.div key="step3" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-10">
                     <div className="flex items-center justify-between">
-                      <h2 className="text-3xl font-extrabold">Customize</h2>
-                      <button onClick={prevStep} className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center"><ChevronLeft className="w-5 h-5" /></button>
+                      <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">Customize</h2>
+                      <button onClick={prevStep} className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors"><ChevronLeft className="w-5 h-5" /></button>
                     </div>
+
+                    <div className="bg-white/5 border border-white/10 rounded-2xl p-8">
+                      <div className="flex justify-between items-center mb-6">
+                        <h3 className="text-sm font-bold tracking-widest uppercase text-brand-neon">Rental Duration</h3>
+                        <span className="text-2xl font-black text-white">{hours} <span className="text-xs text-white/40 uppercase">Hours</span></span>
+                      </div>
+                      <input 
+                        type="range" min={currentBooth?.baseHours || 3} max="12" step="1" 
+                        value={hours} onChange={(e) => setHours(parseInt(e.target.value))} 
+                        className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-brand-neon" 
+                      />
+                    </div>
+
                     <div>
-                      <h3 className="text-sm font-bold uppercase text-brand-neon mb-4">Rental Duration ({hours} Hours)</h3>
-                      <input type="range" min={currentBooth?.baseHours || 3} max="12" step="1" value={hours} onChange={(e) => setHours(parseInt(e.target.value))} className="w-full accent-brand-neon" />
+                      <h3 className="text-sm font-bold tracking-widest uppercase text-brand-neon mb-4">Add-on Extras</h3>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        {addonsList.map(a => {
+                          const isAdded = addons.includes(a.id);
+                          const cardClass = "p-6 rounded-2xl border-2 cursor-pointer transition-all duration-300 flex flex-col gap-2 " + (isAdded ? "border-brand-neon bg-brand-neon/10 shadow-lg" : "border-white/5 bg-white/5 hover:border-white/10");
+                          return (
+                            <div key={a.id} onClick={() => toggleAddon(a.id)} className={cardClass}>
+                              <span className="text-2xl">{a.icon}</span>
+                              <p className="font-bold text-sm tracking-wide">{a.name}</p>
+                              <p className="text-xs text-white/40">PKR {formatPKR(a.price)}</p>
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                      {addonsList.map(a => (
-                        <div key={a.id} onClick={() => toggleAddon(a.id)} className={"p-4 rounded-2xl border-2 cursor-pointer transition-all " + (addons.includes(a.id) ? "border-brand-neon bg-brand-neon/10" : "border-white/5 bg-white/5")}>
-                          <p className="font-bold">{a.name}</p>
-                          <p className="text-xs text-white/50">PKR {formatPKR(a.price)}</p>
-                        </div>
-                      ))}
-                    </div>
+
                     <div className="flex justify-end">
-                      <button onClick={nextStep} className="bg-brand-neon text-white px-8 py-4 rounded-full font-bold uppercase tracking-widest text-sm">
-                        Continue
+                      <button onClick={nextStep} className="bg-brand-neon text-white px-10 py-4 rounded-full font-bold uppercase tracking-widest text-sm flex items-center gap-2 group">
+                        Continue <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                       </button>
                     </div>
                   </motion.div>
@@ -259,19 +323,28 @@ export default function QuoteClient() {
                 {step === 4 && (
                   <motion.div key="step4" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-8">
                     <div className="flex items-center justify-between">
-                      <h2 className="text-3xl font-extrabold">Final Details</h2>
-                      <button onClick={prevStep} className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center"><ChevronLeft className="w-5 h-5" /></button>
+                      <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">Final Details</h2>
+                      <button onClick={prevStep} className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors"><ChevronLeft className="w-5 h-5" /></button>
                     </div>
+
                     <form id="quote-form" onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <input type="text" name="firstName" placeholder="First Name" required value={details.firstName} onChange={handleDetailChange} className="bg-white/5 border border-white/10 rounded-xl p-4 text-white" />
-                      <input type="text" name="lastName" placeholder="Last Name" required value={details.lastName} onChange={handleDetailChange} className="bg-white/5 border border-white/10 rounded-xl p-4 text-white" />
-                      <input type="email" name="email" placeholder="Email Address" required value={details.email} onChange={handleDetailChange} className="bg-white/5 border border-white/10 rounded-xl p-4 text-white" />
-                      <input type="tel" name="phone" placeholder="Phone Number" required value={details.phone} onChange={handleDetailChange} className="bg-white/5 border border-white/10 rounded-xl p-4 text-white" />
-                      <input type="date" name="date" required value={details.date} onChange={handleDetailChange} className="bg-white/5 border border-white/10 rounded-xl p-4 text-white" />
-                      <input type="text" name="venue" placeholder="Event Venue" required value={details.venue} onChange={handleDetailChange} className="bg-white/5 border border-white/10 rounded-xl p-4 text-white" />
-                      <div className="md:col-span-2">
-                        <button type="submit" disabled={isSubmitting} className="w-full bg-brand-neon text-white px-8 py-4 rounded-full font-bold uppercase tracking-widest text-sm disabled:opacity-50">
-                          {isSubmitting ? "Submitting..." : "Get Quote"}
+                      <div className="space-y-4 md:col-span-2">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <input type="text" name="firstName" placeholder="First Name" required value={details.firstName} onChange={handleDetailChange} className="bg-white/5 border border-white/10 rounded-xl p-4 text-white focus:border-brand-neon outline-none transition-colors" />
+                          <input type="text" name="lastName" placeholder="Last Name" required value={details.lastName} onChange={handleDetailChange} className="bg-white/5 border border-white/10 rounded-xl p-4 text-white focus:border-brand-neon outline-none transition-colors" />
+                        </div>
+                        <input type="email" name="email" placeholder="Email Address" required value={details.email} onChange={handleDetailChange} className="bg-white/5 border border-white/10 rounded-xl p-4 text-white w-full focus:border-brand-neon outline-none transition-colors" />
+                        <input type="tel" name="phone" placeholder="Phone (WhatsApp preferred)" required value={details.phone} onChange={handleDetailChange} className="bg-white/5 border border-white/10 rounded-xl p-4 text-white w-full focus:border-brand-neon outline-none transition-colors" />
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <input type="date" name="date" required value={details.date} onChange={handleDetailChange} className="bg-white/5 border border-white/10 rounded-xl p-4 text-white focus:border-brand-neon outline-none transition-colors" />
+                          <input type="text" name="venue" placeholder="Event Venue / Location" required value={details.venue} onChange={handleDetailChange} className="bg-white/5 border border-white/10 rounded-xl p-4 text-white focus:border-brand-neon outline-none transition-colors" />
+                        </div>
+                        <textarea name="notes" placeholder="Any special requests or details?" value={details.notes} onChange={handleDetailChange} className="bg-white/5 border border-white/10 rounded-xl p-4 text-white w-full min-h-[100px] focus:border-brand-neon outline-none transition-colors" />
+                      </div>
+
+                      <div className="md:col-span-2 pt-4">
+                        <button type="submit" disabled={isSubmitting} className="w-full bg-brand-neon hover:bg-white text-white hover:text-brand-neon px-8 py-5 rounded-full font-bold uppercase tracking-widest text-sm transition-all shadow-lg disabled:opacity-50 flex items-center justify-center gap-2">
+                          {isSubmitting ? <div className="w-5 h-5 border-2 border-white/40 border-t-white rounded-full animate-spin" /> : <><Send className="w-4 h-4" /> Get Custom Quote</>}
                         </button>
                       </div>
                     </form>
@@ -282,19 +355,39 @@ export default function QuoteClient() {
           </div>
 
           <div className="w-full lg:w-1/3">
-            <div className="bg-white/5 border border-white/10 rounded-[2.5rem] p-8 sticky top-32">
-              <h2 className="text-2xl font-extrabold mb-6">Summary</h2>
-              <div className="space-y-4 mb-8">
-                <div className="flex justify-between text-sm">
-                  <span className="text-white/50">Base Price</span>
-                  <span>PKR {formatPKR(estimatedTotal)}</span>
+            <div className="bg-black/60 backdrop-blur-2xl border border-white/10 rounded-[2.5rem] p-8 sticky top-32 shadow-2xl">
+              <h2 className="text-2xl font-extrabold mb-8 tracking-tight uppercase">Quote <span className="text-brand-neon">Summary</span></h2>
+              
+              <div className="space-y-6 mb-8">
+                <div className="flex justify-between items-center group">
+                  <span className="text-white/40 text-xs font-bold uppercase tracking-widest">Base Pkg</span>
+                  <span className="text-white font-medium">PKR {formatPKR(estimatedTotal)}</span>
+                </div>
+                
+                <div className="flex justify-between items-center group">
+                  <span className="text-white/40 text-xs font-bold uppercase tracking-widest">Selected City</span>
+                  <span className="text-white font-medium">{cities.find(c => c.id === city)?.name}</span>
+                </div>
+
+                {currentBooth && (
+                  <div className="flex justify-between items-center group">
+                    <span className="text-white/40 text-xs font-bold uppercase tracking-widest">Booth Type</span>
+                    <span className="text-brand-glow text-sm font-bold">{currentBooth.name}</span>
+                  </div>
+                )}
+              </div>
+
+              <div className="border-t border-white/10 pt-8 mt-8">
+                <div className="flex flex-col gap-1">
+                  <span className="text-white/40 text-[10px] font-black uppercase tracking-[0.2em]">Estimated Total</span>
+                  <div className="flex justify-between items-end">
+                    <span className="text-4xl font-black text-brand-neon tracking-tighter">PKR {formatPKR(estimatedTotal)}</span>
+                  </div>
                 </div>
               </div>
-              <div className="border-t border-white/10 pt-6">
-                <div className="flex justify-between items-end">
-                  <span className="text-white/50 text-sm font-bold uppercase tracking-widest">Estimate</span>
-                  <span className="text-3xl font-black text-brand-neon">PKR {formatPKR(estimatedTotal)}</span>
-                </div>
+              
+              <div className="mt-8 p-4 bg-white/5 rounded-2xl border border-white/5">
+                <p className="text-[10px] text-white/40 leading-relaxed text-center uppercase tracking-widest">Final price may vary based on exact venue and timing.</p>
               </div>
             </div>
           </div>
