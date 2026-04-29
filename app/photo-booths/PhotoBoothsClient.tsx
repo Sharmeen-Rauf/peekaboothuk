@@ -2,66 +2,67 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight, Check, Sparkles } from "lucide-react";
-import { SectionHeader } from "@/components/ui/SectionHeader";
+import Image from "next/image";
+import { 
+  ArrowRight, Check, Sparkles, Star, 
+  Camera, Zap, Share2, Printer, 
+  Users, PartyPopper, Briefcase, Heart, 
+  GraduationCap, Baby, Home, Search
+} from "lucide-react";
 
 const boothServices = [
   {
     title: "Open Air Photo Booth",
+    image: "/wedding-photo-booth-rental-usa.png",
     description:
       "Our most popular option. Open Air Photo Booth gives a spacious, elegant setup that is perfect for group photos, large events, and corporate functions.",
     bullets: [
-      "High-resolution DSLR camera with studio-grade lighting",
-      "Custom backdrop and branded print templates",
-      "Unlimited instant photo prints for guests",
-      "Digital sharing via WhatsApp and email",
-      "Suitable for indoor and outdoor events",
-      "Ideal for weddings, corporate events, and Eid celebrations",
+      "High-resolution DSLR camera with studio lighting",
+      "Custom backdrops & branded templates",
+      "Unlimited instant prints for all guests",
+      "Digital sharing via WhatsApp & Email",
     ],
-    cta: "Explore Open Air Booth",
+    cta: "Explore Open Air",
     href: "/open-air-photo-booth-rental",
   },
   {
     title: "360 Photo Booth",
+    image: "/photo-booth-rental-360-cover.png",
     description:
       "Pakistan's most exciting photobooth experience. A rotating arm captures slow-motion video from every angle for highly shareable social content.",
     bullets: [
       "360-degree slow-motion video capture",
-      "Custom overlays, music, and branded templates",
-      "Instant sharing via WhatsApp and AirDrop",
-      "Dedicated on-site director for smooth operation",
-      "Platform available for all guests - kids and adults",
-      "Ideal for mehndi nights, brand activations, and galas",
+      "Custom overlays, music & branded templates",
+      "Instant sharing via WhatsApp & AirDrop",
+      "Dedicated on-site director & platform",
     ],
     cta: "Explore 360 Booth",
     href: "/360-photo-booth-rental",
   },
   {
     title: "Vogue Magazine Photo Booth",
+    image: "/magazine-booth.png",
     description:
       "Step into the spotlight with life-sized custom magazine covers that place your guests on their own personalized cover.",
     bullets: [
       "Life-sized illuminated magazine box",
-      "Fully customized cover headings and event branding",
+      "Fully customized headings & branding",
       "Instant high-quality prints as keepsakes",
-      "Red carpet vibe and glamorous aesthetic",
-      "Popular at weddings, mehndi nights, and brand events",
-      "Also known as mirror photo booth or magic mirror booth",
+      "Red carpet vibe & glamorous aesthetic",
     ],
     cta: "Explore Vogue Booth",
     href: "/vogue-magazine-photo-booth-rental",
   },
   {
     title: "Digital Photo Booth",
+    image: "/premium-photobooth.png",
     description:
       "A smart, modern selfie booth solution for all event types. Guests create GIFs, boomerangs, and photos delivered instantly to phones.",
     bullets: [
-      "DSLR or iPad-based digital booth setup",
-      "GIFs, boomerangs, and instant digital photos",
-      "Text-to-phone and WhatsApp sharing",
-      "Fully portable and mobile photo booth setup",
-      "Great for corporate events, university functions, and parties",
-      "No waiting - guests get their media instantly",
+      "DSLR or iPad-based modern setup",
+      "GIFs, Boomerangs & Digital Photos",
+      "Text-to-phone & WhatsApp sharing",
+      "Fully portable and mobile setup",
     ],
     cta: "Explore Digital Booth",
     href: "/digital-photo-booth-rental",
@@ -69,38 +70,28 @@ const boothServices = [
 ];
 
 const decisionGuide = [
-  "Want group photos with prints? -> Open Air Photo Booth",
-  "Want viral-worthy video content? -> 360 Photo Booth",
-  "Want a glamorous, high-fashion experience? -> Vogue Magazine Booth",
-  "Want digital-only, no printing needed? -> Digital Photo Booth",
+  { text: "Want group photos with prints?", target: "Open Air Photo Booth", icon: <Users className="w-5 h-5" /> },
+  { text: "Want viral-worthy video content?", target: "360 Photo Booth", icon: <Zap className="w-5 h-5" /> },
+  { text: "Want a high-fashion experience?", target: "Vogue Magazine Booth", icon: <Star className="w-5 h-5" /> },
+  { text: "Want digital-only / no prints?", target: "Digital Photo Booth", icon: <Share2 className="w-5 h-5" /> },
 ];
 
 const inclusions = [
-  "Professional on-site attendant throughout the event",
-  "Custom branded print design or digital overlay",
-  "Premium props, signage, and accessories",
-  "Full setup and teardown handled by our team",
-  "Unlimited photo sessions during your rental period",
-  "Digital gallery of all event photos sent after the event",
-  "WhatsApp and email sharing for all guests",
+  { text: "Professional on-site attendant", icon: <Users className="w-4 h-4" /> },
+  { text: "Custom branded templates", icon: <Sparkles className="w-4 h-4" /> },
+  { text: "Premium props & accessories", icon: <PartyPopper className="w-4 h-4" /> },
+  { text: "Full setup and teardown", icon: <Zap className="w-4 h-4" /> },
+  { text: "Unlimited photo sessions", icon: <Camera className="w-4 h-4" /> },
+  { text: "Instant WhatsApp sharing", icon: <Share2 className="w-4 h-4" /> },
 ];
 
 const eventTypes = [
-  "Wedding and Shaadi Photo Booth Rental",
-  "Birthday Party Photo Booth",
-  "Corporate Event and Brand Activation Photo Booth",
-  "Mehndi Night and Baraat Photo Booth",
-  "Eid Gatherings and Family Functions",
-  "University Events and Graduations",
-  "Baby Showers and Bridal Showers",
-  "Private Parties and House Parties",
-];
-
-const locations = [
-  "Photo Booth Rental Karachi - Pakistan's largest city",
-  "Photo Booth Rental Lahore - The city of culture and celebrations",
-  "Photo Booth Rental Islamabad - Premium corporate and private events",
-  "Photo Booth Rental Multan - Now serving the City of Saints",
+  { name: "Weddings & Mehndi", icon: <Heart className="w-4 h-4" /> },
+  { name: "Birthdays & Parties", icon: <PartyPopper className="w-4 h-4" /> },
+  { name: "Corporate & Brands", icon: <Briefcase className="w-4 h-4" /> },
+  { name: "Graduations", icon: <GraduationCap className="w-4 h-4" /> },
+  { name: "Baby Showers", icon: <Baby className="w-4 h-4" /> },
+  { name: "Private Gatherings", icon: <Home className="w-4 h-4" /> },
 ];
 
 const faqs = [
@@ -112,199 +103,202 @@ const faqs = [
     q: "Do your photo booths include a print option?",
     a: "Yes. Open Air and Vogue Magazine booths include instant photo prints. Digital Photo Booth is digital-only with instant WhatsApp sharing.",
   },
-  {
-    q: "How long does setup take?",
-    a: "Our team usually arrives 60 to 90 minutes before your event for setup. Teardown is handled by our team after the event.",
-  },
-  {
-    q: "Can photo booths be customized with our event theme?",
-    a: "Absolutely. Every booth can be customized with your theme, including overlays, print templates, backdrops, and props.",
-  },
 ];
 
 export default function PhotoBoothsClient() {
   return (
-    <main className="bg-background">
-      <section className="relative overflow-hidden pt-36 md:pt-44 pb-16 md:pb-20 border-b border-white/[0.05]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(247,54,168,0.16),transparent_40%),radial-gradient(circle_at_20%_80%,rgba(247,54,168,0.08),transparent_35%)] pointer-events-none" />
-        <div className="container mx-auto px-6 relative z-10 max-w-6xl">
-          <p className="text-brand-neon text-xs tracking-[0.2em] uppercase font-bold mb-4">Photo Booths (All)</p>
-          <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight max-w-5xl">
-            Photo Booths in Pakistan - Find the Perfect Booth for Your Event
-          </h1>
-          <p className="mt-6 text-white/70 text-sm md:text-lg leading-relaxed max-w-4xl">
-            Looking for the best photo booths in Pakistan? At Peek-A-Booth PK, we offer premium photobooth options for weddings, mehndi nights, corporate launches, birthday parties, and university events. Whether you need a portable photo booth for an intimate setup or a fully immersive mobile photo booth experience, we have you covered.
-          </p>
-          <Link
-            href="/get-a-quote"
-            className="inline-flex items-center gap-2 mt-8 bg-brand-neon hover:bg-brand-glow text-white px-7 py-3.5 rounded-full font-bold text-sm transition-all shadow-[0_0_30px_rgba(247,54,168,0.45)]"
+    <main className="bg-[#050505] min-h-screen text-white pt-32">
+      {/* ΓöÇΓöÇ HERO SECTION ΓöÇΓöÇ */}
+      <section className="relative overflow-hidden pb-12 pt-10">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(247,54,168,0.12),transparent_40%),radial-gradient(circle_at_20%_80%,rgba(247,54,168,0.06),transparent_35%)] pointer-events-none" />
+        <div className="container mx-auto px-6 relative z-10 max-w-5xl">
+          <motion.p 
+            initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+            className="text-brand-neon text-xs tracking-[0.4em] uppercase font-bold mb-4"
           >
-            Get a Free Quote <ArrowRight className="w-4 h-4" />
-          </Link>
+            Explore Services
+          </motion.p>
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
+            className="text-4xl md:text-6xl lg:text-7xl font-black leading-[1.1] tracking-tight mb-8"
+          >
+            Pakistan&apos;s Premium<br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Photo Booth Collection</span>
+          </h1 >
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
+            className="text-white/60 text-base md:text-lg leading-relaxed max-w-3xl font-light"
+          >
+            From viral 360 videos to high-fashion magazine covers, we bring the world&apos;s most exciting photo experiences to Karachi, Lahore, Islamabad, and Multan.
+          </motion.p>
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
+            className="mt-10"
+          >
+            <Link
+              href="/get-a-quote"
+              className="inline-flex items-center gap-3 bg-brand-neon hover:bg-brand-glow text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all shadow-[0_10px_40px_rgba(247,54,168,0.4)]"
+            >
+              Start Your Booking <ArrowRight className="w-5 h-5" />
+            </Link>
+          </motion.div>
         </div>
       </section>
 
-      <section className="py-12 md:py-16">
-        <div className="container mx-auto px-6 max-w-6xl">
-          <SectionHeader
-            title="Our Photo Booth Services in Pakistan"
-            subtitle="Browse our complete range of photo booth services and explore features, pricing, and availability in your city."
-            align="left"
-          />
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {/* ΓöÇΓöÇ SERVICE CARDS ΓöÇΓöÇ */}
+      <section className="py-20 relative">
+        <div className="container mx-auto px-6 max-w-7xl">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {boothServices.map((service, idx) => (
               <motion.article
                 key={service.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.05 }}
-                className="rounded-3xl border border-white/[0.07] bg-card p-6 md:p-8"
+                transition={{ duration: 0.6, delay: idx * 0.1 }}
+                className="group relative h-[500px] md:h-[600px] rounded-[3rem] overflow-hidden border border-white/5"
               >
-                <p className="text-brand-neon text-xs font-bold tracking-[0.18em] uppercase mb-3">Service 0{idx + 1}</p>
-                <h3 className="text-2xl font-bold mb-3">{service.title}</h3>
-                <p className="text-white/65 text-sm leading-relaxed mb-5">{service.description}</p>
-                <ul className="space-y-2 mb-6">
-                  {service.bullets.map((point) => (
-                    <li key={point} className="flex items-start gap-2 text-sm text-white/80">
-                      <Check className="w-4 h-4 text-brand-neon mt-0.5 shrink-0" />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href={service.href}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-brand-neon transition-colors"
-                >
-                  {service.cta} <ArrowRight className="w-4 h-4" />
-                </Link>
+                <Image src={service.image} alt={service.title} fill className="object-cover transition-transform duration-1000 group-hover:scale-110" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+                
+                <div className="absolute inset-0 p-8 md:p-12 flex flex-col justify-end">
+                  <div className="bg-black/20 backdrop-blur-xl border border-white/10 rounded-[2.5rem] p-8 md:p-10 transform transition-transform duration-500 group-hover:-translate-y-4">
+                    <span className="text-brand-neon text-[10px] font-black tracking-[0.3em] uppercase mb-4 block">Booth Style 0{idx + 1}</span>
+                    <h3 className="text-2xl md:text-3xl font-black mb-4">{service.title}</h3>
+                    <p className="text-white/60 text-sm md:text-base leading-relaxed mb-6 font-light">{service.description}</p>
+                    
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+                      {service.bullets.map((point) => (
+                        <div key={point} className="flex items-center gap-2 text-[11px] font-medium text-white/80">
+                          <Check className="w-4 h-4 text-brand-neon shrink-0" />
+                          <span>{point}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <Link
+                      href={service.href}
+                      className="inline-flex items-center gap-2 text-sm font-black tracking-widest uppercase text-white hover:text-brand-neon transition-colors group/link"
+                    >
+                      Explore {service.title} <ArrowRight className="w-5 h-5 group-hover/link:translate-x-1 transition-transform" />
+                    </Link>
+                  </div>
+                </div>
               </motion.article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-12 md:py-16 border-y border-white/[0.05]">
-        <div className="container mx-auto px-6 max-w-6xl">
-          <SectionHeader
-            title="Not Sure Which Photo Booth is Right for You?"
-            subtitle="Quick guide to choose the perfect photo booth near me setup for your event."
-            align="left"
-          />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {decisionGuide.map((item) => (
-              <div key={item} className="rounded-2xl border border-white/[0.06] bg-white/[0.02] px-5 py-4 text-sm text-white/85">
-                {item}
-              </div>
+      {/* ΓöÇΓöÇ DECISION GUIDE ΓöÇΓöÇ */}
+      <section className="py-20 bg-[#080808] border-y border-white/5">
+        <div className="container mx-auto px-6 max-w-5xl">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-5xl font-black tracking-tight mb-6">Find Your <span className="text-brand-neon">Match</span></h2>
+            <p className="text-white/50 max-w-2xl mx-auto font-light">Quick guide to choose the perfect booth for your event goals.</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {decisionGuide.map((item, i) => (
+              <motion.div 
+                key={item.text}
+                initial={{ opacity: 0, x: i % 2 === 0 ? -20 : 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                className="flex items-center gap-6 p-6 rounded-[2rem] bg-white/5 border border-white/10 hover:border-brand-neon/40 transition-all group"
+              >
+                <div className="w-14 h-14 rounded-2xl bg-brand-neon/10 text-brand-neon flex items-center justify-center group-hover:bg-brand-neon group-hover:text-white transition-all duration-500">
+                  {item.icon}
+                </div>
+                <div>
+                  <p className="text-sm font-bold text-white mb-1">{item.text}</p>
+                  <p className="text-brand-neon text-xs font-black tracking-widest uppercase">Select {item.target}</p>
+                </div>
+              </motion.div>
             ))}
           </div>
-          <p className="mt-6 text-white/65 text-sm">
-            Still not sure? Our team helps you choose based on event type, guest count, venue, and budget.
-          </p>
-          <Link href="/contact-us" className="inline-flex items-center gap-2 mt-5 bg-white/10 hover:bg-brand-neon text-white px-6 py-3 rounded-full text-sm font-bold transition-colors">
-            Talk to Our Team <ArrowRight className="w-4 h-4" />
-          </Link>
         </div>
       </section>
 
-      <section className="py-12 md:py-16">
-        <div className="container mx-auto px-6 max-w-6xl">
-          <SectionHeader title="Every Photo Booth Comes with Premium Inclusions" align="left" />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {inclusions.map((item) => (
-              <div key={item} className="flex items-start gap-2 rounded-xl px-4 py-3 bg-white/[0.02] border border-white/[0.06] text-sm text-white/80">
-                <Sparkles className="w-4 h-4 text-brand-neon mt-0.5 shrink-0" />
-                <span>{item}</span>
+      {/* ΓöÇΓöÇ INCLUSIONS & EVENTS ΓöÇΓöÇ */}
+      <section className="py-20">
+        <div className="container mx-auto px-6 max-w-7xl">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
+            {/* Inclusions */}
+            <div>
+              <div className="flex items-center gap-4 mb-10">
+                <div className="w-10 h-10 rounded-xl bg-brand-neon text-white flex items-center justify-center">
+                  <Sparkles className="w-5 h-5" />
+                </div>
+                <h3 className="text-2xl font-black tracking-tight">Premium Inclusions</h3>
               </div>
-            ))}
-          </div>
-          <Link href="/pricing" className="inline-flex items-center gap-2 mt-6 bg-brand-neon hover:bg-brand-glow text-white px-6 py-3 rounded-full text-sm font-bold transition-colors">
-            View Pricing Packages <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </section>
-
-      <section className="py-12 md:py-16 border-y border-white/[0.05]">
-        <div className="container mx-auto px-6 max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-10">
-          <div>
-            <SectionHeader title="Photo Booths for Every Occasion in Pakistan" align="left" />
-            <ul className="space-y-2">
-              {eventTypes.map((item) => (
-                <li key={item} className="text-sm text-white/80">
-                  - {item}
-                </li>
-              ))}
-            </ul>
-            <Link href="/events" className="inline-flex items-center gap-2 mt-6 text-sm font-bold text-brand-neon hover:text-white transition-colors">
-              Explore Events We Cover <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-          <div>
-            <SectionHeader title="Photo Booth Services Available Across Pakistan" align="left" />
-            <ul className="space-y-2">
-              {locations.map((item) => (
-                <li key={item} className="text-sm text-white/80">
-                  - {item}
-                </li>
-              ))}
-            </ul>
-            <p className="text-sm text-white/65 mt-4">Planning an event in another city? We travel. Get in touch.</p>
-            <Link href="/get-a-quote" className="inline-flex items-center gap-2 mt-5 text-sm font-bold text-brand-neon hover:text-white transition-colors">
-              Check Your City <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-12 md:py-16">
-        <div className="container mx-auto px-6 max-w-6xl">
-          <SectionHeader title="What Our Clients Say About Our Photo Booths" align="left" />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="rounded-2xl border border-white/[0.06] bg-card p-6">
-              <p className="text-white font-semibold mb-2">"Absolutely worth every rupee!"</p>
-              <p className="text-sm text-white/70">
-                The 360 booth was the star of our wedding. Every single guest was lining up to use it. Peek-A-Booth PK's team was very professional and managed setup perfectly.
-              </p>
-              <p className="mt-4 text-brand-neon text-xs font-bold">- Nadia K., Lahore</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {inclusions.map((item) => (
+                  <div key={item.text} className="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                    <div className="text-brand-neon">{item.icon}</div>
+                    <span className="text-sm font-medium text-white/80">{item.text}</span>
+                  </div>
+                ))}
+              </div>
             </div>
-            <div className="rounded-2xl border border-white/[0.06] bg-card p-6">
-              <p className="text-white font-semibold mb-2">"The best photo booth company in Karachi!"</p>
-              <p className="text-sm text-white/70">
-                We used the open air photo booth for our corporate event and it was a hit. The branded prints were a great giveaway for clients. We will book again.
-              </p>
-              <p className="mt-4 text-brand-neon text-xs font-bold">- Usman T., Corporate Client, Karachi</p>
+
+            {/* Event Types */}
+            <div>
+              <div className="flex items-center gap-4 mb-10">
+                <div className="w-10 h-10 rounded-xl bg-white/10 text-white flex items-center justify-center">
+                  <PartyPopper className="w-5 h-5" />
+                </div>
+                <h3 className="text-2xl font-black tracking-tight">Perfect For Every Occasion</h3>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                {eventTypes.map((item) => (
+                  <div key={item.name} className="flex items-center gap-4 p-4 rounded-2xl border border-white/5 hover:border-white/20 transition-colors">
+                    <div className="text-white/40">{item.icon}</div>
+                    <span className="text-sm font-medium text-white/60">{item.name}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-          <Link href="/get-a-quote" className="inline-flex items-center gap-2 mt-6 bg-brand-neon hover:bg-brand-glow text-white px-6 py-3 rounded-full text-sm font-bold transition-colors">
-            Get a Free Quote Today <ArrowRight className="w-4 h-4" />
-          </Link>
         </div>
       </section>
 
-      <section className="py-12 md:py-16 border-t border-white/[0.05]">
-        <div className="container mx-auto px-6 max-w-6xl">
-          <SectionHeader title="Frequently Asked Questions About Our Photo Booths" align="left" />
+      {/* ΓöÇΓöÇ FAQ ΓöÇΓöÇ */}
+      <section className="py-20 bg-black border-t border-white/5">
+        <div className="container mx-auto px-6 max-w-4xl">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-black tracking-tight mb-4">Common Questions</h2>
+            <p className="text-white/40 font-light">Everything you need to know about our booth rentals.</p>
+          </div>
           <div className="space-y-4">
             {faqs.map((item) => (
-              <div key={item.q} className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5">
-                <h3 className="font-semibold text-white mb-2">{item.q}</h3>
-                <p className="text-sm text-white/70">{item.a}</p>
+              <div key={item.q} className="rounded-[2rem] border border-white/10 bg-[#0a0a0a] p-8 hover:border-brand-neon/40 transition-colors">
+                <h3 className="text-lg font-bold text-white mb-3 flex items-center gap-3">
+                  <div className="w-2 h-2 rounded-full bg-brand-neon" />
+                  {item.q}
+                </h3>
+                <p className="text-white/50 text-sm leading-relaxed pl-5 border-l border-brand-neon/20 ml-1">{item.a}</p>
               </div>
             ))}
           </div>
-          <Link href="/get-a-quote" className="inline-flex items-center gap-2 mt-6 bg-white/10 hover:bg-brand-neon text-white px-6 py-3 rounded-full text-sm font-bold transition-colors">
-            Book Your Photo Booth Now <ArrowRight className="w-4 h-4" />
-          </Link>
+          
+          <div className="mt-16 text-center">
+            <Link href="/get-a-quote" className="inline-flex items-center gap-3 bg-white text-black hover:bg-brand-neon hover:text-white px-10 py-5 rounded-full font-black text-xs tracking-widest uppercase transition-all duration-500">
+              Check Availability & Rates <ArrowRight className="w-5 h-5" />
+            </Link>
+          </div>
         </div>
       </section>
 
-      <section className="py-10 border-t border-white/[0.05] bg-black">
+      {/* ΓöÇΓöÇ FOOTER SEO ΓöÇΓöÇ */}
+      <section className="py-12 border-t border-white/5 bg-[#030303]">
         <div className="container mx-auto px-6 max-w-5xl">
-          <p className="text-white/35 text-[11px] leading-relaxed text-center">
-            Peek-A-Booth PK offers the widest range of photo booths in Pakistan - from classic open air photo booths to immersive 360 experiences, glamorous Vogue magazine booths, and modern digital selfie booths. Our portable, mobile photo booth services are available for weddings, corporate events, birthdays, and private parties across Karachi, Lahore, Islamabad, and Multan. Book your photo booth today and give your guests an experience they'll never forget.
+          <p className="text-white/30 text-[10px] leading-relaxed text-center tracking-wide uppercase">
+            Peek-A-Booth PK offers the widest range of photo booths in Pakistan - from classic open air photo booths to immersive 360 experiences, glamorous Vogue magazine booths, and modern digital selfie booths. Our portable, mobile photo booth services are available for weddings, corporate events, birthdays, and private parties across Karachi, Lahore, Islamabad, and Multan.
           </p>
         </div>
       </section>
     </main>
   );
 }
+

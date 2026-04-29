@@ -161,10 +161,10 @@ export default function PricingClient() {
   };
 
   return (
-    <div className="bg-[#050505] min-h-screen text-white selection:bg-brand-neon/30 pt-32">
+    <div className="bg-[#050505] min-h-screen text-white selection:bg-brand-neon/30 pt-16">
       
       {/* ΓöÇΓöÇ HEADER ΓöÇΓöÇ */}
-      <section className="relative overflow-hidden pb-12 pt-10">
+      <section className="relative overflow-hidden pb-8 pt-6">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-brand-neon/5 blur-[150px] rounded-full pointer-events-none" />
         
         <div className="container mx-auto px-6 relative z-10 text-center">
@@ -188,7 +188,7 @@ export default function PricingClient() {
       </section>
 
       {/* ΓöÇΓöÇ PRICING CARDS ΓöÇΓöÇ */}
-      <section className="relative z-10 pb-24 pt-10">
+      <section className="relative z-10 pb-12 pt-6">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-[1400px] mx-auto items-stretch">
             {packages.map((plan, i) => (
@@ -270,13 +270,13 @@ export default function PricingClient() {
       </section>
 
       {/* ΓöÇΓöÇ PREMIUM ADD-ONS REDESIGN ΓöÇΓöÇ */}
-      <section className="py-24 bg-[#080808] border-y border-white/5 relative overflow-hidden">
+      <section className="py-12 bg-[#080808] border-y border-white/5 relative overflow-hidden">
         {/* Ambient background glows */}
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-neon/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-brand-glow/5 blur-[120px] rounded-full translate-y-1/2 -translate-x-1/2 pointer-events-none" />
 
         <div className="container mx-auto px-6 max-w-7xl relative z-10">
-           <div className="text-center mb-20">
+           <div className="text-center mb-12">
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
@@ -298,7 +298,7 @@ export default function PricingClient() {
            </div>
 
            {/* Featured Row */}
-           <div className="mb-20">
+           <div className="mb-12">
              <div className="flex items-center gap-4 mb-10">
                <div className="w-12 h-12 rounded-2xl bg-brand-neon text-white flex items-center justify-center shadow-[0_0_20px_rgba(247,54,168,0.4)]">
                  <Star className="w-6 h-6" />
@@ -405,7 +405,7 @@ export default function PricingClient() {
              )}
            </AnimatePresence>
 
-           <div className="mt-32 text-center">
+           <div className="mt-16 text-center">
               <Link 
                 href="/get-a-quote" 
                 className="inline-flex items-center gap-4 px-12 py-6 bg-white text-black hover:bg-brand-neon hover:text-white rounded-full font-black text-base tracking-[0.2em] uppercase transition-all duration-500 shadow-[0_20px_60px_rgba(0,0,0,0.6)] hover:shadow-[0_20px_60px_rgba(247,54,168,0.4)] group"
@@ -417,7 +417,7 @@ export default function PricingClient() {
       </section>
 
       {/* ΓöÇΓöÇ LOCATIONS ΓöÇΓöÇ */}
-      <section className="py-24 bg-black">
+      <section className="py-12 bg-black">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="bg-gradient-to-b from-[#0d0d0d] to-black border border-white/10 rounded-[3rem] p-8 md:p-16 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-neon/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2" />
@@ -461,7 +461,7 @@ export default function PricingClient() {
       </section>
 
       {/* ΓöÇΓöÇ WHY CHOOSE US ΓöÇΓöÇ */}
-      <section className="py-20 bg-black border-t border-white/5 relative overflow-hidden">
+      <section className="py-12 bg-black border-t border-white/5 relative overflow-hidden">
         <div className="container mx-auto px-6 max-w-6xl relative z-10">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight">Best Value in Pakistan</h2>
@@ -484,7 +484,7 @@ export default function PricingClient() {
       </section>
 
       {/* ΓöÇΓöÇ FAQ ΓöÇΓöÇ */}
-      <section className="py-20 bg-black border-t border-white/5">
+      <section className="py-12 bg-black border-t border-white/5">
         <div className="container mx-auto px-6 max-w-4xl">
           <div className="text-center mb-16">
             <p className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Support</p>
