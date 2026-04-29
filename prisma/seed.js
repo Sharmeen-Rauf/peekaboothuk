@@ -20,6 +20,17 @@ async function main() {
     });
   }
 
+  // 2. Create Admin User
+  await prisma.user.upsert({
+    where: { email: "info@peekaboothpk.com" },
+    update: { role: "SUPER_ADMIN" },
+    create: {
+      email: "info@peekaboothpk.com",
+      name: "Peek-A-Booth Admin",
+      role: "SUPER_ADMIN",
+    },
+  });
+
   console.log("Seed finished!");
 }
 
