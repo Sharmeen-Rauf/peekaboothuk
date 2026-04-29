@@ -1,4 +1,4 @@
-import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
+import { clerkMiddleware, createRouteMatcher, clerkClient } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 
 const isPublicRoute = createRouteMatcher([
@@ -26,19 +26,29 @@ const isPublicRoute = createRouteMatcher([
 const isAdminRoute = createRouteMatcher(["/admin(.*)"]);
 const isStaffRoute = createRouteMatcher(["/staff(.*)"]);
 
-export default clerkMiddleware((auth, req) => {
+export default clerkMiddleware(async (auth, req) => {
   if (isPublicRoute(req)) return;
 
   // Protect all non-public routes
-  auth().protect();
+  const authObj = auth();
+  authObj.protect();
 
   // Restrict /admin routes to the primary admin email
   if (isAdminRoute(req)) {
-    const { sessionClaims } = auth();
-    const userEmail = (sessionClaims?.email as string) || "";
+    const { userId } = authObj;
+    
+    if (!userId) {
+      const url = new URL("/sign-in", req.url);
+      return NextResponse.redirect(url);
+    }
+
+    // Fetch user details to verify email
+    const user = await clerkClient.users.getUser(userId);
+    const userEmail = user.emailAddresses.find(e => e.id === user.primaryEmailAddressId)?.emailAddress;
     const allowedAdmin = "info@peekaboothpk.com";
     
     if (userEmail !== allowedAdmin) {
+      console.log(`Unauthorized admin access attempt by: ${userEmail}`);
       const url = new URL("/", req.url);
       return NextResponse.redirect(url);
     }
