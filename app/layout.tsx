@@ -12,7 +12,13 @@ export const metadata: Metadata = {
   title: "Peekabooth PK | Premium Photo Booth Rentals",
   description: "Elevate your events with our high-end, immersive photo booth experiences. Serving luxury weddings, corporate events, and exclusive parties in Pakistan.",
   icons: {
-    icon: "/icon.svg",
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon.png", type: "image/png" },
+    ],
+  },
+  verification: {
+    google: "googleacca92ec1c44be4a",
   },
 };
 
