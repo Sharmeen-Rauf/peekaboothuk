@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export default function LocationsMap() {
   return (
-    <section className="relative py-20 md:py-28 bg-background overflow-hidden border-t border-white/5">
+    <section className="relative py-20 md:py-28 bg-background overflow-hidden border-t border-white/[0.03]">
       {/* Background Map Image */}
       <div 
         className="absolute inset-0 z-0 opacity-20 dark:opacity-60 mix-blend-multiply dark:mix-blend-screen pointer-events-none bg-center bg-no-repeat"

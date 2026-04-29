@@ -15,7 +15,7 @@ export default function AvailabilityChecker() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-card border border-border p-8 md:p-10 lg:p-14 rounded-[2rem] md:rounded-[3rem] relative overflow-hidden shadow-2xl"
+          className="bg-card border border-white/[0.06] p-8 md:p-10 lg:p-14 rounded-[2rem] md:rounded-[3rem] relative overflow-hidden shadow-2xl"
         >
           {/* Subtle background glow inside the card */}
           <div className="absolute top-1/2 right-[10%] -translate-y-1/2 w-96 h-96 bg-brand-neon/10 rounded-full blur-[100px] pointer-events-none"></div>
@@ -44,7 +44,7 @@ export default function AvailabilityChecker() {
                   type="date" 
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="w-full bg-surface border border-border hover:border-foreground/20 rounded-2xl py-4 pl-12 pr-4 text-foreground/80 placeholder-foreground/40 focus:outline-none focus:border-brand-neon/50 focus:ring-1 focus:ring-brand-neon/50 transition-all dark:[color-scheme:dark] light:[color-scheme:light] text-sm font-medium"
+                  className="w-full bg-surface border border-white/[0.06] hover:border-foreground/20 rounded-2xl py-4 pl-12 pr-4 text-foreground/80 placeholder-foreground/40 focus:outline-none focus:border-brand-neon/50 focus:ring-1 focus:ring-brand-neon/50 transition-all dark:[color-scheme:dark] light:[color-scheme:light] text-sm font-medium"
                 />
               </div>
               
@@ -58,7 +58,7 @@ export default function AvailabilityChecker() {
                   placeholder="Event City"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  className="w-full bg-surface border border-border hover:border-foreground/20 rounded-2xl py-4 pl-12 pr-4 text-foreground/80 placeholder-foreground/40 focus:outline-none focus:border-brand-neon/50 focus:ring-1 focus:ring-brand-neon/50 transition-all text-sm font-medium"
+                  className="w-full bg-surface border border-white/[0.06] hover:border-foreground/20 rounded-2xl py-4 pl-12 pr-4 text-foreground/80 placeholder-foreground/40 focus:outline-none focus:border-brand-neon/50 focus:ring-1 focus:ring-brand-neon/50 transition-all text-sm font-medium"
                 />
               </div>
               
