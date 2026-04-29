@@ -111,7 +111,7 @@ function Scene1Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="text-base md:text-lg text-white/80 mb-10 max-w-2xl mx-auto font-light leading-relaxed"
+          className="text-base md:text-lg text-white/80 mb-10 max-w-3xl mx-auto font-light leading-relaxed"
         >
           Make your next event go viral! The 360 Photo Booth is the most exciting, shareable, and talked-about photo booth experience in Pakistan. A professional-grade rotating arm sweeps 360 degrees around your guests.
         </motion.p>
@@ -419,7 +419,7 @@ function Scene6CTA() {
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-neon/30 to-transparent" />
       </div>
 
-      <div className="container mx-auto px-6 max-w-4xl relative z-10 text-center">
+      <div className="container mx-auto px-6 max-w-5xl relative z-10 text-center">
         <motion.div
           initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger}
         >
@@ -431,7 +431,7 @@ function Scene6CTA() {
               Unforgettable.
             </span>
           </motion.h2>
-          <motion.p variants={fadeUp} className="text-white/50 text-lg md:text-xl max-w-xl mx-auto mb-12 font-light leading-relaxed">
+          <motion.p variants={fadeUp} className="text-white/50 text-lg md:text-xl max-w-3xl mx-auto mb-12 font-light leading-relaxed">
             One moment on the platform. A lifetime of memories shared.
           </motion.p>
           <motion.div variants={fadeUp} className="flex flex-wrap gap-5 justify-center">

@@ -63,13 +63,13 @@ export default function MagazineClient() {
           <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/30" />
         </div>
-        <div className="container mx-auto px-6 max-w-3xl relative z-10 pt-32 pb-20 text-center mx-auto">
+        <div className="container mx-auto px-6 max-w-5xl relative z-10 pt-32 pb-20 text-center mx-auto">
           <motion.p initial={{ opacity:0,y:10 }} animate={{ opacity:1,y:0 }} transition={{ duration:0.8,delay:0.3 }} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-4">Be the Cover Star</motion.p>
           <motion.h1 initial={{ opacity:0,y:20 }} animate={{ opacity:1,y:0 }} transition={{ duration:1,delay:0.5,ease:[0.16,1,0.3,1] }} className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] mb-5">
             Vogue Magazine{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-neon to-brand-glow">Photo Booth Rental</span> in Pakistan
           </motion.h1>
-          <motion.div initial={{ opacity:0,y:20 }} animate={{ opacity:1,y:0 }} transition={{ duration:1,delay:0.7 }} className="text-white/70 text-base md:text-lg max-w-xl mx-auto mb-8 leading-relaxed font-light">
+          <motion.div initial={{ opacity:0,y:20 }} animate={{ opacity:1,y:0 }} transition={{ duration:1,delay:0.7 }} className="text-white/70 text-base md:text-lg max-w-3xl mx-auto mb-8 leading-relaxed font-light">
             <p className="mb-2">Imagine walking up to a life-sized magazine box and seeing your name on the cover of Vogue. That's exactly the experience our Vogue Magazine Photo Booth delivers — and it's available for your next event in Pakistan!</p>
             <p>The Vogue Magazine Photo Booth is one of the most unique, glamorous, and Instagram-worthy additions to any event.</p>
           </motion.div>
@@ -332,14 +332,6 @@ export default function MagazineClient() {
         </div>
       </section>
 
-      {/* FOOTER SEO TEXT */}
-      <section className="py-12 bg-[#050505] border-t border-white/5">
-        <div className="container mx-auto px-6 max-w-4xl text-center">
-          <p className="text-white/40 text-xs leading-relaxed">
-            Peek-A-Booth PK offers premium Vogue Magazine Photo Booth rental services across Pakistan. Our magic mirror photo booth and selfie mirror photo booth experiences are available for weddings, mehndi nights, birthday parties, corporate events, and private gatherings in Karachi, Lahore, Islamabad, and Multan. With custom magazine cover designs, instant high-quality prints, and a truly glamorous experience, our magazine photo booth rental is the most unique and memorable addition to any event in Pakistan. Book your magazine photo booth rental today!
-          </p>
-        </div>
-      </section>
 
       {/* ── CONTACT ── */}
       <Contact />

@@ -78,13 +78,13 @@ export default function OpenAirPage() {
           <div className="absolute inset-0 bg-black/60" />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/30" />
         </div>
-        <div className="container mx-auto px-6 max-w-3xl relative z-10 pt-32 pb-20 text-center">
+        <div className="container mx-auto px-6 max-w-5xl relative z-10 pt-32 pb-20 text-center">
           <p className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-4">Open Air Photo Booth</p>
-          <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight mb-5">
+          <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-5">
             Open Air Photo Booth{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-neon to-brand-glow">Rental in Pakistan</span>
           </h1>
-          <p className="text-white/70 text-sm md:text-base max-w-lg mx-auto mb-8 leading-relaxed font-light">
+          <p className="text-white/70 text-base md:text-lg max-w-3xl mx-auto mb-8 leading-relaxed font-light">
             Looking for a spacious, fun, and stylish photo booth for your next event? Our Open Air Photo Booth Rental is Pakistan's most popular choice for weddings, corporate events, birthday parties, and family gatherings. With no enclosed walls, the open air setup allows for large group shots, flexible backdrops, and a truly social experience that keeps your guests entertained.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
