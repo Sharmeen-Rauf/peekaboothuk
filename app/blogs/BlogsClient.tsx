@@ -17,7 +17,7 @@ const blogPosts = [
   {
     id: 2,
     title: "How to Choose the Right Photo Booth for Your Event in Pakistan",
-    excerpt: "Open Air vs 360 vs Vogue Magazine vs Digital ΓÇö which photo booth is right for your event? This guide breaks down everything you need to consider.",
+    excerpt: "Open Air vs 360 vs Vogue Magazine vs Digital - which photo booth is right for your event? This guide breaks down everything you need to consider.",
     category: "Guides",
     image: "/booth-setup-12.jpg",
     date: "April 20, 2026"
@@ -25,7 +25,7 @@ const blogPosts = [
   {
     id: 3,
     title: "10 Creative Photo Booth Backdrop Ideas for Pakistani Weddings",
-    excerpt: "From floral walls and LED balloon arches to vintage fabric drapes ΓÇö explore 10 stunning backdrop ideas that will make your booth pop.",
+    excerpt: "From floral walls and LED balloon arches to vintage fabric drapes - explore 10 stunning backdrop ideas that will make your booth pop.",
     category: "Inspiration",
     image: "/booth-setup-6.jpg",
     date: "April 15, 2026"
@@ -33,7 +33,7 @@ const blogPosts = [
   {
     id: 4,
     title: "Why Corporate Events in Pakistan Need a Branded Photo Booth",
-    excerpt: "Branded photo booths are more than just entertainment ΓÇö they&apos;re powerful marketing tools. Discover how companies use them for engagement.",
+    excerpt: "Branded photo booths are more than just entertainment - they&apos;re powerful marketing tools. Discover how companies use them for engagement.",
     category: "Corporate",
     image: "/booth-setup-5.jpg",
     date: "April 10, 2026"
@@ -41,7 +41,7 @@ const blogPosts = [
   {
     id: 5,
     title: "The Ultimate Birthday Party Photo Booth Guide for Pakistan",
-    excerpt: "Everything you need to know about adding a photo booth to your birthday party ΓÇö from themes to props and making the most of your rental.",
+    excerpt: "Everything you need to know about adding a photo booth to your birthday party - from themes to props and making the most of your rental.",
     category: "Birthdays",
     image: "/booth-setup-4.jpg",
     date: "April 05, 2026"

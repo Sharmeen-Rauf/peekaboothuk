@@ -61,7 +61,7 @@ export default function LahoreClient() {
             transition={{ duration: 1, delay: 0.4 }}
             className="text-lg md:text-xl text-white/70 mb-10 max-w-3xl mx-auto font-light leading-relaxed"
           >
-            From grand royal weddings in Raiwind to vibrant Mehndi nights in Gulberg and DHA ΓÇö we bring high-end photo booth experiences to the Heart of Pakistan.
+            From grand royal weddings in Raiwind to vibrant Mehndi nights in Gulberg and DHA - we bring high-end photo booth experiences to the Heart of Pakistan.
           </motion.p>
           
           <motion.div

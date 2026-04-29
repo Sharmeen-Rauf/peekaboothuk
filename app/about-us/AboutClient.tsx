@@ -31,11 +31,11 @@ export default function AboutClient() {
             OUR STORY
           </motion.p>
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.1] mb-8">
-            About Peek-A-Booth PK ΓÇö <br />
+            About Peek-A-Booth PK - <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Pakistan&apos;s Most Trusted</span>
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-white/70 text-lg max-w-3xl mx-auto font-light leading-relaxed">
-            Welcome to Peek-A-Booth PK ΓÇö where every event becomes an unforgettable experience. We are Pakistan&apos;s leading photo booth rental company, dedicated to delivering premium, innovative, and personalised experiences.
+            Welcome to Peek-A-Booth PK - where every event becomes an unforgettable experience. We are Pakistan&apos;s leading photo booth rental company, dedicated to delivering premium, innovative, and personalised experiences.
           </motion.p>
         </div>
       </section>
@@ -48,10 +48,10 @@ export default function AboutClient() {
               <h2 className="text-3xl md:text-4xl font-extrabold mb-8 uppercase tracking-tight">How It <span className="text-brand-neon">Started</span></h2>
               <div className="w-20 h-1 bg-brand-neon rounded-full mb-8" />
               <p className="text-white/70 text-base md:text-lg leading-relaxed mb-6">
-                Peek-A-Booth PK was born from a simple belief: every event ΓÇö no matter how big or small ΓÇö deserves a memorable, high-quality entertainment experience. We saw a gap in Pakistan&apos;s events industry for a professional, reliable, and truly premium photo booth service.
+                Peek-A-Booth PK was born from a simple belief: every event - no matter how big or small - deserves a memorable, high-quality entertainment experience. We saw a gap in Pakistan&apos;s events industry for a professional, reliable, and truly premium photo booth service.
               </p>
               <p className="text-white/70 text-base md:text-lg leading-relaxed">
-                What started as a small team with a big vision has grown into Pakistan&apos;s most loved photo booth company ΓÇö serving hundreds of events every year across Karachi, Lahore, Islamabad, and Multan.
+                What started as a small team with a big vision has grown into Pakistan&apos;s most loved photo booth company - serving hundreds of events every year across Karachi, Lahore, Islamabad, and Multan.
               </p>
             </motion.div>
             <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} className="relative aspect-video rounded-[2.5rem] overflow-hidden border border-white/10">

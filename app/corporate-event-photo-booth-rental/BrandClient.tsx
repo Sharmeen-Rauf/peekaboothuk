@@ -72,9 +72,9 @@ const customTestimonials: TestimonialItem[] = [
 ];
 
 const faqs = [
-  { q: "Can the corporate photo booth be fully branded with our company logo?", a: "Yes! Full custom branding is included with every corporate package ΓÇö logos, brand colours, event messaging, and custom print templates." },
+  { q: "Can the corporate photo booth be fully branded with our company logo?", a: "Yes! Full custom branding is included with every corporate package - logos, brand colours, event messaging, and custom print templates." },
   { q: "What type of photo booth is best for corporate events?", a: "It depends on the event type. The 360 booth is perfect for high-energy product launches. The open air booth is ideal for formal dinners. The digital booth works well for conferences." },
-  { q: "Do you provide corporate photo booths across Pakistan?", a: "Yes ΓÇö we serve corporate clients in Karachi, Lahore, Islamabad, and Multan. We also travel for special events in other cities." },
+  { q: "Do you provide corporate photo booths across Pakistan?", a: "Yes - we serve corporate clients in Karachi, Lahore, Islamabad, and Multan. We also travel for special events in other cities." },
   { q: "How do we book a corporate photo booth?", a: "Simply fill out our corporate quote form or contact us directly via phone or WhatsApp. We'll send a custom proposal tailored to your branding requirements." }
 ];
 
@@ -159,7 +159,7 @@ export default function CorporateClient() {
               </h2>
               <div className="w-20 h-1 bg-brand-neon rounded-full mb-8" />
               <p className="text-white/70 text-base md:text-lg leading-relaxed mb-6">
-                From product launches and brand activations to annual dinners and client entertainment ΓÇö our corporate photo booth rental in Pakistan is the most powerful experiential marketing tool available for businesses.
+                From product launches and brand activations to annual dinners and client entertainment - our corporate photo booth rental in Pakistan is the most powerful experiential marketing tool available for businesses.
               </p>
             </motion.div>
             

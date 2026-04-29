@@ -86,7 +86,7 @@ const customTestimonials: TestimonialItem[] = [
 
 const faqs = [
   { q: "Which photo booth is best for a birthday party?", a: "It depends on the type of party! For high-energy milestone birthdays, the 360 booth is unbeatable. For large family gatherings, the open air booth is ideal. For glamorous ladies' events, the Vogue Magazine booth is perfect." },
-  { q: "Can the birthday photo booth be customised with a specific theme?", a: "Absolutely! We customise every photo booth with the birthday person's name, age, theme colours, and preferred aesthetic ΓÇö from elegant black-and-white to vibrant and colourful." },
+  { q: "Can the birthday photo booth be customised with a specific theme?", a: "Absolutely! We customise every photo booth with the birthday person's name, age, theme colours, and preferred aesthetic - from elegant black-and-white to vibrant and colourful." },
   { q: "Is your photo booth suitable for children's birthday parties?", a: "Yes! We have child-friendly setups with fun themes, appropriate props, and safe equipment. Our attendant ensures a smooth, safe experience for all young guests." }
 ];
 
@@ -121,7 +121,7 @@ export default function BirthdayClient() {
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Rental in Pakistan</span>
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.7 }} className="text-base md:text-lg text-white/80 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
-            Birthdays are meant to be celebrated ΓÇö and Peek-A-Booth PK makes sure every birthday is a party your guests will never forget! Bringing instant fun to celebrations across Karachi, Lahore, Islamabad, and Multan.
+            Birthdays are meant to be celebrated - and Peek-A-Booth PK makes sure every birthday is a party your guests will never forget! Bringing instant fun to celebrations across Karachi, Lahore, Islamabad, and Multan.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.9 }} className="flex flex-wrap gap-4 justify-center">
             <Link href="/get-a-quote" className="inline-flex items-center gap-2 bg-brand-neon hover:bg-brand-glow text-white px-8 py-4 rounded-full font-bold text-sm transition-all shadow-[0_0_30px_rgba(247,54,168,0.5)] group">

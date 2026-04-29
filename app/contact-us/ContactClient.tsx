@@ -37,7 +37,7 @@ export default function ContactClient() {
                 <MessageCircle className="w-6 h-6 text-[#25D366]" />
               </div>
               <h3 className="text-lg font-bold mb-2">WhatsApp</h3>
-              <p className="text-white/50 text-sm mb-4">Monday to Sunday, 9am ΓÇö 9pm</p>
+              <p className="text-white/50 text-sm mb-4">Monday to Sunday, 9am - 9pm</p>
               <a href="https://wa.me/923260760786" target="_blank" rel="noreferrer" className="text-brand-neon font-bold text-sm hover:text-brand-glow transition-colors">Chat Directly ΓåÆ</a>
             </motion.div>
 

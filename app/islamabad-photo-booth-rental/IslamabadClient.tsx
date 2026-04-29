@@ -61,7 +61,7 @@ export default function IslamabadClient() {
             transition={{ duration: 1, delay: 0.4 }}
             className="text-lg md:text-xl text-white/70 mb-10 max-w-3xl mx-auto font-light leading-relaxed"
           >
-            From executive corporate conferences at the Marriott to elegant garden weddings in E-7 and F-6 ΓÇö we provide high-end photo booth experiences for the Capital.
+            From executive corporate conferences at the Marriott to elegant garden weddings in E-7 and F-6 - we provide high-end photo booth experiences for the Capital.
           </motion.p>
           
           <motion.div

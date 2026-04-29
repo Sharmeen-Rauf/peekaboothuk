@@ -9,7 +9,7 @@ export default function ThankYouClient() {
     { step: "Step 1", title: "Our team reviews your event details" },
     { step: "Step 2", title: "We prepare a customised photo booth package for your event" },
     { step: "Step 3", title: "We reach out via WhatsApp or phone within 24 hours" },
-    { step: "Step 4", title: "You confirm your booking ΓÇö and the countdown to your unforgettable event begins!" },
+    { step: "Step 4", title: "You confirm your booking - and the countdown to your unforgettable event begins!" },
   ];
 
   return (
@@ -35,7 +35,7 @@ export default function ThankYouClient() {
           transition={{ duration: 0.8 }}
         >
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6">
-            Thank You ΓÇö We&apos;ve <span className="text-brand-neon">Received Your Message!</span>
+            Thank You - We&apos;ve <span className="text-brand-neon">Received Your Message!</span>
           </h1>
           <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto leading-relaxed mb-12">
             Your enquiry has been successfully submitted. Our team will review your event details and get back to you within 24 hours with a custom quote and all the information you need.
@@ -96,7 +96,7 @@ export default function ThankYouClient() {
           viewport={{ once: true }}
           className="pt-12 border-t border-white/10"
         >
-          <h3 className="text-lg font-bold mb-8 uppercase tracking-widest text-white/40">While You Wait ΓÇö Explore More</h3>
+          <h3 className="text-lg font-bold mb-8 uppercase tracking-widest text-white/40">While You Wait - Explore More</h3>
           <div className="flex flex-wrap justify-center gap-4 md:gap-6">
             <Link href="/gallery" className="flex items-center gap-2 px-8 py-4 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-all font-bold">
               View Our Gallery <ArrowRight className="w-4 h-4" />

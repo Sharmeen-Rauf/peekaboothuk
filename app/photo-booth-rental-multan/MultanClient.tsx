@@ -98,7 +98,7 @@ export default function MultanClient() {
             <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp}>
               <span className="text-brand-neon text-xs font-bold tracking-[0.3em] uppercase mb-4 block">PREMIUM SERVICE</span>
               <h2 className="text-3xl md:text-5xl font-extrabold mb-8 tracking-tight leading-tight">
-                Peek-A-Booth PK in Multan ΓÇö <br />
+                Peek-A-Booth PK in Multan - <br />
                 <span className="text-brand-neon">What We Offer</span>
               </h2>
               <div className="space-y-6 mb-10">
@@ -158,7 +158,7 @@ export default function MultanClient() {
               },
               { 
                 title: "Digital Photo Booth Multan", 
-                desc: "Perfect for modern Multan events ΓÇö instant GIFs, boomerangs, and WhatsApp sharing. Great for university functions.",
+                desc: "Perfect for modern Multan events - instant GIFs, boomerangs, and WhatsApp sharing. Great for university functions.",
                 icon: Layout,
                 link: "/digital-photo-booth-rental"
               }

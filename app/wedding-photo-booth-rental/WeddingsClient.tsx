@@ -92,7 +92,7 @@ const customTestimonials: TestimonialItem[] = [
 const faqs = [
   { q: "What is the cost of a wedding photo booth rental in Pakistan?", a: "Wedding photo booth rental pricing varies based on your chosen booth type, number of hours, location, and customisation requirements. Contact us for a custom wedding quote tailored to your budget and vision." },
   { q: "Can you cover multiple wedding functions?", a: "Yes! We offer multi-function packages for couples who want a photo booth at their mehndi, baraat, and walima. Contact us for bundled pricing." },
-  { q: "How early should I book for my wedding?", a: "We recommend booking at least 4—6 weeks before your wedding, especially during peak wedding seasons. Popular dates book out fast ΓÇö get in touch as early as possible!" },
+  { q: "How early should I book for my wedding?", a: "We recommend booking at least 4—6 weeks before your wedding, especially during peak wedding seasons. Popular dates book out fast - get in touch as early as possible!" },
   { q: "Do you travel for destination weddings?", a: "Yes! We travel across Pakistan and can arrange coverage for events in cities beyond our standard service areas. Contact us for travel arrangements." }
 ];
 
@@ -127,7 +127,7 @@ export default function WeddingsClient() {
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Rental in Pakistan</span>
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.7 }} className="text-base md:text-lg text-white/80 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
-            Your wedding is the most important event of your life ΓÇö and every moment deserves to be captured beautifully. At Peek-A-Booth PK, we specialise in wedding photo booth rental for Pakistani weddings.
+            Your wedding is the most important event of your life - and every moment deserves to be captured beautifully. At Peek-A-Booth PK, we specialise in wedding photo booth rental for Pakistani weddings.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.9 }} className="flex flex-wrap gap-4 justify-center">
             <Link href="/get-a-quote" className="inline-flex items-center gap-2 bg-brand-neon hover:bg-brand-glow text-white px-8 py-4 rounded-full font-bold text-sm transition-all shadow-[0_0_30px_rgba(247,54,168,0.5)] group">

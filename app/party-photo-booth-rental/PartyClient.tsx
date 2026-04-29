@@ -74,13 +74,13 @@ const customTestimonials: TestimonialItem[] = [
     id: 1,
     name: "Farrukh K.",
     avatar: "https://i.pravatar.cc/150?u=farrukh",
-    text: "Absolute party essential! We hired the photo booth for our Eid party and it was the best decision. Everyone was using it all night ΓÇö kids, adults, everyone! The Peek-A-Booth team was super professional."
+    text: "Absolute party essential! We hired the photo booth for our Eid party and it was the best decision. Everyone was using it all night - kids, adults, everyone! The Peek-A-Booth team was super professional."
   }
 ];
 
 const faqs = [
   { q: "Which photo booth is best for a birthday party?", a: "It depends on the type of party! For high-energy milestone birthdays, the 360 booth is unbeatable. For large family gatherings, the open air booth is ideal. For glamorous ladies' events, the Vogue Magazine booth is perfect." },
-  { q: "Can the birthday photo booth be customised with a specific theme?", a: "Absolutely! We customise every photo booth with the birthday person's name, age, theme colours, and preferred aesthetic ΓÇö from elegant black-and-white to vibrant and colourful." },
+  { q: "Can the birthday photo booth be customised with a specific theme?", a: "Absolutely! We customise every photo booth with the birthday person's name, age, theme colours, and preferred aesthetic - from elegant black-and-white to vibrant and colourful." },
   { q: "Is your photo booth suitable for children's birthday parties?", a: "Yes! We have child-friendly setups with fun themes, appropriate props, and safe equipment. Our attendant ensures a smooth, safe experience for all young guests." }
 ];
 
@@ -150,7 +150,7 @@ export default function PartyClient() {
               </h2>
               <div className="w-20 h-1 bg-brand-neon rounded-full mb-8" />
               <p className="text-white/70 text-base md:text-lg leading-relaxed mb-6">
-                From Eid celebrations and farewell parties to baby showers and university events ΓÇö we're the party photo booth that keeps guests entertained all night long. Compact, portable, and perfect for any venue.
+                From Eid celebrations and farewell parties to baby showers and university events - we're the party photo booth that keeps guests entertained all night long. Compact, portable, and perfect for any venue.
               </p>
             </motion.div>
             

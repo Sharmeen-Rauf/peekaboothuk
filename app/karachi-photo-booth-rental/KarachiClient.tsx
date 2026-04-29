@@ -61,7 +61,7 @@ export default function KarachiClient() {
             transition={{ duration: 1, delay: 0.4 }}
             className="text-lg md:text-xl text-white/70 mb-10 max-w-3xl mx-auto font-light leading-relaxed"
           >
-            From beachside weddings at French Beach to corporate galas in DHA and Clifton ΓÇö we bring the most advanced, high-end photo booth experiences to the City of Lights.
+            From beachside weddings at French Beach to corporate galas in DHA and Clifton - we bring the most advanced, high-end photo booth experiences to the City of Lights.
           </motion.p>
           
           <motion.div

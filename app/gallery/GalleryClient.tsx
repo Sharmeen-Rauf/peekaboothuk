@@ -187,12 +187,12 @@ export default function GalleryClient() {
           </motion.div>
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] mb-5">
-            Our Photo Booth Gallery ΓÇö <br />
+            Our Photo Booth Gallery - <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Real Smiles Captured</span>
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.7 }}
             className="text-base md:text-lg text-white/70 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
-            Scroll through hundreds of stunning photos and videos captured at our photo booth events across Pakistan. From grand wedding celebrations to intimate birthday parties, corporate events to Eid gatherings ΓÇö every image tells a story.
+            Scroll through hundreds of stunning photos and videos captured at our photo booth events across Pakistan. From grand wedding celebrations to intimate birthday parties, corporate events to Eid gatherings - every image tells a story.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.9 }} className="flex flex-wrap gap-4 justify-center">
             <Link href="/get-a-quote" className="inline-flex items-center gap-2 bg-brand-neon hover:bg-brand-glow text-white px-7 py-3.5 rounded-full font-bold text-sm transition-all shadow-[0_0_30px_rgba(247,54,168,0.5)] group">
@@ -312,7 +312,7 @@ export default function GalleryClient() {
           <Instagram className="w-12 h-12 text-brand-neon mx-auto mb-6" />
           <h2 className="text-3xl md:text-4xl font-extrabold uppercase tracking-tight mb-6">Follow Us on Instagram for More</h2>
           <p className="text-white/60 mb-10 leading-relaxed">
-            See even more from our events ΓÇö behind-the-scenes setups, 360 booth videos, guest moments, and more ΓÇö on our Instagram page.
+            See even more from our events - behind-the-scenes setups, 360 booth videos, guest moments, and more - on our Instagram page.
           </p>
           <a href="https://instagram.com/peekaboothpk" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-full font-bold transition-all border border-white/10">
             @peekaboothpk
