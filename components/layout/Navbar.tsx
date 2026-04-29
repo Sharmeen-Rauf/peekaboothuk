@@ -9,6 +9,12 @@ import ThemeToggle from "@/components/ui/ThemeToggle";
 
 const boothDropdown = [
   {
+    name: "Photo Booths (All)",
+    href: "/photo-booths",
+    desc: "Explore all booth types in one place.",
+    image: "/booth-setup-1.jpg",
+  },
+  {
     name: "Open Air Photo Booth",
     href: "/open-air-photo-booth-rental",
     desc: "Sleek, modern, open-concept booth for any event.",
