@@ -9,21 +9,9 @@ const brandLogos = [
   "/mg-motor-pakistan-logo.svg",
   "/redbullcom-logo_double-with-text.svg",
   "/Spotify_Primary_Logo_RGB_Green.png",
-  "/kia-logo-png_seeklogo-614437.png",
+  "/kia-logo-png_seeklogo-614437-removebg-preview.png",
   "/1648210285NewTapmadLogo-01@2x.png",
-  "/png-clipart-kfc-logo-brand-fast-food-creative-gold-medal-food-text-thumbnail.png",
-  "/two.png",
-  "/three.png",
-  "/four.png",
-  "/five.png",
-  "/six.png",
-  "/seven.png",
-  "/eight.png",
-  "/nine.png",
-  "/tenth.png",
-  "/eleven.png",
-  "/twelve.png",
-  "/thirteen.png",
+  "/png-clipart-kfc-logo-brand-fast-food-creative-gold-medal-food-text-thumbnail-removebg-preview.png",
 ];
 
 export default function BrandLogos() {
