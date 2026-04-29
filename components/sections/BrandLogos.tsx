@@ -4,14 +4,26 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 
 const brandLogos = [
-  "/download.png",
+  "/cocacolaone.png",
   "/Foodpanda-Logo.wine_-768x512.webp",
   "/mg-motor-pakistan-logo.svg",
   "/redbullcom-logo_double-with-text.svg",
   "/Spotify_Primary_Logo_RGB_Green.png",
-  "/arches-logo_108x108.jpg",
+  "/kia-logo-png_seeklogo-614437.png",
   "/1648210285NewTapmadLogo-01@2x.png",
-  "/logo.svg",
+  "/png-clipart-kfc-logo-brand-fast-food-creative-gold-medal-food-text-thumbnail.png",
+  "/two.png",
+  "/three.png",
+  "/four.png",
+  "/five.png",
+  "/six.png",
+  "/seven.png",
+  "/eight.png",
+  "/nine.png",
+  "/tenth.png",
+  "/eleven.png",
+  "/twelve.png",
+  "/thirteen.png",
 ];
 
 export default function BrandLogos() {
