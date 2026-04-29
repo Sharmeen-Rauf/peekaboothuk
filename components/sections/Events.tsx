@@ -1,154 +1,212 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useState, useRef } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Heart, PartyPopper, Briefcase, Users, Star } from "lucide-react";
 
 const allEvents = [
   { 
     id: "wedding",
     title: "Weddings & Shaadi", 
     desc: "From Mehndi to Walima, our photo booths are the most popular addition to Pakistani weddings.", 
-    alt: "Pakistani Wedding Photo Booth Rental",
-    image: "/booth-setup-8.jpg" 
+    image: "/wedding-photo-booth-rental-usa.png",
+    icon: <Heart className="w-5 h-5" />,
+    color: "rgba(247,54,168,1)", // Brand Neon
+    gridClass: "lg:col-span-8 lg:row-span-2"
   },
   { 
     id: "birthday",
     title: "Birthday Parties", 
     desc: "Add a splash of fun to any birthday. From kids' parties to glamorous adult celebrations.", 
-    alt: "Birthday Party Photo Booth Pakistan",
-    image: "/booth-setup-12.jpg" 
+    image: "/booth-setup-12.jpg",
+    icon: <PartyPopper className="w-5 h-5" />,
+    color: "rgba(255,184,0,1)", // Amber
+    gridClass: "lg:col-span-4 lg:row-span-1"
   },
   { 
     id: "corporate",
     title: "Corporate & Brand", 
-    desc: "Elevate your next brand activation, product launch, or office party with branded experiences.", 
-    alt: "Corporate Photo Booth Rental Karachi Lahore",
-    image: "/booth-setup-7.jpg" 
+    desc: "Elevate your product launch or office party with branded experiences.", 
+    image: "/corporate-gala.png",
+    icon: <Briefcase className="w-5 h-5" />,
+    color: "rgba(0,184,255,1)", // Cyan
+    gridClass: "lg:col-span-4 lg:row-span-1"
   },
   { 
     id: "parties",
     title: "Parties & Gatherings", 
-    desc: "Eid, farewell parties, university events, house parties — instant entertainment for all gatherings.", 
-    alt: "Party Photo Booth Rental Pakistan",
-    image: "/booth-setup-10.jpg" 
+    desc: "Eid, farewell parties, and university events — instant entertainment for all gatherings.", 
+    image: "/private-party.png",
+    icon: <Users className="w-5 h-5" />,
+    color: "rgba(0,255,133,1)", // Spring Green
+    gridClass: "lg:col-span-12 lg:row-span-1"
   },
 ];
 
-export default function Events() {
-  const [activeItem, setActiveItem] = useState(allEvents[0].id); // Default to Wedding
+const TiltCard = ({ event }: { event: typeof allEvents[0] }) => {
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const mouseXSpring = useSpring(x);
+  const mouseYSpring = useSpring(y);
+
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["7deg", "-7deg"]);
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-7deg", "7deg"]);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const width = rect.width;
+    const height = rect.height;
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+    const xPct = mouseX / width - 0.5;
+    const yPct = mouseY / height - 0.5;
+    x.set(xPct);
+    y.set(yPct);
+  };
+
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
 
   return (
-    <section className="py-14 md:py-18 relative bg-background overflow-hidden border-y border-white/[0.03]">
+    <motion.div
+      style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className={`relative group cursor-pointer ${event.gridClass} h-[300px] lg:h-auto min-h-[300px] rounded-[2.5rem] overflow-hidden border border-white/5 transition-all duration-500 hover:border-white/20`}
+    >
+      {/* Background Image */}
+      <Image 
+        src={event.image}
+        alt={event.title}
+        fill
+        className="object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1"
+      />
+      
+      {/* Gradient & Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" 
+           style={{ background: `radial-gradient(circle at center, ${event.color}15 0%, transparent 70%)` }} />
+
+      {/* Content Container */}
+      <div className="absolute inset-0 p-8 flex flex-col justify-end translate-z-20" style={{ transform: "translateZ(50px)" }}>
+        <div className="bg-black/20 backdrop-blur-md border border-white/10 rounded-3xl p-6 transform transition-transform duration-500 group-hover:-translate-y-2">
+          <div className="flex items-center justify-between mb-4">
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-lg" 
+                 style={{ backgroundColor: event.color }}>
+              {event.icon}
+            </div>
+            <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+              <Star className="w-4 h-4 text-white fill-white" />
+              <span className="text-[10px] font-black tracking-widest uppercase">Premium Choice</span>
+            </div>
+          </div>
+          
+          <h3 className="text-2xl font-black text-white mb-2 tracking-tight">{event.title}</h3>
+          <p className="text-white/60 text-xs md:text-sm leading-relaxed mb-6 font-light line-clamp-2">{event.desc}</p>
+          
+          <div className="flex items-center justify-between">
+            <motion.div 
+              whileHover={{ x: 5 }}
+              className="flex items-center gap-2 text-[10px] font-black tracking-[0.2em] uppercase text-white"
+            >
+              Book Now <ArrowRight className="w-4 h-4" />
+            </motion.div>
+            <div className="h-1 w-12 rounded-full bg-white/20 overflow-hidden">
+              <motion.div 
+                className="h-full" 
+                style={{ backgroundColor: event.color }}
+                initial={{ width: 0 }}
+                whileInView={{ width: "100%" }}
+                transition={{ duration: 1, delay: 0.5 }}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Floating Border Light */}
+      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
+        <div className="absolute inset-y-0 left-0 w-px bg-gradient-to-b from-transparent via-white/50 to-transparent" />
+        <div className="absolute inset-y-0 right-0 w-px bg-gradient-to-b from-transparent via-white/50 to-transparent" />
+      </div>
+    </motion.div>
+  );
+};
+
+export default function Events() {
+  return (
+    <section className="py-12 md:py-20 relative bg-[#050505] overflow-hidden">
+      {/* Background Decorative Elements */}
+      <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-brand-neon/5 blur-[120px] rounded-full -translate-x-1/2 pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-brand-glow/5 blur-[120px] rounded-full translate-x-1/2 pointer-events-none" />
+
       <div className="container mx-auto px-6 relative z-10">
-        <SectionHeader 
-          title="The Perfect Photo Booth for Every Pakistani Event" 
-          subtitle="From intimate family gatherings to large-scale corporate events, Peek-A-Booth PK brings professional experiences to every celebration."
-        />
-
-        {/* Desktop Flex Accordion */}
-        <div className="hidden lg:flex w-full h-[600px] gap-3">
-          {allEvents.map((event) => {
-            const isActive = activeItem === event.id;
-            return (
-              <motion.div
-                key={event.id}
-                onMouseEnter={() => setActiveItem(event.id)}
-                layout
-                initial={false}
-                animate={{
-                  flex: isActive ? 6 : 1,
-                  opacity: isActive ? 1 : 0.5,
-                }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                className={`relative h-full rounded-3xl overflow-hidden cursor-pointer group border border-border ${isActive ? 'shadow-2xl shadow-brand-neon/20' : ''}`}
-              >
-                {/* Background Image */}
-                <Image 
-                  src={event.image}
-                  alt={event.alt}
-                  fill
-                  sizes={isActive ? "60vw" : "15vw"}
-                  className={`object-cover transition-transform duration-[1.5s] ease-out ${isActive ? 'scale-105' : 'scale-100 grayscale-[50%]'}`}
-                />
-                
-                {/* Gradient Overlay */}
-                <div className={`absolute inset-0 transition-opacity duration-700 ${isActive ? 'bg-gradient-to-t from-black/90 via-black/20 to-transparent' : 'bg-black/80 group-hover:bg-black/60'}`}></div>
-
-                {/* Vertical Text (When inactive) */}
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                  <motion.h3 
-                    initial={false}
-                    animate={{ opacity: isActive ? 0 : 1, y: isActive ? 20 : 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="text-white/80 text-xl font-bold tracking-[0.3em] whitespace-nowrap -rotate-90 origin-center absolute uppercase"
-                  >
-                    {event.title}
-                  </motion.h3>
-                </div>
-
-                {/* Expanded Content (When active) */}
-                <motion.div 
-                  initial={false}
-                  animate={{ 
-                    opacity: isActive ? 1 : 0,
-                    y: isActive ? 0 : 30
-                  }}
-                  transition={{ duration: 0.5, delay: isActive ? 0.2 : 0, ease: "easeOut" }}
-                  className="absolute bottom-0 left-0 w-full p-10 xl:p-14 pointer-events-none"
-                >
-                  <div className="flex flex-col h-full justify-end max-w-xl">
-                    <h3 className="text-4xl xl:text-5xl font-extrabold text-white mb-4 leading-tight tracking-tight drop-shadow-lg">
-                      {event.title}
-                    </h3>
-                    <p className="text-lg text-white/90 mb-8 leading-relaxed drop-shadow-md">
-                      {event.desc}
-                    </p>
-                    <button className="pointer-events-auto inline-flex items-center justify-center gap-2 bg-brand-neon hover:bg-white text-white hover:text-brand-neon px-8 py-3.5 rounded-full font-bold text-sm transition-all shadow-[0_0_30px_rgba(247,54,168,0.5)] hover:shadow-[0_0_40px_rgba(255,255,255,0.6)] w-fit group/btn">
-                      Book Now <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-                    </button>
-                  </div>
-                </motion.div>
-
-              </motion.div>
-            );
-          })}
+        <div className="max-w-4xl mb-16">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="flex items-center gap-3 text-brand-neon font-black tracking-[0.4em] uppercase text-xs mb-4"
+          >
+            <div className="w-8 h-px bg-brand-neon" />
+            Event Categories
+          </motion.div>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-4xl md:text-6xl font-black tracking-tight mb-6"
+          >
+            The Perfect Booth for<br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Every Pakistani Event</span>
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="text-white/50 text-base md:text-lg max-w-2xl font-light leading-relaxed"
+          >
+            Whether it&apos;s a grand wedding or an intimate birthday, we bring premium photo experiences that your guests will talk about for years.
+          </motion.p>
         </div>
 
-        {/* Mobile / Tablet Vertical Stack */}
-        <div className="flex flex-col lg:hidden gap-4 md:gap-6 mt-8">
-          {allEvents.map((event) => (
-            <div 
+        {/* Bento Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 auto-rows-fr">
+          {allEvents.map((event, idx) => (
+            <motion.div
               key={event.id}
-              className="relative h-[280px] md:h-[350px] w-full rounded-2xl md:rounded-3xl overflow-hidden group border border-white/10"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: idx * 0.1 }}
+              className={event.gridClass}
             >
-              <Image 
-                src={event.image}
-                alt={event.alt}
-                fill
-                sizes="100vw"
-                className="object-cover transition-transform duration-[1.5s] group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent"></div>
-              
-              <div className="absolute bottom-0 left-0 w-full p-6 md:p-8">
-                <h3 className="text-2xl md:text-3xl font-extrabold text-white mb-2 md:mb-3 tracking-tight drop-shadow-lg">
-                  {event.title}
-                </h3>
-                <p className="text-sm md:text-base text-white/80 mb-5 line-clamp-2 md:line-clamp-none max-w-lg">
-                  {event.desc}
-                </p>
-                <button className="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-md hover:bg-brand-neon border border-white/20 hover:border-brand-neon text-white px-6 py-2.5 rounded-full font-bold text-xs md:text-sm transition-all">
-                  Book Event <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
+              <TiltCard event={event} />
+            </motion.div>
           ))}
         </div>
 
+        {/* Bottom CTA */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mt-16 text-center"
+        >
+          <Link href="/get-a-quote" className="inline-flex items-center gap-4 text-white/40 hover:text-brand-neon transition-colors font-bold tracking-widest uppercase text-xs group">
+            Don&apos;t see your event? Get a custom quote <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </Link>
+        </motion.div>
       </div>
     </section>
   );
 }
+
