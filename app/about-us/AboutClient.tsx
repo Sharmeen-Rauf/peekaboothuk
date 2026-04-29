@@ -35,7 +35,7 @@ export default function AboutClient() {
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Pakistan&apos;s Most Trusted</span>
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-white/70 text-lg max-w-3xl mx-auto font-light leading-relaxed">
-            Welcome to Peek-A-Booth PK - where every event becomes an unforgettable experience. We are Pakistan&apos;s leading photo booth rental company, dedicated to delivering premium, innovative, and personalised experiences.
+            Welcome to Peek-A-Booth PK - where every event becomes an unforgettable experience. We are dedicated to delivering premium, innovative, and personalised photo booth experiences across Pakistan.
           </motion.p>
         </div>
       </section>
