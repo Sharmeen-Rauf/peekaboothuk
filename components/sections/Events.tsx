@@ -41,7 +41,7 @@ export default function Events() {
   const [activeItem, setActiveItem] = useState(allEvents[0].id); // Default to Wedding
 
   return (
-    <section className="py-20 md:py-28 relative bg-background overflow-hidden border-y border-white/[0.03]">
+    <section className="py-14 md:py-18 relative bg-background overflow-hidden border-y border-white/[0.03]">
       <div className="container mx-auto px-6 relative z-10">
         <SectionHeader 
           title="The Perfect Photo Booth for Every Pakistani Event" 

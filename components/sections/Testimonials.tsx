@@ -55,7 +55,7 @@ export default function Testimonials({ testimonialsData = initialTestimonials }:
   };
 
   return (
-    <section id="testimonials" className="py-16 md:py-20 relative bg-background overflow-hidden">
+    <section id="testimonials" className="py-12 md:py-16 relative bg-background overflow-hidden">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         
         {/* Header Section */}

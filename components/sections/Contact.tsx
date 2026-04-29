@@ -19,7 +19,7 @@ export default function Contact({ hideHeader = false }: ContactProps) {
   };
 
   return (
-    <section id="contact" className="py-16 md:py-20 relative bg-background">
+    <section id="contact" className="py-12 md:py-16 relative bg-background">
       <div className="container mx-auto px-6 max-w-6xl relative z-10">
         <div className={`grid grid-cols-1 ${hideHeader ? "" : "lg:grid-cols-2"} gap-16 lg:gap-24`}>
           

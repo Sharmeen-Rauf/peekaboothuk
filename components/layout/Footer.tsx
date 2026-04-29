@@ -5,7 +5,7 @@ import { Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="relative bg-background overflow-hidden border-t border-white/[0.06] pt-16 md:pt-20">
+    <footer className="relative bg-background overflow-hidden border-t border-white/[0.06] pt-12 md:pt-14">
       <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-brand-neon/10 via-brand-neon/5 to-transparent pointer-events-none" />
 
       <div className="container mx-auto px-4 md:px-6 relative z-10">
@@ -55,7 +55,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-sm border-t border-white/[0.06] pt-6">
+        <div className="mt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-sm border-t border-white/[0.06] pt-5">
           <p className="text-foreground/55">All rights reserved.</p>
           <div className="flex items-center gap-6 text-foreground/70">
             <Link href="/" className="hover:text-brand-neon transition-colors">Home</Link>
@@ -71,21 +71,21 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 md:mt-14 select-none relative overflow-hidden">
-          <h2 className="text-center uppercase whitespace-nowrap font-black tracking-[-0.04em] leading-none text-[16vw] md:text-[12vw] lg:text-[10vw] bg-gradient-to-r from-white via-white/85 to-brand-neon bg-clip-text text-transparent">
+        <div className="mt-4 md:mt-6 select-none relative overflow-hidden">
+          <h2 className="text-center uppercase whitespace-nowrap font-black tracking-[-0.045em] leading-[0.88] text-[17vw] md:text-[12vw] lg:text-[10vw] bg-gradient-to-r from-white via-white/90 to-brand-neon bg-clip-text text-transparent [text-shadow:0_16px_34px_rgba(0,0,0,0.9),0_6px_18px_rgba(247,54,168,0.35)]">
             PEEK A BOOTH
           </h2>
           <h2
             aria-hidden
-            className="pointer-events-none absolute left-0 right-0 top-[58%] text-center uppercase whitespace-nowrap font-black tracking-[-0.04em] leading-none text-[16vw] md:text-[12vw] lg:text-[10vw] bg-gradient-to-r from-brand-neon/70 via-white/30 to-transparent bg-clip-text text-transparent scale-y-[-1] blur-[1px] opacity-40 [mask-image:linear-gradient(to_bottom,rgba(255,255,255,0.8),transparent)]"
+            className="pointer-events-none absolute left-0 right-0 top-[56%] text-center uppercase whitespace-nowrap font-black tracking-[-0.045em] leading-[0.88] text-[17vw] md:text-[12vw] lg:text-[10vw] bg-gradient-to-r from-brand-neon/60 via-white/25 to-transparent bg-clip-text text-transparent scale-y-[-1] blur-[1.5px] opacity-50 [mask-image:linear-gradient(to_bottom,rgba(255,255,255,0.85),transparent)]"
           >
             PEEK A BOOTH
           </h2>
         </div>
 
-        <div className="mt-2 h-24 md:h-28 rounded-t-xl border-t border-white/[0.06] bg-[repeating-linear-gradient(-45deg,rgba(255,255,255,0.06)_0px,rgba(255,255,255,0.06)_2px,transparent_2px,transparent_12px)]" />
+        <div className="-mt-1 h-28 md:h-32 rounded-t-xl border-t border-white/[0.06] bg-[repeating-linear-gradient(-45deg,rgba(255,255,255,0.06)_0px,rgba(255,255,255,0.06)_2px,transparent_2px,transparent_12px)]" />
 
-        <p className="pb-8 text-center text-[10px] md:text-xs text-foreground/35">
+        <p className="pt-2 pb-4 text-center text-[10px] md:text-xs text-foreground/35">
           Copyright © {new Date().getFullYear()} Peek-A-Booth PK
         </p>
       </div>

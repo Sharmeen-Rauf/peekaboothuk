@@ -42,7 +42,7 @@ function Counter({ from, to, duration = 2 }: { from: number; to: number; duratio
 
 export default function Stats() {
   return (
-    <section className="relative z-20 pb-16 pt-12 md:-mt-10">
+    <section className="relative z-20 pb-10 pt-10 md:-mt-10">
       <div className="container mx-auto px-4 md:px-6">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
