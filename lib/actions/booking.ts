@@ -55,12 +55,24 @@ export async function createBooking(formData: any) {
     const bookingCount = await prisma.booking.count();
     
     // Ensure the booth exists or use a fallback
-    const booth = await prisma.booth.findUnique({ where: { id: boothId || "air" } });
-    const finalBoothId = booth ? booth.id : (await prisma.booth.findFirst())?.id;
-
-    if (!finalBoothId) {
-      throw new Error("No photo booths available in database. Please run seed script.");
+    let booth = await prisma.booth.findUnique({ where: { id: boothId || "air" } });
+    if (!booth) {
+      booth = await prisma.booth.findFirst();
     }
+    
+    // If STILL no booth, create a default one so the booking doesn't fail
+    if (!booth) {
+      booth = await prisma.booth.create({
+        data: {
+          id: boothId || "air",
+          name: "Default Booth",
+          basePrice: 35000,
+          baseHours: 3
+        }
+      });
+    }
+
+    const finalBoothId = booth.id;
 
     const booking = await prisma.booking.create({
       data: {

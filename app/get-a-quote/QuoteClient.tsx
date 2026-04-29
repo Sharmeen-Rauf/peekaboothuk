@@ -343,6 +343,11 @@ export default function QuoteClient() {
                       </div>
 
                       <div className="md:col-span-2 pt-4">
+                        {error && (
+                          <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-500 text-sm font-medium animate-shake">
+                            ⚠️ {error}
+                          </div>
+                        )}
                         <button type="submit" disabled={isSubmitting} className="w-full bg-brand-neon hover:bg-white text-white hover:text-brand-neon px-8 py-5 rounded-full font-bold uppercase tracking-widest text-sm transition-all shadow-lg disabled:opacity-50 flex items-center justify-center gap-2">
                           {isSubmitting ? <div className="w-5 h-5 border-2 border-white/40 border-t-white rounded-full animate-spin" /> : <><Send className="w-4 h-4" /> Get Custom Quote</>}
                         </button>
