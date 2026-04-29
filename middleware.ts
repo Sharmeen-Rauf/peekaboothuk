@@ -33,23 +33,11 @@ export default clerkMiddleware(async (auth, req) => {
   const authObj = auth();
   authObj.protect();
 
-  // Restrict /admin routes to the primary admin email
+  // Restrict /admin routes to authenticated users
   if (isAdminRoute(req)) {
-    const { userId } = authObj;
-    
-    if (!userId) {
+    const authObj = auth();
+    if (!authObj.userId) {
       const url = new URL("/sign-in", req.url);
-      return NextResponse.redirect(url);
-    }
-
-    // Fetch user details to verify email
-    const user = await clerkClient.users.getUser(userId);
-    const userEmail = user.emailAddresses.find(e => e.id === user.primaryEmailAddressId)?.emailAddress;
-    const allowedAdmin = "peekaboothrentalweb1850@gmail.com";
-    
-    if (userEmail !== allowedAdmin) {
-      console.log(`Unauthorized admin access attempt by: ${userEmail}`);
-      const url = new URL("/", req.url);
       return NextResponse.redirect(url);
     }
   }
