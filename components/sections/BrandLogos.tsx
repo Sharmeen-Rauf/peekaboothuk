@@ -4,19 +4,14 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 
 const brandLogos = [
-  "/cocacolaone.png",
-  "/two.png",
-  "/three.png",
-  "/four.png",
-  "/five.png",
-  "/six.png",
-  "/seven.png",
-  "/eight.png",
-  "/nine.png",
-  "/tenth.png",
-  "/eleven.png",
-  "/twelve.png",
-  "/thirteen.png"
+  "/download.png",
+  "/Foodpanda-Logo.wine_-768x512.webp",
+  "/mg-motor-pakistan-logo.svg",
+  "/redbullcom-logo_double-with-text.svg",
+  "/Spotify_Primary_Logo_RGB_Green.png",
+  "/arches-logo_108x108.jpg",
+  "/1648210285NewTapmadLogo-01@2x.png",
+  "/logo.svg",
 ];
 
 export default function BrandLogos() {
@@ -39,7 +34,7 @@ export default function BrandLogos() {
           {[...brandLogos, ...brandLogos].map((src, i) => (
             <div 
               key={i}
-              className="relative w-32 md:w-40 h-20 flex-shrink-0 flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity duration-500"
+              className="relative w-36 md:w-48 h-20 flex-shrink-0 flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity duration-500"
             >
               <Image 
                 src={src} 
