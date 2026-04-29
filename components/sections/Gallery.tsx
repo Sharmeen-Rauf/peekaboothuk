@@ -12,7 +12,6 @@ const images = [
   { src: "/corporate-gala.png",                 alt: "Corporate Gala Photo Booth" },
   { src: "/gallery-2.png",                      alt: "Photo Booth Event 2" },
   { src: "/premium-photobooth.png",             alt: "Premium Photo Booth Setup" },
-  { src: "/private-party.png",                  alt: "Private Party Photo Booth" },
 ];
 
 export default function Gallery() {

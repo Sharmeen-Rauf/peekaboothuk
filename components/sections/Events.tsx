@@ -15,7 +15,7 @@ const allEvents = [
     image: "/wedding-photo-booth-rental-usa.png",
     icon: <Heart className="w-5 h-5" />,
     color: "rgba(247,54,168,1)", // Brand Neon
-    gridClass: "lg:col-span-8 lg:row-span-2"
+    gridClass: "lg:col-span-6 lg:row-span-2"
   },
   { 
     id: "birthday",
@@ -24,7 +24,7 @@ const allEvents = [
     image: "/booth-setup-12.jpg",
     icon: <PartyPopper className="w-5 h-5" />,
     color: "rgba(255,184,0,1)", // Amber
-    gridClass: "lg:col-span-4 lg:row-span-1"
+    gridClass: "lg:col-span-6 lg:row-span-1"
   },
   { 
     id: "corporate",
@@ -33,7 +33,7 @@ const allEvents = [
     image: "/corporate-gala.png",
     icon: <Briefcase className="w-5 h-5" />,
     color: "rgba(0,184,255,1)", // Cyan
-    gridClass: "lg:col-span-4 lg:row-span-1"
+    gridClass: "lg:col-span-3 lg:row-span-1"
   },
   { 
     id: "parties",
@@ -42,7 +42,7 @@ const allEvents = [
     image: "/private-party.png",
     icon: <Users className="w-5 h-5" />,
     color: "rgba(0,255,133,1)", // Spring Green
-    gridClass: "lg:col-span-12 lg:row-span-1"
+    gridClass: "lg:col-span-3 lg:row-span-1"
   },
 ];
 
