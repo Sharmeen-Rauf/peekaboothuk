@@ -23,10 +23,10 @@ export type PricingResult = {
 
 // Mock data for booth rates (in a real app, these would come from the DB)
 const BOOTH_RATES: Record<string, { base: number; baseHours: number; extra: number }> = {
-  "party": { base: 35000, baseHours: 3, extra: 5000 },
-  "classic": { base: 45000, baseHours: 3, extra: 5000 },
+  "air": { base: 35000, baseHours: 3, extra: 5000 },
   "360": { base: 40000, baseHours: 3, extra: 5000 },
-  "registration": { base: 45000, baseHours: 8, extra: 5000 },
+  "digital": { base: 30000, baseHours: 4, extra: 5000 },
+  "vogue": { base: 75000, baseHours: 3, extra: 10000 },
 };
 
 const ADDON_RATES: Record<string, number> = {

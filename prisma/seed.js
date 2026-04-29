@@ -6,10 +6,10 @@ async function main() {
 
   // 1. Create Booths
   const booths = [
-    { id: "party", name: "Party Booth", description: "Perfect for birthdays and small events", basePrice: 35000 },
-    { id: "classic", name: "Classic Studio", description: "High-end studio experience", basePrice: 45000 },
-    { id: "360", name: "360 Video Booth", description: "Immersive video experience", basePrice: 40000 },
-    { id: "registration", name: "Registration Station", description: "Event check-in and data capture", basePrice: 45000 },
+    { id: "air", name: "Open Air Photo Booth", description: "Studio quality with instant prints", basePrice: 35000 },
+    { id: "360", name: "360 Video Booth", description: "Viral slow-motion 360° videos", basePrice: 40000 },
+    { id: "digital", name: "Digital Photo Booth", description: "Social media focused & eco-friendly", basePrice: 30000 },
+    { id: "vogue", name: "Vogue Magazine Booth", description: "Premium celebrity experience", basePrice: 75000 },
   ];
 
   for (const booth of booths) {

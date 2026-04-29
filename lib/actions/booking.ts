@@ -24,12 +24,18 @@ export async function createBooking(formData: any) {
       addons
     } = formData;
 
+    // Validate Date
+    const bookingDate = date ? new Date(date) : new Date();
+    if (isNaN(bookingDate.getTime())) {
+      throw new Error("Invalid date provided");
+    }
+
     // 1. Calculate Price on Server
     const pricing = calculatePrice({
-      boothId: boothId || "party",
-      hours: Number(hours),
-      date: new Date(date),
-      city,
+      boothId: boothId || "air",
+      hours: Number(hours) || 3,
+      date: bookingDate,
+      city: city || "LHE",
       addons: addons || []
     });
 
@@ -39,7 +45,7 @@ export async function createBooking(formData: any) {
       user = await prisma.user.create({
         data: {
           email,
-          name: `${firstName} ${lastName}`,
+          name: `${firstName} ${lastName}`.trim() || "Guest",
           role: "CLIENT"
         }
       });
@@ -47,37 +53,43 @@ export async function createBooking(formData: any) {
 
     // 3. Create Booking
     const bookingCount = await prisma.booking.count();
+    
+    // Ensure the booth exists or use a fallback
+    const booth = await prisma.booth.findUnique({ where: { id: boothId || "air" } });
+    const finalBoothId = booth ? booth.id : (await prisma.booth.findFirst())?.id;
+
+    if (!finalBoothId) {
+      throw new Error("No photo booths available in database. Please run seed script.");
+    }
+
     const booking = await prisma.booking.create({
       data: {
         bookingId: `BKG-${String(bookingCount + 1).padStart(3, "0")}`,
         status: "PENDING",
-        eventType,
-        city,
-        date: new Date(date),
+        eventType: eventType || "Other",
+        city: city || "Lahore",
+        date: bookingDate,
         startTime: startTime || "TBD",
-        hours: Number(hours),
+        hours: Number(hours) || 3,
         venue: venue || "TBD",
-        notes,
+        notes: notes || "",
         basePrice: pricing.basePrice,
         addonsPrice: pricing.addonsPrice,
         extraHoursPrice: pricing.extraHoursPrice,
         totalPrice: pricing.totalPrice,
         clientId: user.id,
-        boothId: boothId || "party", 
+        boothId: finalBoothId, 
       }
     });
 
     // 4. Send Notifications
     try {
-      // To Client
       await sendBookingConfirmationEmail(email, booking.bookingId, `${firstName} ${lastName}`);
-      
-      // To Admin (Notification)
       await sendBookingConfirmationEmail(
         "info@peekaboothpk.com", 
         booking.bookingId, 
         "Admin", 
-        true, // isAdmin flag
+        true,
         formData
       );
     } catch (notifError) {
