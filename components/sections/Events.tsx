@@ -2,6 +2,7 @@
 
 import { useState, useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import Link from "next/link";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import Image from "next/image";
 import { ArrowRight, Heart, PartyPopper, Briefcase, Users, Star } from "lucide-react";
