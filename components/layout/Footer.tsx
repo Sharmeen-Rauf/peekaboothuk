@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
+import { Facebook, Instagram, Youtube } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -47,7 +47,6 @@ export default function Footer() {
                 <a href="https://www.instagram.com/peekaboothpk" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-white/10 bg-white/[0.02] flex items-center justify-center hover:text-brand-neon hover:border-brand-neon/40 hover:bg-brand-neon/10 transition-all"><Instagram className="w-4 h-4" /></a>
                 <a href="https://www.facebook.com/peekaboothpk" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-white/10 bg-white/[0.02] flex items-center justify-center hover:text-brand-neon hover:border-brand-neon/40 hover:bg-brand-neon/10 transition-all"><Facebook className="w-4 h-4" /></a>
                 <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-white/10 bg-white/[0.02] flex items-center justify-center hover:text-brand-neon hover:border-brand-neon/40 hover:bg-brand-neon/10 transition-all"><Youtube className="w-4 h-4" /></a>
-                <a href="https://www.linkedin.com/company/peekaboothpk/" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-white/10 bg-white/[0.02] flex items-center justify-center hover:text-brand-neon hover:border-brand-neon/40 hover:bg-brand-neon/10 transition-all"><Linkedin className="w-4 h-4" /></a>
               </div>
               <Link href="/contact-us" className="inline-block mt-6 text-sm font-semibold text-foreground hover:text-brand-neon underline underline-offset-4 decoration-white/30 hover:decoration-brand-neon transition-colors">
                 Contact us
