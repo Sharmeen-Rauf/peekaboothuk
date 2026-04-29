@@ -63,8 +63,8 @@ export default function Footer() {
 
         {/* Giant Glowing Text */}
         <div className="w-full text-center select-none overflow-hidden flex justify-center mb-6">
-          <h1 className="text-[15vw] md:text-[12vw] font-black tracking-tighter leading-none text-foreground/5 md:text-foreground/10 text-foreground md:hover:text-foreground drop-shadow-[0_0_30px_rgba(247,54,168,0.3)] md:drop-shadow-none md:hover:drop-shadow-[0_0_50px_rgba(247,54,168,0.6)] transition-all duration-700 cursor-default">
-            PEEK-A-BOOTH PK
+          <h1 className="text-[10vw] md:text-[8vw] font-black tracking-tighter leading-none text-foreground/10 hover:text-brand-neon/20 transition-all duration-700 cursor-default whitespace-nowrap uppercase">
+            PEEK-A-BOOTH
           </h1>
         </div>
 
