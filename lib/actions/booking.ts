@@ -6,6 +6,53 @@ import { revalidatePath } from "next/cache";
 
 import { sendBookingConfirmationEmail } from "@/lib/resend";
 
+export async function getBookings() {
+  try {
+    const bookings = await prisma.booking.findMany({
+      include: {
+        client: true,
+        booth: true
+      },
+      orderBy: {
+        createdAt: "desc"
+      }
+    });
+    return { success: true, data: bookings };
+  } catch (error) {
+    console.error("Fetch Bookings Error:", error);
+    return { success: false, error: "Failed to fetch bookings" };
+  }
+}
+
+export async function updateBookingStatus(id: string, status: string) {
+  try {
+    await prisma.booking.update({
+      where: { bookingId: id },
+      data: { status }
+    });
+    revalidatePath("/admin/bookings");
+    revalidatePath("/admin");
+    return { success: true };
+  } catch (error) {
+    console.error("Update Status Error:", error);
+    return { success: false, error: "Failed to update status" };
+  }
+}
+
+export async function deleteBooking(id: string) {
+  try {
+    await prisma.booking.delete({
+      where: { bookingId: id }
+    });
+    revalidatePath("/admin/bookings");
+    revalidatePath("/admin");
+    return { success: true };
+  } catch (error) {
+    console.error("Delete Booking Error:", error);
+    return { success: false, error: "Failed to delete booking" };
+  }
+}
+
 export async function createBooking(formData: any) {
   try {
     const {

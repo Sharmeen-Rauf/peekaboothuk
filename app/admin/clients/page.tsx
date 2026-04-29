@@ -2,16 +2,25 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Search, Mail, Phone, ExternalLink } from "lucide-react";
-import { getBookings, BookingSubmission, formatPKR } from "@/lib/bookingStore";
+import { Search, Mail, Phone, ExternalLink, RefreshCw } from "lucide-react";
+import { getBookings } from "@/lib/actions/booking";
+import { formatPKR } from "@/lib/bookingStore";
 
 export default function ClientsCRM() {
-  const [bookings, setBookings] = useState<BookingSubmission[]>([]);
+  const [bookings, setBookings] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const load = async () => {
+    setLoading(true);
+    const result = await getBookings();
+    if (result.success) {
+      setBookings(result.data);
+    }
+    setLoading(false);
+  };
 
   useEffect(() => {
-    setBookings(getBookings());
-    const interval = setInterval(() => setBookings(getBookings()), 5000);
-    return () => clearInterval(interval);
+    load();
   }, []);
 
   // Group bookings by email to create "Clients"
@@ -25,23 +34,24 @@ export default function ClientsCRM() {
   }>();
 
   bookings.forEach(b => {
-    if (!clientsMap.has(b.email)) {
-      clientsMap.set(b.email, {
-        name: `${b.firstName} ${b.lastName}`,
-        email: b.email,
-        phone: b.phone,
+    const email = b.client?.email;
+    if (!email) return;
+
+    if (!clientsMap.has(email)) {
+      clientsMap.set(email, {
+        name: b.client?.name || "Unknown",
+        email: email,
+        phone: b.client?.phone || "N/A",
         events: 0,
         totalSpent: 0,
-        lastActive: b.date || b.submittedAt
+        lastActive: b.date
       });
     }
-    const client = clientsMap.get(b.email)!;
+    const client = clientsMap.get(email)!;
     client.events += 1;
-    // Only count confirmed or completed towards lifetime value for CRM
-    if (b.status === "confirmed" || b.status === "completed") {
-      client.totalSpent += b.estimatedTotal;
+    if (b.status === "CONFIRMED" || b.status === "COMPLETED") {
+      client.totalSpent += b.totalPrice;
     }
-    // Update last active if this booking is newer (simple string comparison works for ISO dates/YYYY-MM-DD)
     if (b.date && b.date > client.lastActive) {
       client.lastActive = b.date;
     }
@@ -57,6 +67,9 @@ export default function ClientsCRM() {
           <p className="text-white/50">Manage your customer relationships and history</p>
         </div>
         <div className="flex items-center gap-3 w-full md:w-auto">
+          <button onClick={load} className="p-2 text-white/40 hover:text-white transition-colors">
+            <RefreshCw className={`w-5 h-5 ${loading ? "animate-spin" : ""}`} />
+          </button>
           <div className="flex items-center gap-2 bg-[#0a0a0a] border border-white/10 rounded-lg px-4 py-2 w-full md:w-64 focus-within:border-brand-neon/50 transition-colors">
             <Search className="w-4 h-4 text-white/40" />
             <input type="text" placeholder="Search clients..." className="bg-transparent border-none outline-none text-sm w-full text-white placeholder-white/40" />
@@ -92,7 +105,6 @@ export default function ClientsCRM() {
                   <motion.tr 
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.05 }}
                     key={client.email} 
                     className="hover:bg-white/5 transition-colors group"
                   >
