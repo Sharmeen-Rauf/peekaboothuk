@@ -124,7 +124,7 @@ export default function PhotoBoothsClient() {
           >
             Pakistan&apos;s Premium<br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Photo Booth Collection</span>
-          </h1 >
+          </motion.h1>
           <motion.p 
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
             className="text-white/60 text-base md:text-lg leading-relaxed max-w-3xl font-light"
