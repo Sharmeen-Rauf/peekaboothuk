@@ -1,4 +1,5 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
+import { NextResponse } from "next/server";
 
 const isPublicRoute = createRouteMatcher([
   "/",
@@ -29,25 +30,19 @@ export default clerkMiddleware((auth, req) => {
   if (isPublicRoute(req)) return;
 
   // Protect all non-public routes
-  const { userId, sessionClaims } = auth();
-  
-  if (!userId) {
-    return auth().protect();
-  }
+  auth().protect();
 
   // Restrict /admin routes to the primary admin email
   if (isAdminRoute(req)) {
+    const { sessionClaims } = auth();
     const userEmail = (sessionClaims?.email as string) || "";
     const allowedAdmin = "info@peekaboothpk.com";
     
     if (userEmail !== allowedAdmin) {
-      // Redirect unauthorized users to home or show error
       const url = new URL("/", req.url);
-      return Response.redirect(url);
+      return NextResponse.redirect(url);
     }
   }
-
-  auth().protect();
 });
 
 export const config = {
