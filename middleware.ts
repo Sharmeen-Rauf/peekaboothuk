@@ -5,6 +5,7 @@ const isPublicRoute = createRouteMatcher([
   "/pricing",
   "/gallery",
   "/events",
+  "/photo-booths",
   "/wedding-photo-booth-rental",
   "/corporate-event-photo-booth-rental",
   "/parties",
