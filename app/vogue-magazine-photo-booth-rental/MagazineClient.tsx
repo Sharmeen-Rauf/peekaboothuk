@@ -14,10 +14,9 @@ const fadeUp = {
 const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.12 } } };
 
 const pricing = [
-  { hours: "4 Hour", price: "55,000 PKR" },
-  { hours: "5 Hour", price: "70,000 PKR", popular: true },
-  { hours: "6 Hour", price: "85,000 PKR" },
-  { hours: "8 Hour", price: "110,000 PKR" },
+  { hours: "2 Hour", price: "75,000 PKR" },
+  { hours: "3 Hour", price: "100,000 PKR", popular: true },
+  { hours: "4 Hour", price: "125,000 PKR" },
 ];
 const planFeatures = ["Illuminated Magazine Box", "Custom Cover Design", "High-Def DSLR Photos", "Instant Prints", "Digital Sharing", "Props & Attendant", "Setup & Breakdown"];
 

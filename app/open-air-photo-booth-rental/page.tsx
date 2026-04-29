@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const pricingPlans = [
   {
     hours: "2 Hour",
-    price: "$400",
+    price: "Rs. 35,000",
     features: [
       "Unlimited Pictures",
       "Instant 2x6 Prints",
@@ -26,7 +26,7 @@ const pricingPlans = [
   },
   {
     hours: "3 Hour",
-    price: "$550",
+    price: "Rs. 45,000",
     popular: true,
     features: [
       "Unlimited Pictures",
@@ -40,7 +40,7 @@ const pricingPlans = [
   },
   {
     hours: "4 Hour",
-    price: "$700",
+    price: "Rs. 55,000",
     features: [
       "Unlimited Pictures",
       "Instant 2x6 Prints",

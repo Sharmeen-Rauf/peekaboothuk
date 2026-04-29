@@ -83,7 +83,7 @@ const packages = [
     isPopular: false
   },
   {
-    name: "Printer Photo Booth",
+    name: "Open Air Photo Booth",
     desc: "Classic prints with modern sharing features.",
     rates: { "2h": "35,000", "3h": "45,000", "4h": "55,000" },
     extraHour: "10,000",
@@ -147,7 +147,7 @@ const faqs = [
 export default function PricingClient() {
   const [selectedHours, setSelectedHours] = useState<{ [key: string]: string }>({
     "Digital Photo Booth": "2h",
-    "Printer Photo Booth": "2h",
+    "Open Air Photo Booth": "2h",
     "360° Video Booth": "2h",
     "Vogue Magazine Box": "2h"
   });

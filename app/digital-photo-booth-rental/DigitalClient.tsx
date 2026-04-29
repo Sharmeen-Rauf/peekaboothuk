@@ -22,7 +22,7 @@ const planFeatures = ["Unlimited Pictures", "Instant Sharing", "Personalized Pic
 const pricing = [
   { hours: "2 Hour", price: "25,000 PKR" },
   { hours: "3 Hour", price: "35,000 PKR", popular: true },
-  { hours: "4 Hour", price: "45,000 PKR" },
+  { hours: "4 Hour", price: "40,000 PKR" },
 ];
 
 const videos = [
