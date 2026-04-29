@@ -64,17 +64,6 @@ export default function Testimonials({ testimonialsData = initialTestimonials }:
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6 tracking-tight">
             Our success, echoed <br /> by <span className="text-foreground/50">our Clients</span>
           </h2>
-          <div className="flex flex-col items-center gap-2">
-            <span className="text-2xl font-bold text-foreground">5.00</span>
-            <span className="text-foreground/50 text-sm">57 reviews</span>
-            <div className="flex gap-1 text-brand-neon">
-              <Star className="w-4 h-4 fill-current" />
-              <Star className="w-4 h-4 fill-current" />
-              <Star className="w-4 h-4 fill-current" />
-              <Star className="w-4 h-4 fill-current" />
-              <Star className="w-4 h-4 fill-current" />
-            </div>
-          </div>
         </div>
 
         {/* Carousel Section */}
@@ -95,7 +84,7 @@ export default function Testimonials({ testimonialsData = initialTestimonials }:
           >
             <ChevronRight className="w-5 h-5" />
           </button>
-
+ 
           {/* Cards */}
           <div className="relative w-full h-full flex items-center justify-center">
             <AnimatePresence>
@@ -103,11 +92,11 @@ export default function Testimonials({ testimonialsData = initialTestimonials }:
                 const isCenter = index === 1;
                 const isLeft = index === 0;
                 const isRight = index === 2;
-
+ 
                 let xOffset = 0;
                 if (isLeft) xOffset = -300;
                 if (isRight) xOffset = 300;
-
+ 
                 return (
                   <motion.div
                     key={item.id}
@@ -131,13 +120,6 @@ export default function Testimonials({ testimonialsData = initialTestimonials }:
                     <p className="text-sm text-foreground/70 mb-8 leading-relaxed h-[100px] overflow-hidden">
                       {item.text}
                     </p>
-                    <div className="flex gap-1 text-brand-neon mt-auto">
-                      <Star className="w-4 h-4 fill-current" />
-                      <Star className="w-4 h-4 fill-current" />
-                      <Star className="w-4 h-4 fill-current" />
-                      <Star className="w-4 h-4 fill-current" />
-                      <Star className="w-4 h-4 fill-current" />
-                    </div>
                   </motion.div>
                 );
               })}
