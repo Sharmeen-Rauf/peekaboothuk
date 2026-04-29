@@ -1,78 +1,93 @@
 "use client";
 
 import Link from "next/link";
-import { Facebook, Instagram, Linkedin, Youtube, Star } from "lucide-react";
-import Image from "next/image";
+import { Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="relative bg-background pt-24 pb-12 overflow-hidden border-t border-border">
-      {/* Top subtle glow behind logo */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-brand-neon/5 rounded-full blur-[120px] pointer-events-none"></div>
+    <footer className="relative bg-background overflow-hidden border-t border-white/[0.06] pt-16 md:pt-20">
+      <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-brand-neon/10 via-brand-neon/5 to-transparent pointer-events-none" />
 
-      <div className="container mx-auto px-4 md:px-6 relative z-10 flex flex-col items-center">
-        
-        {/* Logo */}
-        <Link href="/" className="mb-6 relative z-10 hover:scale-105 transition-transform duration-300">
-          <Image 
-            src="/1.png" 
-            alt="Peek-A-Booth PK" 
-            width={400}
-            height={141}
-            className="h-16 md:h-20 lg:h-24 w-auto object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.05)]"
-          />
-        </Link>
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
+        <div className="rounded-[28px] border border-white/[0.06] bg-white/[0.02] backdrop-blur-sm p-8 md:p-12 lg:p-14">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div className="lg:col-span-1">
+              <h3 className="text-3xl md:text-4xl font-extrabold text-foreground leading-tight">
+                Peek-A-Booth, making every event unforgettable.
+              </h3>
+              <p className="mt-8 text-sm text-foreground/45 leading-relaxed">
+                Premium photo booth setups for weddings, corporate events, birthdays, and private parties.
+              </p>
+            </div>
 
-        {/* Heading */}
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-foreground text-center mb-16 tracking-tight drop-shadow-lg leading-tight">
-          Your Premium Photo Booth <br className="hidden md:block" /> Partner
-        </h2>
+            <div>
+              <p className="text-xs uppercase tracking-[0.18em] text-foreground/40 mb-5">Explore</p>
+              <div className="space-y-3 text-sm">
+                <Link href="/" className="block text-foreground/80 hover:text-brand-neon transition-colors">Home</Link>
+                <Link href="/pricing" className="block text-foreground/80 hover:text-brand-neon transition-colors">Pricing</Link>
+                <Link href="/events" className="block text-foreground/80 hover:text-brand-neon transition-colors">Events</Link>
+                <Link href="/gallery" className="block text-foreground/80 hover:text-brand-neon transition-colors">Gallery</Link>
+              </div>
+            </div>
 
-        {/* Links & Socials Grid/Row */}
-        <div className="w-full max-w-6xl border border-border rounded-xl overflow-hidden flex flex-col lg:flex-row items-stretch justify-center bg-card mb-12 shadow-2xl">
-          
-          <Link href="/privacy-policy" className="flex items-center justify-center px-8 py-5 md:py-6 text-foreground/80 hover:text-foreground hover:bg-foreground/5 transition-colors border-b lg:border-b-0 lg:border-r border-border w-full lg:w-auto font-semibold whitespace-nowrap text-sm">
-            Privacy Policy
-          </Link>
-          
-          {/* Social Icons Row */}
-          <div className="flex flex-wrap md:flex-nowrap items-stretch justify-center border-b lg:border-b-0 lg:border-r border-border w-full lg:w-auto grid grid-cols-3 md:flex">
-            <a href="https://www.facebook.com/peekaboothpk" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-4 md:p-6 text-white/50 hover:text-brand-neon hover:bg-white/5 transition-colors border-r border-b md:border-b-0 border-border min-w-[60px]">
-              <Facebook className="w-5 h-5" />
-            </a>
-            <a href="https://www.instagram.com/peekaboothpk" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center p-4 md:p-6 text-white/50 hover:text-brand-neon hover:bg-white/5 transition-colors border-r border-b md:border-b-0 border-border min-w-[60px]">
-              <Instagram className="w-5 h-5" />
-            </a>
-            <a href="#" className="flex items-center justify-center p-4 md:p-6 text-white/50 hover:text-brand-neon hover:bg-white/5 transition-colors border-b md:border-b-0 border-border min-w-[60px]">
-              <Youtube className="w-5 h-5" />
-            </a>
+            <div>
+              <p className="text-xs uppercase tracking-[0.18em] text-foreground/40 mb-5">Company</p>
+              <div className="space-y-3 text-sm">
+                <Link href="/about-us" className="block text-foreground/80 hover:text-brand-neon transition-colors">About</Link>
+                <Link href="/blogs" className="block text-foreground/80 hover:text-brand-neon transition-colors">Blog</Link>
+                <Link href="/privacy-policy" className="block text-foreground/80 hover:text-brand-neon transition-colors">Privacy Policy</Link>
+                <Link href="/terms-and-conditions" className="block text-foreground/80 hover:text-brand-neon transition-colors">Terms &amp; Conditions</Link>
+              </div>
+            </div>
+
+            <div>
+              <p className="text-xs uppercase tracking-[0.18em] text-foreground/40 mb-5">Social</p>
+              <div className="space-y-3 text-sm">
+                <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" className="block text-foreground/80 hover:text-brand-neon transition-colors">YouTube</a>
+                <a href="https://www.instagram.com/peekaboothpk" target="_blank" rel="noopener noreferrer" className="block text-foreground/80 hover:text-brand-neon transition-colors">Instagram</a>
+                <a href="https://www.facebook.com/peekaboothpk" target="_blank" rel="noopener noreferrer" className="block text-foreground/80 hover:text-brand-neon transition-colors">Facebook</a>
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" className="block text-foreground/80 hover:text-brand-neon transition-colors">LinkedIn</a>
+              </div>
+              <Link href="/contact-us" className="inline-block mt-8 text-sm font-semibold text-foreground hover:text-brand-neon underline underline-offset-4 decoration-white/30 hover:decoration-brand-neon transition-colors">
+                Contact us
+              </Link>
+            </div>
           </div>
-
-          <Link href="/blogs" className="flex items-center justify-center px-8 py-5 md:py-6 text-foreground/80 hover:text-brand-neon hover:bg-foreground/5 transition-colors border-b lg:border-b-0 lg:border-r border-border w-full lg:w-auto font-semibold whitespace-nowrap text-sm">
-            Blog
-          </Link>
-          <Link href="/get-a-quote" className="flex items-center justify-center px-8 py-5 md:py-6 text-foreground/80 hover:text-brand-neon hover:bg-foreground/5 transition-colors border-b lg:border-b-0 lg:border-r border-border w-full lg:w-auto font-semibold whitespace-nowrap text-sm">
-            Get a Quote
-          </Link>
-          <Link href="/terms-and-conditions" className="flex items-center justify-center px-8 py-5 md:py-6 text-foreground/80 hover:text-foreground hover:bg-foreground/5 transition-colors w-full lg:w-auto font-semibold whitespace-nowrap text-sm">
-            Terms &amp; Conditions
-          </Link>
-
         </div>
 
-
-        {/* Giant Glowing Text */}
-        <div className="w-full text-center select-none overflow-hidden flex justify-center mb-6">
-          <h1 className="text-[10vw] md:text-[8vw] font-black tracking-tighter leading-none text-foreground drop-shadow-[0_0_25px_rgba(247,54,168,0.4)] hover:drop-shadow-[0_0_50px_rgba(247,54,168,0.7)] transition-all duration-700 cursor-default whitespace-nowrap uppercase">
-            PEEK-A-BOOTH PK
-          </h1>
+        <div className="mt-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-sm border-t border-white/[0.06] pt-6">
+          <p className="text-foreground/55">All rights reserved.</p>
+          <div className="flex items-center gap-6 text-foreground/70">
+            <Link href="/" className="hover:text-brand-neon transition-colors">Home</Link>
+            <Link href="/events" className="hover:text-brand-neon transition-colors">Events</Link>
+            <Link href="/corporate-event-photo-booth-rental" className="hover:text-brand-neon transition-colors">Corporate</Link>
+            <Link href="/pricing" className="hover:text-brand-neon transition-colors">Pricing</Link>
+          </div>
+          <div className="flex items-center gap-4 text-foreground/70">
+            <a href="https://www.instagram.com/peekaboothpk" target="_blank" rel="noopener noreferrer" className="hover:text-brand-neon transition-colors"><Instagram className="w-4 h-4" /></a>
+            <a href="https://www.facebook.com/peekaboothpk" target="_blank" rel="noopener noreferrer" className="hover:text-brand-neon transition-colors"><Facebook className="w-4 h-4" /></a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" className="hover:text-brand-neon transition-colors"><Youtube className="w-4 h-4" /></a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" className="hover:text-brand-neon transition-colors"><Linkedin className="w-4 h-4" /></a>
+          </div>
         </div>
 
-        {/* Copyright */}
-        <p className="text-foreground/30 text-[10px] md:text-xs font-medium text-center">
-          Copyright © {new Date().getFullYear()} PeekABooth PK. All rights reserved.
+        <div className="mt-10 md:mt-14 select-none relative overflow-hidden">
+          <h2 className="text-center uppercase whitespace-nowrap font-black tracking-[-0.04em] leading-none text-[16vw] md:text-[12vw] lg:text-[10vw] bg-gradient-to-r from-white via-white/85 to-brand-neon bg-clip-text text-transparent">
+            PEEK A BOOTH
+          </h2>
+          <h2
+            aria-hidden
+            className="pointer-events-none absolute left-0 right-0 top-[58%] text-center uppercase whitespace-nowrap font-black tracking-[-0.04em] leading-none text-[16vw] md:text-[12vw] lg:text-[10vw] bg-gradient-to-r from-brand-neon/70 via-white/30 to-transparent bg-clip-text text-transparent scale-y-[-1] blur-[1px] opacity-40 [mask-image:linear-gradient(to_bottom,rgba(255,255,255,0.8),transparent)]"
+          >
+            PEEK A BOOTH
+          </h2>
+        </div>
+
+        <div className="mt-2 h-24 md:h-28 rounded-t-xl border-t border-white/[0.06] bg-[repeating-linear-gradient(-45deg,rgba(255,255,255,0.06)_0px,rgba(255,255,255,0.06)_2px,transparent_2px,transparent_12px)]" />
+
+        <p className="pb-8 text-center text-[10px] md:text-xs text-foreground/35">
+          Copyright © {new Date().getFullYear()} Peek-A-Booth PK
         </p>
-
       </div>
     </footer>
   );
