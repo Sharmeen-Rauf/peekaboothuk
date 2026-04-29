@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
@@ -13,9 +13,24 @@ import {
   Tv, Maximize, Layout, Film, Printer
 } from "lucide-react";
 
+interface AddonItem {
+  name: string;
+  price: string;
+  image?: string;
+  desc?: string;
+  icon?: React.ReactNode;
+}
+
+interface AddonCategory {
+  title: string;
+  icon: React.ReactNode;
+  featured?: boolean;
+  items: AddonItem[];
+}
+
 /* ΓöÇΓöÇΓöÇ DATA ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
 
-const addonCategories = [
+const addonCategories: AddonCategory[] = [
   {
     title: "Featured Upgrades",
     icon: <Star className="w-5 h-5" />,
@@ -293,7 +308,7 @@ export default function PricingClient() {
              </div>
 
              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-               {addonCategories[0].items.map((item, idx) => (
+               {addonCategories.find(c => c.featured)?.items.map((item, idx) => (
                  <motion.div
                    key={item.name}
                    initial={{ opacity: 0, y: 30 }}
@@ -305,7 +320,7 @@ export default function PricingClient() {
                      selectedAddons.includes(item.name) ? "border-brand-neon ring-4 ring-brand-neon/20" : "border-white/5 hover:border-white/20"
                    }`}
                  >
-                   <Image src={item.image!} alt={item.name} fill className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                   <Image src={item.image || ""} alt={item.name} fill className="object-cover transition-transform duration-700 group-hover:scale-110" />
                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
                    
                    <div className="absolute inset-x-0 bottom-0 p-8 transform transition-transform duration-500 group-hover:translate-y-[-8px]">
