@@ -14,7 +14,7 @@ export default function ClientsCRM() {
     setLoading(true);
     const result = await getBookings();
     if (result.success) {
-      setBookings(result.data);
+      setBookings(result.data || []);
     }
     setLoading(false);
   };

@@ -22,7 +22,7 @@ export default function BookingsBoard() {
     setLoading(true);
     const result = await getBookings();
     if (result.success) {
-      setBookings(result.data);
+      setBookings(result.data || []);
     }
     setLoading(false);
   };
