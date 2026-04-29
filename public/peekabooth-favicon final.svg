@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="eyeballLeft" cx="42%" cy="38%" r="52%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="85%" stop-color="#e8e8e8"/>
+      <stop offset="100%" stop-color="#cccccc"/>
+    </radialGradient>
+    <radialGradient id="eyeballRight" cx="42%" cy="38%" r="52%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="85%" stop-color="#e8e8e8"/>
+      <stop offset="100%" stop-color="#cccccc"/>
+    </radialGradient>
+    <radialGradient id="irisGrad" cx="38%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#3a2a1a"/>
+      <stop offset="40%" stop-color="#1a0d00"/>
+      <stop offset="100%" stop-color="#0a0500"/>
+    </radialGradient>
+    <radialGradient id="pupilGrad" cx="35%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#222"/>
+      <stop offset="100%" stop-color="#000"/>
+    </radialGradient>
+    <filter id="eyeShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#ff1aaa" flood-opacity="0.35"/>
+    </filter>
+    <clipPath id="leftEyeClip"><circle cx="19" cy="33" r="13"/></clipPath>
+    <clipPath id="rightEyeClip"><circle cx="45" cy="33" r="13"/></clipPath>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d0d0d"/>
+      <stop offset="100%" stop-color="#1a0010"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="10" fill="url(#bgGrad)"/>
+  <circle cx="0" cy="0" r="22" fill="#ff1aaa" opacity="0.05"/>
+  <circle cx="64" cy="64" r="22" fill="#ff1aaa" opacity="0.05"/>
+
+  <!-- LEFT EYE -->
+  <g filter="url(#eyeShadow)">
+    <circle cx="19" cy="33" r="13" fill="url(#eyeballLeft)"/>
+    <g clip-path="url(#leftEyeClip)" opacity="0.15">
+      <line x1="8" y1="31" x2="14" y2="33" stroke="#ff6666" stroke-width="0.4"/>
+      <line x1="9" y1="35" x2="14" y2="34" stroke="#ff6666" stroke-width="0.3"/>
+      <line x1="28" y1="29" x2="24" y2="32" stroke="#ff6666" stroke-width="0.35"/>
+    </g>
+    <circle cx="19" cy="33" r="7.5" fill="url(#irisGrad)"/>
+    <circle cx="19" cy="33" r="7.5" fill="none" stroke="#2a1500" stroke-width="1" opacity="0.5"/>
+    <circle cx="19" cy="33" r="4.2" fill="url(#pupilGrad)"/>
+    <circle cx="16.5" cy="30.2" r="1.8" fill="white" opacity="0.92"/>
+    <circle cx="21.5" cy="35.5" r="0.7" fill="white" opacity="0.4"/>
+    <path d="M 8 28.5 Q 19 24 30 28.5" stroke="#0d0d0d" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="19" cy="33" r="13" fill="none" stroke="#ff1aaa" stroke-width="0.7" opacity="0.55"/>
+  </g>
+
+  <!-- RIGHT EYE -->
+  <g filter="url(#eyeShadow)">
+    <circle cx="45" cy="33" r="13" fill="url(#eyeballRight)"/>
+    <g clip-path="url(#rightEyeClip)" opacity="0.15">
+      <line x1="34" y1="31" x2="40" y2="33" stroke="#ff6666" stroke-width="0.4"/>
+      <line x1="35" y1="35" x2="40" y2="34" stroke="#ff6666" stroke-width="0.3"/>
+      <line x1="54" y1="29" x2="50" y2="32" stroke="#ff6666" stroke-width="0.35"/>
+    </g>
+    <circle cx="45" cy="33" r="7.5" fill="url(#irisGrad)"/>
+    <circle cx="45" cy="33" r="7.5" fill="none" stroke="#2a1500" stroke-width="1" opacity="0.5"/>
+    <circle cx="45" cy="33" r="4.2" fill="url(#pupilGrad)"/>
+    <circle cx="42.5" cy="30.2" r="1.8" fill="white" opacity="0.92"/>
+    <circle cx="47.5" cy="35.5" r="0.7" fill="white" opacity="0.4"/>
+    <path d="M 34 28.5 Q 45 24 56 28.5" stroke="#0d0d0d" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="45" cy="33" r="13" fill="none" stroke="#ff1aaa" stroke-width="0.7" opacity="0.55"/>
+  </g>
+</svg>

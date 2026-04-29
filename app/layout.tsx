@@ -10,6 +10,9 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Peekabooth PK | Premium Photo Booth Rentals",
   description: "Elevate your events with our high-end, immersive photo booth experiences. Serving luxury weddings, corporate events, and exclusive parties in Pakistan.",
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export default function RootLayout({
