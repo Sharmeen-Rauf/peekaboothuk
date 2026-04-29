@@ -9,12 +9,6 @@ import ThemeToggle from "@/components/ui/ThemeToggle";
 
 const boothDropdown = [
   {
-    name: "Photo Booths (All)",
-    href: "/photo-booths",
-    desc: "Explore all booth types in one place.",
-    image: "/booth-setup-1.jpg",
-  },
-  {
     name: "Open Air Photo Booth",
     href: "/open-air-photo-booth-rental",
     desc: "Sleek, modern, open-concept booth for any event.",
@@ -42,7 +36,7 @@ const boothDropdown = [
 
 const navLinks = [
   { name: "HOME", href: "/" },
-  { name: "PHOTO BOOTHS", href: "#services", hasDropdown: true },
+  { name: "PHOTO BOOTHS", href: "/photo-booths", hasDropdown: true },
   { name: "AI STUDIO", href: "/ai-studio", icon: true },
   { name: "EVENTS", href: "/events" },
   { name: "CORPORATE", href: "/corporate-event-photo-booth-rental" },
@@ -131,11 +125,11 @@ export default function Navbar() {
                     onMouseEnter={() => setDropdownOpen(true)}
                     onMouseLeave={() => setDropdownOpen(false)}
                   >
-                    <button className="text-[11px] xl:text-xs font-extrabold tracking-[0.2em] text-white/90 hover:text-brand-neon transition-colors flex items-center gap-1 group relative py-2">
+                    <Link href={link.href} className="text-[11px] xl:text-xs font-extrabold tracking-[0.2em] text-white/90 hover:text-brand-neon transition-colors flex items-center gap-1 group relative py-2">
                       {link.name}
                       <ChevronDown size={14} className={`mt-0.5 transition-transform duration-300 ${dropdownOpen ? "rotate-180 text-brand-neon" : ""}`} />
                       <span className={`absolute bottom-0 left-0 h-[2px] bg-brand-neon transition-all duration-300 ${dropdownOpen ? "w-full" : "w-0 group-hover:w-full"}`}></span>
-                    </button>
+                    </Link>
                     <AnimatePresence>
                       {dropdownOpen && (
                         <motion.div
@@ -220,13 +214,22 @@ export default function Navbar() {
           >
             {link.hasDropdown ? (
               <div>
-                <button
-                  onClick={() => setIsMobileBoothOpen(!isMobileBoothOpen)}
-                  className="w-full text-left py-5 text-xl font-bold tracking-widest text-white hover:text-brand-neon transition-colors flex items-center justify-between uppercase"
-                >
-                  {link.name}
-                  <ChevronDown size={20} className={`transition-transform duration-300 ${isMobileBoothOpen ? "rotate-180 text-brand-neon" : ""}`} />
-                </button>
+                <div className="w-full py-5 flex items-center justify-between">
+                  <Link
+                    href={link.href}
+                    onClick={() => setIsMobileOpen(false)}
+                    className="text-xl font-bold tracking-widest text-white hover:text-brand-neon transition-colors uppercase"
+                  >
+                    {link.name}
+                  </Link>
+                  <button
+                    onClick={() => setIsMobileBoothOpen(!isMobileBoothOpen)}
+                    className="text-white/80 hover:text-brand-neon transition-colors"
+                    aria-label="Toggle photo booths submenu"
+                  >
+                    <ChevronDown size={20} className={`transition-transform duration-300 ${isMobileBoothOpen ? "rotate-180 text-brand-neon" : ""}`} />
+                  </button>
+                </div>
                 <AnimatePresence>
                   {isMobileBoothOpen && (
                     <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
