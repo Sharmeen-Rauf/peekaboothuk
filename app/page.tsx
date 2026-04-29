@@ -18,7 +18,6 @@ const Events = dynamic(() => import("@/components/sections/Events"));
 const Gallery = dynamic(() => import("@/components/sections/Gallery"));
 const Testimonials = dynamic(() => import("@/components/sections/Testimonials"));
 const Contact = dynamic(() => import("@/components/sections/Contact"));
-const LocationsMap = dynamic(() => import("@/components/sections/LocationsMap"));
 
 export default function Home() {
   return (
@@ -33,7 +32,6 @@ export default function Home() {
       <Gallery />
       <Testimonials />
       <Contact />
-      <LocationsMap />
       
       {/* SEO Footer Text Section */}
       <section className="py-12 bg-black border-t border-white/5">
