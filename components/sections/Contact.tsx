@@ -3,7 +3,8 @@
 import { motion } from "framer-motion";
 import { Phone, Mail, MapPin, ArrowRight, NotebookPen } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { FormEvent } from "react";
+import { createBooking } from "@/lib/actions/booking";
+import { useState, FormEvent } from "react";
 
 interface ContactProps {
   hideHeader?: boolean;
@@ -11,11 +12,44 @@ interface ContactProps {
 
 export default function Contact({ hideHeader = false }: ContactProps) {
   const router = useRouter();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    eventType: "",
+    date: "",
+    city: "",
+    notes: ""
+  });
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    // In a real app, you would handle form data here
-    router.push("/thankyou");
+    setIsSubmitting(true);
+    try {
+      const result = await createBooking({
+        ...formData,
+        boothId: "party", // Default booth for contact form
+        hours: 3,        // Default hours
+        addons: []       // Default addons
+      });
+      
+      if (result.success) {
+        router.push("/thankyou");
+      } else {
+        alert("Something went wrong. Please try again.");
+      }
+    } catch (error) {
+      console.error(error);
+      alert("An error occurred. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -87,14 +121,22 @@ export default function Contact({ hideHeader = false }: ContactProps) {
                 <div className="relative">
                   <input 
                     type="text" 
-                    placeholder="Full Name"
+                    name="firstName"
+                    placeholder="First Name"
+                    required
+                    value={formData.firstName}
+                    onChange={handleChange}
                     className="w-full bg-transparent border-b border-border px-0 py-3 text-foreground placeholder-foreground/40 focus:outline-none focus:border-brand-neon transition-colors text-sm"
                   />
                 </div>
                 <div className="relative">
                   <input 
                     type="tel" 
+                    name="phone"
                     placeholder="Phone Number"
+                    required
+                    value={formData.phone}
+                    onChange={handleChange}
                     className="w-full bg-transparent border-b border-border px-0 py-3 text-foreground placeholder-foreground/40 focus:outline-none focus:border-brand-neon transition-colors text-sm"
                   />
                 </div>
@@ -104,14 +146,22 @@ export default function Contact({ hideHeader = false }: ContactProps) {
                 <div className="relative">
                   <input 
                     type="email" 
+                    name="email"
                     placeholder="Email Address"
+                    required
+                    value={formData.email}
+                    onChange={handleChange}
                     className="w-full bg-transparent border-b border-border px-0 py-3 text-foreground placeholder-foreground/40 focus:outline-none focus:border-brand-neon transition-colors text-sm"
                   />
                 </div>
                 <div className="relative">
                   <input 
                     type="text" 
+                    name="eventType"
                     placeholder="Event Type (e.g. Wedding)"
+                    required
+                    value={formData.eventType}
+                    onChange={handleChange}
                     className="w-full bg-transparent border-b border-border px-0 py-3 text-foreground placeholder-foreground/40 focus:outline-none focus:border-brand-neon transition-colors text-sm"
                   />
                 </div>
@@ -121,33 +171,51 @@ export default function Contact({ hideHeader = false }: ContactProps) {
                 <div className="relative">
                   <input 
                     type="date" 
+                    name="date"
                     placeholder="Event Date"
+                    required
+                    value={formData.date}
+                    onChange={handleChange}
                     className="w-full bg-transparent border-b border-border px-0 py-3 text-foreground placeholder-foreground/40 focus:outline-none focus:border-brand-neon transition-colors text-sm"
                   />
                 </div>
                 <div className="relative">
-                  <select className="w-full bg-transparent border-b border-border px-0 py-3 text-foreground/40 focus:text-foreground focus:outline-none focus:border-brand-neon transition-colors appearance-none cursor-pointer text-sm">
-                    <option value="" disabled selected hidden>City</option>
-                    <option value="karachi" className="bg-card text-foreground">Karachi</option>
-                    <option value="lahore" className="bg-card text-foreground">Lahore</option>
-                    <option value="islamabad" className="bg-card text-foreground">Islamabad</option>
-                    <option value="multan" className="bg-card text-foreground">Multan</option>
-                    <option value="other" className="bg-card text-foreground">Other</option>
+                  <select 
+                    name="city"
+                    required
+                    value={formData.city}
+                    onChange={handleChange}
+                    className="w-full bg-transparent border-b border-border px-0 py-3 text-foreground focus:text-foreground focus:outline-none focus:border-brand-neon transition-colors appearance-none cursor-pointer text-sm"
+                  >
+                    <option value="" disabled hidden>City</option>
+                    <option value="Karachi" className="bg-card text-foreground">Karachi</option>
+                    <option value="Lahore" className="bg-card text-foreground">Lahore</option>
+                    <option value="Islamabad" className="bg-card text-foreground">Islamabad</option>
+                    <option value="Multan" className="bg-card text-foreground">Multan</option>
+                    <option value="Other" className="bg-card text-foreground">Other</option>
                   </select>
                 </div>
               </div>
 
               <div className="relative">
                 <textarea 
+                  name="notes"
                   rows={3}
                   placeholder="Message / Event Details"
+                  value={formData.notes}
+                  onChange={handleChange}
                   className="w-full bg-transparent border-b border-border px-0 py-3 text-foreground placeholder-foreground/40 focus:outline-none focus:border-brand-neon transition-colors resize-none text-sm"
                 ></textarea>
               </div>
 
               <div className="pt-2">
-                <button type="submit" className="inline-flex items-center gap-2 bg-brand-neon hover:bg-brand-glow px-10 py-4 rounded-full text-white text-sm font-bold transition-all shadow-[0_0_20px_rgba(247,54,168,0.3)] group">
-                  Get My Free Quote <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+                <button 
+                  type="submit" 
+                  disabled={isSubmitting}
+                  className="inline-flex items-center gap-2 bg-brand-neon hover:bg-brand-glow px-10 py-4 rounded-full text-white text-sm font-bold transition-all shadow-[0_0_20px_rgba(247,54,168,0.3)] group disabled:opacity-50"
+                >
+                  {isSubmitting ? "Sending..." : "Get My Free Quote"} 
+                  {!isSubmitting && <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />}
                 </button>
               </div>
             </form>

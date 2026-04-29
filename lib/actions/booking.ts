@@ -26,11 +26,11 @@ export async function createBooking(formData: any) {
 
     // 1. Calculate Price on Server
     const pricing = calculatePrice({
-      boothId,
-      hours,
+      boothId: boothId || "party",
+      hours: Number(hours),
       date: new Date(date),
       city,
-      addons
+      addons: addons || []
     });
 
     // 2. Find or Create User (Client)
@@ -54,9 +54,9 @@ export async function createBooking(formData: any) {
         eventType,
         city,
         date: new Date(date),
-        startTime,
-        hours,
-        venue,
+        startTime: startTime || "TBD",
+        hours: Number(hours),
+        venue: venue || "TBD",
         notes,
         basePrice: pricing.basePrice,
         addonsPrice: pricing.addonsPrice,
@@ -67,8 +67,22 @@ export async function createBooking(formData: any) {
       }
     });
 
-    // 4. Send Confirmation Email (Async)
-    await sendBookingConfirmationEmail(email, booking.bookingId, `${firstName} ${lastName}`);
+    // 4. Send Notifications
+    try {
+      // To Client
+      await sendBookingConfirmationEmail(email, booking.bookingId, `${firstName} ${lastName}`);
+      
+      // To Admin (Notification)
+      await sendBookingConfirmationEmail(
+        "info@peekaboothpk.com", 
+        booking.bookingId, 
+        "Admin", 
+        true, // isAdmin flag
+        formData
+      );
+    } catch (notifError) {
+      console.error("Notification Error (Continuing):", notifError);
+    }
 
     revalidatePath("/admin/bookings");
     revalidatePath("/portal/dashboard");
@@ -76,6 +90,6 @@ export async function createBooking(formData: any) {
     return { success: true, bookingId: booking.bookingId };
   } catch (error) {
     console.error("Booking Creation Error:", error);
-    return { success: false, error: "Failed to create booking" };
+    return { success: false, error: error instanceof Error ? error.message : "Failed to create booking" };
   }
 }
