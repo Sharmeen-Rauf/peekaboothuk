@@ -12,6 +12,10 @@ export default function Footer() {
         <div className="rounded-[28px] border border-white/[0.06] bg-white/[0.02] backdrop-blur-sm p-8 md:p-12 lg:p-14">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             <div className="lg:col-span-1">
+              <p className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-brand-neon mb-3 font-semibold">
+                <span className="h-px w-5 bg-brand-neon/70" />
+                Peek-A-Booth
+              </p>
               <p className="text-sm text-foreground/55 leading-relaxed">
                 Premium photo booth setups for weddings, corporate events, birthdays, and private parties.
               </p>
@@ -39,11 +43,11 @@ export default function Footer() {
 
             <div>
               <p className="text-xs uppercase tracking-[0.18em] text-foreground/40 mb-5">Social</p>
-              <div className="flex items-center gap-4 text-foreground/75">
-                <a href="https://www.instagram.com/peekaboothpk" target="_blank" rel="noopener noreferrer" className="hover:text-brand-neon transition-colors"><Instagram className="w-4 h-4" /></a>
-                <a href="https://www.facebook.com/peekaboothpk" target="_blank" rel="noopener noreferrer" className="hover:text-brand-neon transition-colors"><Facebook className="w-4 h-4" /></a>
-                <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" className="hover:text-brand-neon transition-colors"><Youtube className="w-4 h-4" /></a>
-                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" className="hover:text-brand-neon transition-colors"><Linkedin className="w-4 h-4" /></a>
+              <div className="flex items-center gap-3 text-foreground/75">
+                <a href="https://www.instagram.com/peekaboothpk" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-white/10 bg-white/[0.02] flex items-center justify-center hover:text-brand-neon hover:border-brand-neon/40 hover:bg-brand-neon/10 transition-all"><Instagram className="w-4 h-4" /></a>
+                <a href="https://www.facebook.com/peekaboothpk" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-white/10 bg-white/[0.02] flex items-center justify-center hover:text-brand-neon hover:border-brand-neon/40 hover:bg-brand-neon/10 transition-all"><Facebook className="w-4 h-4" /></a>
+                <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-white/10 bg-white/[0.02] flex items-center justify-center hover:text-brand-neon hover:border-brand-neon/40 hover:bg-brand-neon/10 transition-all"><Youtube className="w-4 h-4" /></a>
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-white/10 bg-white/[0.02] flex items-center justify-center hover:text-brand-neon hover:border-brand-neon/40 hover:bg-brand-neon/10 transition-all"><Linkedin className="w-4 h-4" /></a>
               </div>
               <Link href="/contact-us" className="inline-block mt-6 text-sm font-semibold text-foreground hover:text-brand-neon underline underline-offset-4 decoration-white/30 hover:decoration-brand-neon transition-colors">
                 Contact us
@@ -52,8 +56,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-2 md:mt-3 select-none relative overflow-hidden">
-          <h2 className="text-center uppercase whitespace-nowrap font-black tracking-[-0.045em] leading-[0.88] text-[17vw] md:text-[12vw] lg:text-[10vw] bg-gradient-to-r from-white via-white/90 to-brand-neon bg-clip-text text-transparent [text-shadow:0_16px_34px_rgba(0,0,0,0.9),0_6px_18px_rgba(247,54,168,0.35)]">
+        <div className="mt-2 md:mt-3 select-none relative overflow-hidden group">
+          <h2 className="text-center uppercase whitespace-nowrap font-black tracking-[-0.045em] leading-[0.88] text-[17vw] md:text-[12vw] lg:text-[10vw] bg-[linear-gradient(90deg,rgba(255,255,255,1)_0%,rgba(255,255,255,0.88)_40%,rgba(247,54,168,1)_75%,rgba(255,255,255,0.95)_100%)] bg-[length:220%_100%] bg-[position:0%_50%] group-hover:bg-[position:100%_50%] bg-clip-text text-transparent transition-[background-position,transform,text-shadow] duration-700 ease-out group-hover:scale-[1.015] [text-shadow:0_16px_34px_rgba(0,0,0,0.9),0_6px_18px_rgba(247,54,168,0.35)] group-hover:[text-shadow:0_18px_38px_rgba(0,0,0,0.95),0_8px_22px_rgba(247,54,168,0.55)]">
             PEEK A BOOTH
           </h2>
           <h2
