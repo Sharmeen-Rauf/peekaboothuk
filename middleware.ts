@@ -45,7 +45,7 @@ export default clerkMiddleware(async (auth, req) => {
     // Fetch user details to verify email
     const user = await clerkClient.users.getUser(userId);
     const userEmail = user.emailAddresses.find(e => e.id === user.primaryEmailAddressId)?.emailAddress;
-    const allowedAdmin = "info@peekaboothpk.com";
+    const allowedAdmin = "peekaboothrentalweb1850@gmail.com";
     
     if (userEmail !== allowedAdmin) {
       console.log(`Unauthorized admin access attempt by: ${userEmail}`);

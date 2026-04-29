@@ -98,7 +98,7 @@ export async function createBooking(formData: any) {
     try {
       await sendBookingConfirmationEmail(email, booking.bookingId, `${firstName} ${lastName}`);
       await sendBookingConfirmationEmail(
-        "info@peekaboothpk.com", 
+        "peekaboothrentalweb1850@gmail.com", 
         booking.bookingId, 
         "Admin", 
         true,

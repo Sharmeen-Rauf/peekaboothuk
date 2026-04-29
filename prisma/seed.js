@@ -22,10 +22,10 @@ async function main() {
 
   // 2. Create Admin User
   await prisma.user.upsert({
-    where: { email: "info@peekaboothpk.com" },
+    where: { email: "peekaboothrentalweb1850@gmail.com" },
     update: { role: "SUPER_ADMIN" },
     create: {
-      email: "info@peekaboothpk.com",
+      email: "peekaboothrentalweb1850@gmail.com",
       name: "Peek-A-Booth Admin",
       role: "SUPER_ADMIN",
     },
