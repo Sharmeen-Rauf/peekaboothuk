@@ -28,7 +28,7 @@ export async function updateBookingStatus(id: string, status: string) {
   try {
     await prisma.booking.update({
       where: { bookingId: id },
-      data: { status }
+      data: { status: status as any }
     });
     revalidatePath("/admin/bookings");
     revalidatePath("/admin");
