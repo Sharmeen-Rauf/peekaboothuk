@@ -4,7 +4,7 @@ import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { Check, ArrowRight, ChevronLeft, Send, Phone, MapPin, Sparkles, Star, Plus, Minus } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { createBooking } from "@/lib/actions/booking";
 
 /* --- DATA & CONFIG --- */
@@ -26,16 +26,26 @@ const cities = [
 ];
 
 const booths = [
-  { id: "air", name: "Open Air Photo Booth", baseHours: 3, extraRate: 5000, img: "/booth-setup-2.jpg", desc: "Studio quality with instant prints", prices: { LHE: 35000, MUX: 35000, ISB: 40000, KHI: 40000 } },
-  { id: "360", name: "360 Video Booth", baseHours: 3, extraRate: 5000, img: "/booth-setup-3.jpg", desc: "Viral slow-motion 360° videos", prices: { LHE: 40000, MUX: 40000, ISB: 45000, KHI: 45000 } },
-  { id: "digital", name: "Digital Photo Booth", baseHours: 4, extraRate: 5000, img: "/booth-setup-1.jpg", desc: "Social media focused & eco-friendly", prices: { LHE: 30000, MUX: 30000, ISB: 35000, KHI: 35000 } },
-  { id: "vogue", name: "Vogue Magazine Booth", baseHours: 3, extraRate: 10000, img: "/booth-setup-4.jpg", desc: "Premium celebrity experience", prices: { LHE: 75000, MUX: 75000, ISB: 85000, KHI: 85000 } },
+  { id: "air", name: "Open Air Photo Booth", baseHours: 2, extraRate: 10000, img: "/booth-setup-2.jpg", desc: "Studio quality with instant prints", prices: { LHE: 35000, MUX: 35000, ISB: 40000, KHI: 40000 } },
+  { id: "360", name: "360 Video Booth", baseHours: 2, extraRate: 10000, img: "/booth-setup-3.jpg", desc: "Viral slow-motion 360° videos", prices: { LHE: 45000, MUX: 45000, ISB: 55000, KHI: 55000 } },
+  { id: "digital", name: "Digital Photo Booth", baseHours: 2, extraRate: 5000, img: "/booth-setup-1.jpg", desc: "Social media focused & eco-friendly", prices: { LHE: 25000, MUX: 25000, ISB: 35000, KHI: 35000 } },
+  { id: "vogue", name: "Vogue Magazine Box", baseHours: 2, extraRate: 25000, img: "/booth-setup-4.jpg", desc: "Premium celebrity experience", prices: { LHE: 75000, MUX: 75000, ISB: 85000, KHI: 85000 } },
 ];
 
+// Synced with PricingClient.tsx
 const addonsList = [
-  { id: "guestbook", name: "Guest Book", price: 10000, icon: "📖" },
-  { id: "props", name: "Premium Neon Props", price: 5000, icon: "🎭" },
-  { id: "redcarpet", name: "Red Carpet Setup", price: 15000, icon: "🎥" },
+  { id: "redcarpet", name: "Red Carpet & Ropes", price: 10000, icon: "🎥" },
+  { id: "balloons", name: "Balloon Garland", price: 20000, icon: "🎈" },
+  { id: "flowers", name: "Flower Frame", price: 20000, icon: "🌸" },
+  { id: "ledbox", name: "LED Inflatable Box", price: 15000, icon: "🟩" },
+  { id: "grasswall", name: "Grass Wall Backdrop", price: 20000, icon: "🌿" },
+  { id: "rgb", name: "LED RGB Lighting", price: 15000, icon: "💡" },
+  { id: "ledoval", name: "LED Inflatable Oval", price: 15000, icon: "⭕" },
+  { id: "premiumbackdrop", name: "Premium Backdrop", price: 13000, icon: "🖼️" },
+  { id: "videobook", name: "Video Scrap Book", price: 25000, icon: "📼" },
+  { id: "printing", name: "Unlimited Printing", price: 30000, icon: "🖨️" },
+  { id: "digital", name: "Digital Sharing", price: 20000, icon: "📱" },
+  { id: "guestbook", name: "Scrapbook Service", price: 10000, icon: "📖" },
 ];
 
 const stepsConfig = [
@@ -49,11 +59,12 @@ const NOISE_SVG = "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='
 
 export default function QuoteClient() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [step, setStep] = useState(1);
   const [eventType, setEventType] = useState(null as string | null);
   const [city, setCity] = useState("LHE");
   const [selectedBooth, setSelectedBooth] = useState(null as string | null);
-  const [hours, setHours] = useState(4);
+  const [hours, setHours] = useState(2);
   const [addons, setAddons] = useState([] as string[]);
   
   const [details, setDetails] = useState({
@@ -62,10 +73,24 @@ export default function QuoteClient() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState(null as string | null);
+  const [minDate, setMinDate] = useState("");
 
   const currentEvent = eventTypes.find(e => e.id === eventType);
   const currentBooth = booths.find(b => b.id === selectedBooth);
   
+  useEffect(() => {
+    // Set minimum date to today to prevent past bookings
+    const today = new Date();
+    today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+    setMinDate(today.toISOString().split('T')[0]);
+
+    // Parse incoming addon URL parameter
+    const addonParam = searchParams.get("addon");
+    if (addonParam && addonsList.some(a => a.id === addonParam)) {
+      setAddons(prev => prev.includes(addonParam) ? prev : [...prev, addonParam]);
+    }
+  }, [searchParams]);
+
   useEffect(() => {
     if (currentBooth) {
       if (hours < currentBooth.baseHours) {
@@ -286,13 +311,22 @@ export default function QuoteClient() {
                     <div className="bg-white/5 border border-white/10 rounded-2xl p-8">
                       <div className="flex justify-between items-center mb-6">
                         <h3 className="text-sm font-bold tracking-widest uppercase text-brand-neon">Rental Duration</h3>
-                        <span className="text-2xl font-black text-white">{hours} <span className="text-xs text-white/40 uppercase">Hours</span></span>
+                        <div className="flex items-center gap-4 bg-[#0a0a0a] rounded-full p-2 border border-white/10">
+                          <button 
+                            onClick={() => setHours(Math.max((currentBooth?.baseHours || 2), hours - 1))} 
+                            className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-neon hover:text-white transition-colors"
+                          >
+                            <Minus className="w-4 h-4" />
+                          </button>
+                          <span className="text-2xl font-black text-white min-w-[3ch] text-center">{hours}<span className="text-sm text-white/40 font-normal ml-1">h</span></span>
+                          <button 
+                            onClick={() => setHours(Math.min(12, hours + 1))} 
+                            className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-neon hover:text-white transition-colors"
+                          >
+                            <Plus className="w-4 h-4" />
+                          </button>
+                        </div>
                       </div>
-                      <input 
-                        type="range" min={currentBooth?.baseHours || 3} max="12" step="1" 
-                        value={hours} onChange={(e) => setHours(parseInt(e.target.value))} 
-                        className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-brand-neon" 
-                      />
                     </div>
 
                     <div>
@@ -336,7 +370,7 @@ export default function QuoteClient() {
                         <input type="email" name="email" placeholder="Email Address" required value={details.email} onChange={handleDetailChange} className="bg-white/5 border border-white/10 rounded-xl p-4 text-white w-full focus:border-brand-neon outline-none transition-colors" />
                         <input type="tel" name="phone" placeholder="Phone (WhatsApp preferred)" required value={details.phone} onChange={handleDetailChange} className="bg-white/5 border border-white/10 rounded-xl p-4 text-white w-full focus:border-brand-neon outline-none transition-colors" />
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                          <input type="date" name="date" required value={details.date} onChange={handleDetailChange} className="bg-white/5 border border-white/10 rounded-xl p-4 text-white focus:border-brand-neon outline-none transition-colors" />
+                          <input type="date" name="date" required min={minDate} value={details.date} onChange={handleDetailChange} suppressHydrationWarning className="bg-white/5 border border-white/10 rounded-xl p-4 text-white focus:border-brand-neon outline-none transition-colors [color-scheme:dark]" />
                           <input type="text" name="venue" placeholder="Event Venue / Location" required value={details.venue} onChange={handleDetailChange} className="bg-white/5 border border-white/10 rounded-xl p-4 text-white focus:border-brand-neon outline-none transition-colors" />
                         </div>
                         <textarea name="notes" placeholder="Any special requests or details?" value={details.notes} onChange={handleDetailChange} className="bg-white/5 border border-white/10 rounded-xl p-4 text-white w-full min-h-[100px] focus:border-brand-neon outline-none transition-colors" />

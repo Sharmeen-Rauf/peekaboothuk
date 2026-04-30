@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 
 interface AddonItem {
+  id: string;
   name: string;
   price: string;
   image?: string;
@@ -28,7 +29,7 @@ interface AddonCategory {
   items: AddonItem[];
 }
 
-/* ΓöÇΓöÇΓöÇ DATA ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
+/* ━━━ DATA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 const addonCategories: AddonCategory[] = [
   {
@@ -36,30 +37,30 @@ const addonCategories: AddonCategory[] = [
     icon: <Star className="w-5 h-5" />,
     featured: true,
     items: [
-      { name: "Red Carpet & Ropes", price: "10,000", image: "/addon-red-carpet.png", desc: "Hollywood style entrance with golden stanchions." },
-      { name: "Balloon Garland", price: "20,000", image: "/addon-balloons.png", desc: "Custom organic balloon decor to match your theme." },
-      { name: "Flower Frame", price: "20,000", image: "/addon-flowers.png", desc: "Lush, high-end floral backdrop for romantic shots." },
-      { name: "LED Inflatable Box", price: "15,000", image: "/addon-led-box.png", desc: "Futuristic glowing enclosure with neon effects." },
+      { id: "redcarpet", name: "Red Carpet & Ropes", price: "10,000", image: "/addon-red-carpet.png", desc: "Hollywood style entrance with golden stanchions." },
+      { id: "balloons", name: "Balloon Garland", price: "20,000", image: "/addon-balloons.png", desc: "Custom organic balloon decor to match your theme." },
+      { id: "flowers", name: "Flower Frame", price: "20,000", image: "/addon-flowers.png", desc: "Lush, high-end floral backdrop for romantic shots." },
+      { id: "ledbox", name: "LED Inflatable Box", price: "15,000", image: "/addon-led-box.png", desc: "Futuristic glowing enclosure with neon effects." },
     ]
   },
   {
     title: "Decor & Tech",
     icon: <Sparkles className="w-5 h-5" />,
     items: [
-      { name: "Grass Wall Backdrop", price: "20,000", icon: <Layers className="w-5 h-5" /> },
-      { name: "LED RGB Lighting", price: "15,000", icon: <Zap className="w-5 h-5" /> },
-      { name: "LED Inflatable Oval", price: "15,000", icon: <Maximize className="w-5 h-5" /> },
-      { name: "Premium Backdrop", price: "13,000", icon: <ImageIcon className="w-5 h-5" /> },
+      { id: "grasswall", name: "Grass Wall Backdrop", price: "20,000", icon: <Layers className="w-5 h-5" /> },
+      { id: "rgb", name: "LED RGB Lighting", price: "15,000", icon: <Zap className="w-5 h-5" /> },
+      { id: "ledoval", name: "LED Inflatable Oval", price: "15,000", icon: <Maximize className="w-5 h-5" /> },
+      { id: "premiumbackdrop", name: "Premium Backdrop", price: "13,000", icon: <ImageIcon className="w-5 h-5" /> },
     ]
   },
   {
     title: "Digital & Services",
     icon: <Camera className="w-5 h-5" />,
     items: [
-      { name: "Video Scrap Book", price: "25,000", icon: <Film className="w-5 h-5" /> },
-      { name: "Unlimited Printing", price: "30,000", icon: <Printer className="w-5 h-5" /> },
-      { name: "Digital Sharing", price: "20,000", icon: <Share2 className="w-5 h-5" /> },
-      { name: "Scrapbook Service", price: "10,000", icon: <Gift className="w-5 h-5" /> },
+      { id: "videobook", name: "Video Scrap Book", price: "25,000", icon: <Film className="w-5 h-5" /> },
+      { id: "printing", name: "Unlimited Printing", price: "30,000", icon: <Printer className="w-5 h-5" /> },
+      { id: "digital", name: "Digital Sharing", price: "20,000", icon: <Share2 className="w-5 h-5" /> },
+      { id: "guestbook", name: "Scrapbook Service", price: "10,000", icon: <Gift className="w-5 h-5" /> },
     ]
   }
 ];
@@ -142,7 +143,7 @@ const faqs = [
   { q: "How do we pay?", a: "We accept bank transfers, Easypaisa, JazzCash, and cash payments. A deposit is required to confirm your booking." }
 ];
 
-/* ΓöÇΓöÇΓöÇ MAIN COMPONENT ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
+/* ━━━ MAIN COMPONENT ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 export default function PricingClient() {
   const [selectedHours, setSelectedHours] = useState<{ [key: string]: string }>({
@@ -152,18 +153,10 @@ export default function PricingClient() {
     "Vogue Magazine Box": "2h"
   });
 
-  const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
-
-  const toggleAddon = (name: string) => {
-    setSelectedAddons(prev => 
-      prev.includes(name) ? prev.filter(i => i !== name) : [...prev, name]
-    );
-  };
-
   return (
     <div className="bg-[#050505] min-h-screen text-white selection:bg-brand-neon/30 pt-16">
       
-      {/* ΓöÇΓöÇ HEADER ΓöÇΓöÇ */}
+      {/* ━━━ HEADER ━━━ */}
       <section className="relative overflow-hidden pb-8 pt-6">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-brand-neon/5 blur-[150px] rounded-full pointer-events-none" />
         
@@ -187,7 +180,7 @@ export default function PricingClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ PRICING CARDS ΓöÇΓöÇ */}
+      {/* ━━━ PRICING CARDS ━━━ */}
       <section className="relative z-10 pb-12 pt-6">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-[1400px] mx-auto items-stretch">
@@ -269,7 +262,7 @@ export default function PricingClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ PREMIUM ADD-ONS REDESIGN ΓöÇΓöÇ */}
+      {/* ━━━ PREMIUM ADD-ONS REDESIGN ━━━ */}
       <section className="py-12 bg-[#080808] border-y border-white/5 relative overflow-hidden">
         {/* Ambient background glows */}
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-neon/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
@@ -309,16 +302,10 @@ export default function PricingClient() {
 
              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
                {addonCategories.find(c => c.featured)?.items.map((item, idx) => (
-                 <motion.div
-                   key={item.name}
-                   initial={{ opacity: 0, y: 30 }}
-                   whileInView={{ opacity: 1, y: 0 }}
-                   viewport={{ once: true }}
-                   transition={{ duration: 0.6, delay: idx * 0.1 }}
-                   onClick={() => toggleAddon(item.name)}
-                   className={`group relative aspect-[4/5] rounded-[2.5rem] overflow-hidden cursor-pointer border-2 transition-all duration-500 ${
-                     selectedAddons.includes(item.name) ? "border-brand-neon ring-4 ring-brand-neon/20" : "border-white/5 hover:border-white/20"
-                   }`}
+                 <Link
+                   key={item.id}
+                   href={`/get-a-quote?addon=${item.id}`}
+                   className="group relative aspect-[4/5] rounded-[2.5rem] overflow-hidden cursor-pointer border-2 border-white/5 hover:border-brand-neon hover:ring-4 hover:ring-brand-neon/20 transition-all duration-500 block"
                  >
                    <Image src={item.image || ""} alt={item.name} fill className="object-cover transition-transform duration-700 group-hover:scale-110" />
                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
@@ -326,10 +313,8 @@ export default function PricingClient() {
                    <div className="absolute inset-x-0 bottom-0 p-8 transform transition-transform duration-500 group-hover:translate-y-[-8px]">
                      <div className="flex items-center justify-between mb-3">
                        <span className="px-3 py-1 bg-brand-neon text-white text-[10px] font-black tracking-widest uppercase rounded-full shadow-lg">Featured</span>
-                       <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${
-                         selectedAddons.includes(item.name) ? "bg-brand-neon text-white" : "bg-white/10 text-white/40 group-hover:bg-brand-neon group-hover:text-white"
-                       }`}>
-                         {selectedAddons.includes(item.name) ? <CheckCircle2 className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
+                       <div className="w-8 h-8 rounded-full flex items-center justify-center transition-all bg-white/10 text-white/40 group-hover:bg-brand-neon group-hover:text-white">
+                         <Plus className="w-5 h-5" />
                        </div>
                      </div>
                      <h4 className="text-xl font-bold text-white mb-1">{item.name}</h4>
@@ -339,7 +324,7 @@ export default function PricingClient() {
                        <span className="text-[10px] font-bold text-white/30 uppercase tracking-widest">One-time</span>
                      </div>
                    </div>
-                 </motion.div>
+                 </Link>
                ))}
              </div>
            </div>
@@ -358,52 +343,24 @@ export default function PricingClient() {
 
                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                    {category.items.map((item, itemIdx) => (
-                     <motion.div 
-                       key={item.name}
-                       initial={{ opacity: 0, x: catIdx === 0 ? -20 : 20 }}
-                       whileInView={{ opacity: 1, x: 0 }}
-                       viewport={{ once: true }}
-                       onClick={() => toggleAddon(item.name)}
-                       className={`group flex items-center gap-5 p-5 rounded-2xl border transition-all duration-300 cursor-pointer ${
-                         selectedAddons.includes(item.name) ? "bg-brand-neon/10 border-brand-neon" : "bg-[#0d0d0d] border-white/5 hover:border-white/20"
-                       }`}
+                     <Link 
+                       key={item.id}
+                       href={`/get-a-quote?addon=${item.id}`}
+                       className="group flex items-center gap-5 p-5 rounded-2xl border bg-[#0d0d0d] border-white/5 hover:border-brand-neon hover:bg-brand-neon/10 transition-all duration-300 cursor-pointer"
                      >
-                       <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all ${
-                         selectedAddons.includes(item.name) ? "bg-brand-neon text-white shadow-lg" : "bg-white/5 text-white/40 group-hover:bg-brand-neon group-hover:text-white"
-                       }`}>
-                         {selectedAddons.includes(item.name) ? <CheckCircle2 className="w-6 h-6" /> : (item.icon || <Plus className="w-6 h-6" />)}
+                       <div className="w-12 h-12 rounded-xl flex items-center justify-center transition-all bg-white/5 text-white/40 group-hover:bg-brand-neon group-hover:text-white">
+                         {item.icon || <Plus className="w-6 h-6" />}
                        </div>
                        <div className="flex-grow">
                          <h4 className="text-sm font-bold text-white mb-0.5">{item.name}</h4>
                          <p className="text-brand-neon/80 text-xs font-black">Rs {item.price}</p>
                        </div>
-                     </motion.div>
+                     </Link>
                    ))}
                  </div>
                </div>
              ))}
            </div>
-
-           {/* Floating Cart Indicator (encourages selection) */}
-           <AnimatePresence>
-             {selectedAddons.length > 0 && (
-               <motion.div 
-                 initial={{ opacity: 0, y: 100 }}
-                 animate={{ opacity: 1, y: 0 }}
-                 exit={{ opacity: 0, y: 100 }}
-                 className="fixed bottom-10 left-1/2 -translate-x-1/2 z-50 px-8 py-4 bg-brand-neon text-white rounded-full shadow-[0_20px_40px_rgba(247,54,168,0.4)] flex items-center gap-6"
-               >
-                 <div className="flex flex-col">
-                   <span className="text-[10px] font-black uppercase tracking-[0.2em] leading-none mb-1">Items Selected</span>
-                   <span className="text-xl font-black leading-none">{selectedAddons.length} Upgrades</span>
-                 </div>
-                 <div className="w-px h-8 bg-white/20" />
-                 <Link href="/get-a-quote" className="flex items-center gap-2 font-black text-sm tracking-widest uppercase hover:translate-x-1 transition-transform">
-                   Complete Quote <ArrowRight className="w-4 h-4" />
-                 </Link>
-               </motion.div>
-             )}
-           </AnimatePresence>
 
            <div className="mt-16 text-center">
               <Link 
@@ -416,7 +373,7 @@ export default function PricingClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ LOCATIONS ΓöÇΓöÇ */}
+      {/* ━━━ LOCATIONS ━━━ */}
       <section className="py-12 bg-black">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="bg-gradient-to-b from-[#0d0d0d] to-black border border-white/10 rounded-[3rem] p-8 md:p-16 relative overflow-hidden">
@@ -460,7 +417,7 @@ export default function PricingClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ WHY CHOOSE US ΓöÇΓöÇ */}
+      {/* ━━━ WHY CHOOSE US ━━━ */}
       <section className="py-12 bg-black border-t border-white/5 relative overflow-hidden">
         <div className="container mx-auto px-6 max-w-6xl relative z-10">
           <div className="text-center mb-16">
@@ -483,7 +440,7 @@ export default function PricingClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ FAQ ΓöÇΓöÇ */}
+      {/* ━━━ FAQ ━━━ */}
       <section className="py-12 bg-black border-t border-white/5">
         <div className="container mx-auto px-6 max-w-4xl">
           <div className="text-center mb-16">
@@ -516,13 +473,12 @@ export default function PricingClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ TESTIMONIALS ΓöÇΓöÇ */}
+      {/* ━━━ TESTIMONIALS ━━━ */}
       <Testimonials />
 
-      {/* ΓöÇΓöÇ CONTACT ΓöÇΓöÇ */}
+      {/* ━━━ CONTACT ━━━ */}
       <Contact />
 
     </div>
   );
 }
-

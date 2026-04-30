@@ -3,9 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Star, Heart, Target, MapPin, Phone, CheckCircle2 } from "lucide-react";
-import Stats from "@/components/sections/Stats";
-import WhyChooseUs from "@/components/sections/WhyChooseUs";
+import { ArrowRight, Star, Heart, Target, MapPin, Camera, Video, Layout, Zap, CheckCircle2 } from "lucide-react";
 import Testimonials from "@/components/sections/Testimonials";
 
 const fadeUp = {
@@ -20,23 +18,29 @@ export default function AboutClient() {
     <div className="bg-black text-white selection:bg-brand-neon/30">
       
       {/* ΓöÇΓöÇ HERO ΓöÇΓöÇ */}
-      <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden pt-20">
+      <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <Image src="/booth-setup-17.jpg" alt="About Peek-A-Booth" fill priority className="object-cover opacity-20" />
+          <Image src="/about-hero.png" alt="Luxury Photo Booth Setup" fill priority className="object-cover opacity-30" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-black" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(247,54,168,0.15),transparent_70%)]" />
         </div>
 
-        <div className="container mx-auto px-6 max-w-4xl relative z-20 text-center pt-20 pb-20">
+        <div className="container mx-auto px-6 max-w-5xl relative z-20 text-center pt-32 pb-20">
           <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-4">
-            OUR STORY
+            About Peek-A-Booth PK
           </motion.p>
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.1] mb-8">
-            About Peek-A-Booth PK - <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Pakistan&apos;s Most Trusted</span>
+          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.1] mb-8">
+            Pakistan&apos;s Most Trusted <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Photo Booth Rental Company</span>
           </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-white/70 text-lg max-w-3xl mx-auto font-light leading-relaxed">
-            Welcome to Peek-A-Booth PK - where every event becomes an unforgettable experience. We are dedicated to delivering premium, innovative, and personalised photo booth experiences across Pakistan.
+          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-white/70 text-lg md:text-xl max-w-3xl mx-auto font-light leading-relaxed mb-10">
+            Welcome to Peek-A-Booth PK — where every event becomes an unforgettable experience. We are Pakistan's leading photo booth rental company, dedicated to delivering premium, innovative, and personalised photo booth experiences for weddings, birthday parties, corporate events, and private gatherings across the country.
           </motion.p>
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
+            <Link href="/get-a-quote" className="inline-flex items-center gap-2 bg-brand-neon hover:bg-white text-white hover:text-brand-neon px-10 py-4 rounded-full font-bold transition-all shadow-[0_0_30px_rgba(247,54,168,0.4)] group">
+              Get a Free Quote <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </motion.div>
         </div>
       </section>
 
@@ -45,82 +49,156 @@ export default function AboutClient() {
         <div className="container mx-auto px-6 max-w-7xl relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-              <h2 className="text-3xl md:text-4xl font-extrabold mb-8 uppercase tracking-tight">How It <span className="text-brand-neon">Started</span></h2>
-              <div className="w-20 h-1 bg-brand-neon rounded-full mb-8" />
+              <p className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Our Roots</p>
+              <h2 className="text-3xl md:text-5xl font-extrabold mb-8 tracking-tight">Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-neon to-brand-glow">Story</span></h2>
               <p className="text-white/70 text-base md:text-lg leading-relaxed mb-6">
-                Peek-A-Booth PK was born from a simple belief: every event - no matter how big or small - deserves a memorable, high-quality entertainment experience. We saw a gap in Pakistan&apos;s events industry for a professional, reliable, and truly premium photo booth service.
+                Peek-A-Booth PK was born from a simple belief: every event — no matter how big or small — deserves a memorable, high-quality entertainment experience. We saw a gap in Pakistan's events industry for a professional, reliable, and truly premium photo booth service, and we built Peek-A-Booth PK to fill it.
               </p>
               <p className="text-white/70 text-base md:text-lg leading-relaxed">
-                What started as a small team with a big vision has grown into Pakistan&apos;s most loved photo booth company - serving hundreds of events every year across Karachi, Lahore, Islamabad, and Multan.
+                What started as a small team with a big vision has grown into Pakistan's most loved photo booth company — serving hundreds of events every year across Karachi, Lahore, Islamabad, and Multan. From intimate family gatherings to high-profile brand activations, we've had the honour of being part of thousands of unforgettable moments.
               </p>
             </motion.div>
-            <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} className="relative aspect-video rounded-[2.5rem] overflow-hidden border border-white/10">
-              <Image src="/booth-setup-9.jpg" alt="Event Joy" fill className="object-cover" />
-              <div className="absolute inset-0 bg-brand-neon/10 mix-blend-overlay" />
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} className="relative aspect-square lg:aspect-[4/5] rounded-[2.5rem] overflow-hidden border border-white/10 group">
+              <Image src="/about-mission.png" alt="Premium 360 Video Booth Setup" fill className="object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ MISSION ΓöÇΓöÇ */}
+      {/* ΓöÇΓöÇ MISSION & WHY CHOOSE US ΓöÇΓöÇ */}
       <section className="py-24 bg-black border-t border-white/5">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight">Our <span className="text-brand-neon">Mission</span></h2>
+            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">Our <span className="text-brand-neon">Mission</span></h2>
+            <p className="text-white/60 max-w-2xl mx-auto text-lg">Our mission is simple: to deliver the best photo booth experience in Pakistan — every single time. We are committed to:</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
             {[
-              { t: "Premium Quality", d: "Studio-grade lighting and high-res DSLR cameras at every single event.", icon: Star },
-              { t: "Fully Custom", d: "Tailored experiences designed to match each client&apos;s unique vision.", icon: Target },
-              { t: "Unmatched Joy", d: "Creating genuine, lasting memories and smiles for every single guest.", icon: Heart }
+              { t: "Premium Quality", d: "Premium quality equipment and setups at every event.", icon: Star },
+              { t: "Fully Customised", d: "Experiences tailored to each client's unique vision.", icon: Target },
+              { t: "Professional Service", d: "Punctual, friendly service from enquiry to completion.", icon: CheckCircle2 },
+              { t: "Lasting Memories", d: "Creating genuine, lasting memories for every guest.", icon: Heart },
+              { t: "Constant Innovation", d: "Bringing the latest, most exciting booths to Pakistan.", icon: Zap }
             ].map((item, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="bg-white/5 border border-white/10 p-10 rounded-[2.5rem] hover:border-brand-neon/40 transition-all">
-                <div className="w-12 h-12 rounded-2xl bg-brand-neon/20 border border-brand-neon/40 flex items-center justify-center mb-6">
+              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className={`bg-[#0a0a0a] border border-white/10 p-8 rounded-3xl hover:border-brand-neon/40 transition-all ${i === 4 ? "md:col-span-2 lg:col-span-1" : ""}`}>
+                <div className="w-12 h-12 rounded-2xl bg-brand-neon/10 flex items-center justify-center mb-6">
                   <item.icon className="w-6 h-6 text-brand-neon" />
                 </div>
-                <h3 className="text-xl font-bold mb-4 uppercase">{item.t}</h3>
+                <h3 className="text-xl font-bold mb-3">{item.t}</h3>
                 <p className="text-white/50 text-sm leading-relaxed">{item.d}</p>
               </motion.div>
             ))}
           </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="space-y-8">
+              <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">What Makes Us <span className="text-brand-neon">Different?</span></h2>
+              {[
+                { title: "Premium Equipment, Every Time", desc: "We invest in the best — professional DSLR cameras, studio-grade lighting, high-resolution printers, and state-of-the-art 360 booth technology. Every rental delivers a premium experience that reflects our commitment to quality." },
+                { title: "Fully Personalised Service", desc: "No two events are the same, and neither are our setups. From the backdrop and props to the print design and digital overlay — everything is customised to your event's theme, colours, and personality." },
+                { title: "Professional & Passionate Team", desc: "Our team isn't just technically skilled — they're passionate about people and events. Our on-site attendants are friendly, energetic, and dedicated to ensuring your guests have the absolute best time at the booth." },
+                { title: "Trusted by Hundreds of Clients", desc: "With hundreds of successfully executed events and a 5-star reputation, Peek-A-Booth PK is the most trusted photo booth company in Pakistan. From families and couples to Pakistan's leading brands — our clients keep coming back." }
+              ].map((feature, i) => (
+                <div key={i} className="flex gap-4">
+                  <div className="w-6 h-6 mt-1 shrink-0 rounded-full bg-brand-neon/20 flex items-center justify-center">
+                    <CheckCircle2 className="w-4 h-4 text-brand-neon" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold mb-2">{feature.title}</h3>
+                    <p className="text-white/60 leading-relaxed text-sm">{feature.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </motion.div>
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} className="grid grid-cols-2 gap-4">
+               <div className="space-y-4 pt-10">
+                 <div className="relative aspect-[3/4] rounded-3xl overflow-hidden">
+                   <Image src="/booth-setup-6.jpg" alt="Photo Booth Fun" fill className="object-cover" />
+                 </div>
+                 <div className="relative aspect-square rounded-3xl overflow-hidden">
+                   <Image src="/booth-setup-12.jpg" alt="Premium Backdrops" fill className="object-cover" />
+                 </div>
+               </div>
+               <div className="space-y-4 pb-10">
+                 <div className="relative aspect-square rounded-3xl overflow-hidden">
+                   <Image src="/booth-setup-19.jpg" alt="Vogue Magazine Booth" fill className="object-cover" />
+                 </div>
+                 <div className="relative aspect-[3/4] rounded-3xl overflow-hidden">
+                   <Image src="/booth-setup-14.jpg" alt="Photo Booth Props" fill className="object-cover" />
+                 </div>
+               </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* Stats Section */}
-      <Stats />
-
-      {/* Why Choose Us */}
-      <WhyChooseUs />
-
-      {/* ΓöÇΓöÇ LOCATIONS ΓöÇΓöÇ */}
-      <section className="py-24 bg-black border-t border-white/5">
+      {/* ΓöÇΓöÇ WHAT WE OFFER & LOCATIONS ΓöÇΓöÇ */}
+      <section className="py-24 bg-[#050505] border-t border-white/5">
         <div className="container mx-auto px-6 max-w-7xl">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight">Where We <span className="text-brand-neon">Operate</span></h2>
-            <p className="text-white/50 mt-4">Serving events across major cities in Pakistan</p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-            {[
-              { c: "Karachi", d: "Business capital & hub", href: "/karachi-photo-booth-rental" },
-              { c: "Lahore", d: "City of celebrations", href: "/lahore-photo-booth-rental" },
-              { c: "Islamabad", d: "Corporate & government", href: "/islamabad-photo-booth-rental" },
-              { c: "Multan", d: "The City of Saints", href: "/photo-booth-rental-multan" }
-            ].map((city, i) => (
-              <Link key={i} href={city.href} className="bg-[#0a0a0a] border border-white/10 p-8 rounded-3xl text-center group hover:border-brand-neon/30 transition-all cursor-pointer">
-                <MapPin className="w-8 h-8 text-brand-neon mx-auto mb-4 group-hover:scale-110 transition-transform" />
-                <h3 className="text-xl font-bold mb-2">{city.c}</h3>
-                <p className="text-white/40 text-xs tracking-wider uppercase">{city.d}</p>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+            
+            {/* Services */}
+            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+              <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-8">Our <span className="text-brand-neon">Services</span></h2>
+              <p className="text-white/60 mb-8">Available for weddings, birthdays, corporate events, parties, and all types of celebrations.</p>
+              <div className="space-y-4 mb-8">
+                {[
+                  { name: "Open Air Photo Booth", icon: Camera, link: "/open-air-photo-booth-rental" },
+                  { name: "360 Video Booth", icon: Video, link: "/360-photo-booth-rental" },
+                  { name: "Vogue Magazine Booth", icon: Layout, link: "/vogue-magazine-photo-booth-rental" },
+                  { name: "Digital Photo Booth", icon: Zap, link: "/digital-photo-booth-rental" }
+                ].map((service, i) => (
+                  <Link key={i} href={service.link} className="flex items-center justify-between p-6 rounded-2xl bg-[#0a0a0a] border border-white/5 hover:border-brand-neon/40 group transition-all">
+                    <div className="flex items-center gap-4">
+                      <div className="w-10 h-10 rounded-full bg-brand-neon/10 flex items-center justify-center">
+                        <service.icon className="w-5 h-5 text-brand-neon" />
+                      </div>
+                      <span className="font-bold text-lg">{service.name}</span>
+                    </div>
+                    <ArrowRight className="w-5 h-5 text-white/30 group-hover:text-brand-neon group-hover:translate-x-1 transition-all" />
+                  </Link>
+                ))}
+              </div>
+              <Link href="/events" className="inline-flex items-center gap-2 text-brand-neon font-bold hover:underline">
+                Explore Our Photo Booths <ArrowRight className="w-4 h-4" />
               </Link>
-            ))}
+            </motion.div>
+
+            {/* Locations */}
+            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}>
+              <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-8">Where We <span className="text-brand-neon">Operate</span></h2>
+              <p className="text-white/60 mb-8">Peek-A-Booth PK currently serves events across four major cities in Pakistan. We're always growing! Follow us on Instagram <a href="https://instagram.com/peekaboothpk" className="text-brand-neon hover:underline">@peekaboothpk</a> for updates on new city launches.</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {[
+                  { c: "Karachi", d: "Pakistan's largest city and business capital", href: "/karachi-photo-booth-rental" },
+                  { c: "Lahore", d: "The city of culture, weddings, and celebrations", href: "/lahore-photo-booth-rental" },
+                  { c: "Islamabad", d: "Pakistan's capital, home to corporate events", href: "/islamabad-photo-booth-rental" },
+                  { c: "Multan", d: "The City of Saints, now served by Peek-A-Booth", href: "/photo-booth-rental-multan" }
+                ].map((city, i) => (
+                  <Link key={i} href={city.href} className="bg-[#0a0a0a] border border-white/10 p-6 rounded-2xl group hover:border-brand-neon/30 transition-all cursor-pointer">
+                    <MapPin className="w-6 h-6 text-brand-neon mb-3" />
+                    <h3 className="text-lg font-bold mb-1">{city.c}</h3>
+                    <p className="text-white/40 text-xs leading-relaxed">{city.d}</p>
+                  </Link>
+                ))}
+              </div>
+            </motion.div>
+
           </div>
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ CTA ΓöÇΓöÇ */}
+      {/* ΓöÇΓöÇ TESTIMONIALS & CTA ΓöÇΓöÇ */}
+      <Testimonials />
+
       <section className="py-24 bg-[#050505] border-t border-white/5 relative overflow-hidden text-center">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-neon/5 blur-[120px] rounded-full pointer-events-none" />
-        <div className="container mx-auto px-6 relative z-10">
-          <h2 className="text-3xl md:text-5xl font-extrabold mb-8 uppercase tracking-tight">Ready to work <span className="text-brand-neon">with us?</span></h2>
+        <div className="container mx-auto px-6 max-w-3xl relative z-10">
+          <h2 className="text-3xl md:text-5xl font-extrabold mb-6 tracking-tight">Ready to Work <span className="text-brand-neon">With Us?</span></h2>
+          <p className="text-white/70 text-lg mb-10 leading-relaxed">
+            Whether you're planning a wedding, a birthday, a brand event, or anything in between — we'd love to be part of your celebration. Reach out today for a free, no-obligation quote.
+          </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link href="/get-a-quote" className="bg-brand-neon hover:bg-white text-white hover:text-brand-neon px-10 py-5 rounded-full font-bold transition-all shadow-[0_0_30px_rgba(247,54,168,0.4)] flex items-center gap-2 group">
               Get a Free Quote <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -132,7 +210,6 @@ export default function AboutClient() {
         </div>
       </section>
 
-      <Testimonials />
     </div>
   );
 }
