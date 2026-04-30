@@ -34,21 +34,24 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   useEffect(() => {
     if (isLoaded) {
+      const email = (user?.primaryEmailAddress?.emailAddress || user?.emailAddresses[0]?.emailAddress || "").trim().toLowerCase();
       if (!user) {
         router.push("/sign-in?redirect_url=/admin");
-      } else {
-        const email = user.primaryEmailAddress?.emailAddress || user.emailAddresses[0]?.emailAddress;
-        if (email !== "pekaboothrentalweb1850@gmail.com") {
-          router.push("/");
-        }
+      } else if (email !== "pekaboothrentalweb1850@gmail.com") {
+        console.log("Access denied for email:", email);
+        router.push("/");
       }
     }
   }, [isLoaded, user, router]);
 
-  if (!isLoaded || !user || (user.primaryEmailAddress?.emailAddress !== "pekaboothrentalweb1850@gmail.com" && user.emailAddresses[0]?.emailAddress !== "pekaboothrentalweb1850@gmail.com")) {
+  const userEmail = (user?.primaryEmailAddress?.emailAddress || user?.emailAddresses[0]?.emailAddress || "").trim().toLowerCase();
+  const isAdmin = userEmail === "pekaboothrentalweb1850@gmail.com";
+
+  if (!isLoaded || !isAdmin) {
     return (
-      <div className="min-h-screen bg-[#050505] flex items-center justify-center">
+      <div className="min-h-screen bg-[#050505] flex flex-col items-center justify-center gap-4">
         <div className="w-8 h-8 border-2 border-white/20 border-t-brand-neon rounded-full animate-spin" />
+        <p className="text-white/40 text-sm font-medium">Verifying Admin Access...</p>
       </div>
     );
   }
