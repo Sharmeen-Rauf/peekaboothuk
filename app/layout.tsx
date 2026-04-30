@@ -58,14 +58,14 @@ export default function RootLayout({
     <ClerkProvider>
       <html lang="en" className="scroll-smooth">
         <head>
-          <script async src="https://www.googletagmanager.com/gtag/js?id=G-58Y6R7VM9P"></script>
+          <script async src="https://www.googletagmanager.com/gtag/js?id=G-K01M0D03KP"></script>
           <script
             dangerouslySetInnerHTML={{
               __html: `
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
                 gtag('js', new Date());
-                gtag('config', 'G-58Y6R7VM9P');
+                gtag('config', 'G-K01M0D03KP');
               `,
             }}
           />
