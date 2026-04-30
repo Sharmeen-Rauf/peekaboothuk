@@ -20,7 +20,12 @@ const isPublicRoute = createRouteMatcher([
   "/privacy-policy",
   "/sign-in(.*)",
   "/sign-up(.*)",
-  "/api/webhooks(.*)"
+  "/api/webhooks(.*)",
+  "/faqs",
+  "/thankyou",
+  "/about-us",
+  "/contact-us",
+  "/blogs"
 ]);
 
 const isAdminRoute = createRouteMatcher(["/admin(.*)"]);
