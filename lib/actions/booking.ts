@@ -53,7 +53,7 @@ export async function deleteBooking(id: string) {
   }
 }
 
-export async function createBooking(formData: any) {
+export async function createBooking(formData: any): Promise<{ success: boolean; bookingId?: string; error?: string }> {
   try {
     const {
       firstName,
