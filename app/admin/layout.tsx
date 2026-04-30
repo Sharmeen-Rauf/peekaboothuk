@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
+import { useUser, useClerk } from "@clerk/nextjs";
 import { 
   LayoutDashboard, 
   CalendarCheck, 
@@ -12,11 +13,13 @@ import {
   LogOut,
   Bell,
   Search,
-  Menu
+  Menu,
+  CalendarDays
 } from "lucide-react";
 
 const sidebarLinks = [
   { name: "Overview", href: "/admin", icon: LayoutDashboard },
+  { name: "Calendar", href: "/admin/calendar", icon: CalendarDays },
   { name: "Bookings", href: "/admin/bookings", icon: CalendarCheck },
   { name: "Clients CRM", href: "/admin/clients", icon: Users },
   { name: "Settings", href: "/admin/settings", icon: Settings },
@@ -24,7 +27,31 @@ const sidebarLinks = [
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const { user, isLoaded } = useUser();
+  const { signOut } = useClerk();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (isLoaded) {
+      if (!user) {
+        router.push("/sign-in?redirect_url=/admin");
+      } else {
+        const email = user.primaryEmailAddress?.emailAddress || user.emailAddresses[0]?.emailAddress;
+        if (email !== "pekaboothrentalweb1850@gmail.com") {
+          router.push("/");
+        }
+      }
+    }
+  }, [isLoaded, user, router]);
+
+  if (!isLoaded || !user || (user.primaryEmailAddress?.emailAddress !== "pekaboothrentalweb1850@gmail.com" && user.emailAddresses[0]?.emailAddress !== "pekaboothrentalweb1850@gmail.com")) {
+    return (
+      <div className="min-h-screen bg-[#050505] flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-white/20 border-t-brand-neon rounded-full animate-spin" />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#050505] text-white flex">

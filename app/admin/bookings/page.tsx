@@ -122,11 +122,25 @@ export default function BookingsBoard() {
 
                       {expandedId === bkg.id && (
                         <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} className="border-t border-white/5 pt-3 mt-2 space-y-2 text-xs text-white/60">
-                          <div className="flex items-center gap-1.5"><Mail className="w-3 h-3 text-brand-neon" /> {bkg.client?.email}</div>
-                          <div className="flex items-center gap-1.5"><Phone className="w-3 h-3 text-brand-neon" /> {bkg.client?.phone || "N/A"}</div>
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-1.5"><Mail className="w-3 h-3 text-brand-neon" /> {bkg.client?.email}</div>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-1.5"><Phone className="w-3 h-3 text-brand-neon" /> {bkg.client?.phone || "N/A"}</div>
+                            {bkg.client?.phone && (
+                              <a 
+                                href={`https://wa.me/${bkg.client.phone.replace(/[^0-9]/g, '')}?text=Hi%20${encodeURIComponent(bkg.client?.name || 'there')},%20this%20is%20Peek-A-Booth%20PK%20regarding%20your%20booking%20request.`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="bg-green-500/10 text-green-500 hover:bg-green-500 hover:text-white px-2 py-1 rounded transition-colors flex items-center gap-1 text-[10px] font-bold"
+                              >
+                                WhatsApp
+                              </a>
+                            )}
+                          </div>
                           {bkg.venue && <div>📍 {bkg.venue}</div>}
                           {bkg.notes && <div className="text-white/40 italic">"{bkg.notes}"</div>}
-                          <div className="font-bold text-white">PKR {formatPKR(bkg.totalPrice)}</div>
+                          <div className="font-bold text-white mt-2">PKR {formatPKR(bkg.totalPrice)}</div>
                         </motion.div>
                       )}
 

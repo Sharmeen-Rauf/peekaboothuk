@@ -74,6 +74,8 @@ export default function QuoteClient() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState(null as string | null);
   const [minDate, setMinDate] = useState("");
+  const [bookedDates, setBookedDates] = useState<string[]>([]);
+  const [dateError, setDateError] = useState<string | null>(null);
 
   const currentEvent = eventTypes.find(e => e.id === eventType);
   const currentBooth = booths.find(b => b.id === selectedBooth);
@@ -90,6 +92,16 @@ export default function QuoteClient() {
       setAddons(prev => prev.includes(addonParam) ? prev : [...prev, addonParam]);
     }
   }, [searchParams]);
+
+  useEffect(() => {
+    import("@/lib/actions/availability").then(module => {
+      module.getBookedDates(selectedBooth || undefined).then(res => {
+        if (res.success) {
+          setBookedDates(res.data || []);
+        }
+      });
+    });
+  }, [selectedBooth]);
 
   useEffect(() => {
     if (currentBooth) {
@@ -122,12 +134,20 @@ export default function QuoteClient() {
   };
 
   const nextStep = () => {
+    // Availability validation on step 4
+    if (step === 3 && details.date && bookedDates.includes(details.date)) {
+      setDateError("Sorry, this date is fully booked for this booth. Please select another date or booth.");
+      return;
+    }
+    setDateError(null);
+
     if (step < 4) {
       setStep(step + 1);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
   const prevStep = () => {
+    setDateError(null);
     if (step > 1) {
       setStep(step - 1);
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -362,6 +382,11 @@ export default function QuoteClient() {
                     </div>
 
                     <form id="quote-form" onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {dateError && (
+                        <div className="md:col-span-2 mb-4 p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-500 text-sm font-medium animate-shake">
+                          ⚠️ {dateError}
+                        </div>
+                      )}
                       <div className="space-y-4 md:col-span-2">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           <input type="text" name="firstName" placeholder="First Name" required value={details.firstName} onChange={handleDetailChange} className="bg-white/5 border border-white/10 rounded-xl p-4 text-white focus:border-brand-neon outline-none transition-colors" />

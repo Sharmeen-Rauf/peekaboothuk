@@ -39,8 +39,8 @@ const navLinks = [
   { name: "PHOTO BOOTHS", href: "/photo-booths", hasDropdown: true },
   { name: "AI STUDIO", href: "/ai-studio", icon: true },
   { name: "EVENTS", href: "/events" },
-  { name: "CORPORATE", href: "/corporate-event-photo-booth-rental" },
   { name: "PRICING", href: "/pricing" },
+  { name: "CLIENT PORTAL", href: "/portal/dashboard", icon: false },
 ];
 
 export default function Navbar() {
