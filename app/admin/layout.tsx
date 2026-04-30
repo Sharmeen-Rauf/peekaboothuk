@@ -84,7 +84,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </nav>
 
         <div className="p-4 border-t border-white/10">
-          <button className="flex items-center gap-3 px-4 py-3 w-full rounded-xl text-white/60 hover:text-white hover:bg-white/5 transition-colors text-sm">
+          <button 
+            onClick={() => signOut({ redirectUrl: "/" })}
+            className="flex items-center gap-3 px-4 py-3 w-full rounded-xl text-white/60 hover:text-white hover:bg-white/5 transition-colors text-sm"
+          >
             <LogOut className="w-5 h-5" /> Logout
           </button>
         </div>

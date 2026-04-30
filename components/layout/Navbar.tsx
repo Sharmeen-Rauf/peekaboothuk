@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, useMotionValueEvent, useScroll, AnimatePresence } from "framer-motion";
 import { Menu, X, Facebook, Instagram, ChevronDown, Phone, Mail, Youtube, ArrowRight, Sparkles } from "lucide-react";
 import Link from "next/link";
+import { useUser, UserButton } from "@clerk/nextjs";
 import Image from "next/image";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 
@@ -166,11 +167,13 @@ export default function Navbar() {
             {/* Right side widgets */}
             <div className="hidden lg:flex items-center gap-4 ml-8 xl:ml-12">
                <ThemeToggle />
+               <UserButton afterSignOutUrl="/" />
             </div>
 
             {/* Mobile Menu Toggle */}
             <div className="lg:hidden flex items-center gap-4 ml-auto">
               <ThemeToggle />
+              <UserButton afterSignOutUrl="/" />
               <button
                 className="relative z-10 text-white hover:text-brand-neon transition-colors p-2"
                 onClick={() => setIsMobileOpen(!isMobileOpen)}
