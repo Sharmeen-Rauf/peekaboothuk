@@ -21,18 +21,24 @@ export type PricingResult = {
   surgeReason: string | null;
 };
 
-// Mock data for booth rates (in a real app, these would come from the DB)
+// Updated rates to match PricingClient.tsx
 const BOOTH_RATES: Record<string, { base: number; baseHours: number; extra: number }> = {
-  "air": { base: 35000, baseHours: 3, extra: 5000 },
-  "360": { base: 40000, baseHours: 3, extra: 5000 },
-  "digital": { base: 30000, baseHours: 4, extra: 5000 },
-  "vogue": { base: 75000, baseHours: 3, extra: 10000 },
+  "air": { base: 45000, baseHours: 3, extra: 10000 },
+  "360": { base: 55000, baseHours: 3, extra: 10000 },
+  "digital": { base: 35000, baseHours: 3, extra: 5000 },
+  "vogue": { base: 100000, baseHours: 3, extra: 25000 },
 };
 
 const ADDON_RATES: Record<string, number> = {
   "guestbook": 10000,
   "props": 5000,
-  "redcarpet": 15000,
+  "redcarpet": 10000,
+  "balloons": 20000,
+  "flowers": 20000,
+  "ledbox": 15000,
+  "videobook": 25000,
+  "printing": 30000,
+  "digital": 20000,
 };
 
 export function calculatePrice(factors: PricingFactors): PricingResult {
