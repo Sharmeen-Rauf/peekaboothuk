@@ -157,7 +157,7 @@ export default function QuoteClient() {
       });
       setIsSubmitting(false);
       if (result.success) {
-        router.push("/thankyou");
+        window.location.href = "/thankyou";
       } else {
         setError(result.error || "Failed to submit quote. Please try again.");
       }

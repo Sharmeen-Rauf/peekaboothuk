@@ -104,7 +104,7 @@ export default function ThankYouClient() {
             <Link href="/pricing" className="flex items-center gap-2 px-8 py-4 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-all font-bold">
               Explore Our Packages <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link href="/about-us" className="flex items-center gap-2 px-8 py-4 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-all font-bold">
+            <Link href="/faqs" className="flex items-center gap-2 px-8 py-4 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-all font-bold">
               Read Our FAQs <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

@@ -28,6 +28,7 @@ export default function Footer() {
                 <Link href="/pricing" className="block text-foreground/80 hover:text-brand-neon transition-colors">Pricing</Link>
                 <Link href="/events" className="block text-foreground/80 hover:text-brand-neon transition-colors">Events</Link>
                 <Link href="/gallery" className="block text-foreground/80 hover:text-brand-neon transition-colors">Gallery</Link>
+                <Link href="/faqs" className="block text-foreground/80 hover:text-brand-neon transition-colors">FAQs</Link>
               </div>
             </div>
 
