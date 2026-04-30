@@ -28,7 +28,7 @@ export default function Footer() {
                 <Link href="/pricing" className="block text-foreground/80 hover:text-brand-neon transition-colors">Pricing</Link>
                 <Link href="/events" className="block text-foreground/80 hover:text-brand-neon transition-colors">Events</Link>
                 <Link href="/gallery" className="block text-foreground/80 hover:text-brand-neon transition-colors">Gallery</Link>
-                <Link href="/faqs" className="block text-foreground/80 hover:text-brand-neon transition-colors">FAQs</Link>
+                <Link href="/locations" className="block text-foreground/80 hover:text-brand-neon transition-colors">Locations</Link>
               </div>
             </div>
 
@@ -37,7 +37,8 @@ export default function Footer() {
               <div className="space-y-3 text-sm">
                 <Link href="/about-us" className="block text-foreground/80 hover:text-brand-neon transition-colors">About</Link>
                 <Link href="/blogs" className="block text-foreground/80 hover:text-brand-neon transition-colors">Blog</Link>
-                <Link href="/privacy-policy" className="block text-foreground/80 hover:text-brand-neon transition-colors">Privacy Policy</Link>
+                <Link href="/faqs" className="block text-foreground/80 hover:text-brand-neon transition-colors">FAQs</Link>
+                <Link href="/privacy-policy" className="block text-brand-neon transition-colors">Privacy Policy</Link>
                 <Link href="/terms-and-conditions" className="block text-foreground/80 hover:text-brand-neon transition-colors">Terms &amp; Conditions</Link>
               </div>
             </div>

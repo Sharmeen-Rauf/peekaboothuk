@@ -1,32 +1,50 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageCircle, X, Send, Bot, Phone } from "lucide-react";
+import { getChatResponse } from "@/lib/actions/chat";
 
 export default function FloatingWidgets() {
   const [isBotOpen, setIsBotOpen] = useState(false);
+  const [isTyping, setIsTyping] = useState(false);
   const [messages, setMessages] = useState([
     { id: 1, text: "Hi there! 👋 I'm Peekabooth's AI assistant. How can I help you plan your event?", sender: "bot" }
   ]);
   const [input, setInput] = useState("");
+  const scrollRef = useRef<HTMLDivElement>(null);
 
-  const handleSend = (e: React.FormEvent) => {
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    }
+  }, [messages, isTyping]);
+
+  const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim()) return;
 
     // Add user message
     const userMsg = { id: Date.now(), text: input, sender: "user" };
     setMessages(prev => [...prev, userMsg]);
+    const currentInput = input;
     setInput("");
+    setIsTyping(true);
 
-    // Simulate AI typing and response
-    setTimeout(() => {
+    try {
+      const response = await getChatResponse(currentInput);
       setMessages(prev => [
         ...prev, 
-        { id: Date.now() + 1, text: "Thanks for reaching out! Our team will connect with you soon. For an instant quote, check out our Get a Quote page!", sender: "bot" }
+        { id: Date.now() + 1, text: response, sender: "bot" }
       ]);
-    }, 1000);
+    } catch (err) {
+      setMessages(prev => [
+        ...prev, 
+        { id: Date.now() + 1, text: "I'm having a bit of trouble. Please WhatsApp us for instant help!", sender: "bot" }
+      ]);
+    } finally {
+      setIsTyping(false);
+    }
   };
 
   return (
@@ -60,7 +78,7 @@ export default function FloatingWidgets() {
             </div>
 
             {/* Chat Area */}
-            <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-gradient-to-b from-[#0a0a0a] to-black scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
+            <div ref={scrollRef} className="flex-1 overflow-y-auto p-5 space-y-4 bg-gradient-to-b from-[#0a0a0a] to-black scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
               {messages.map(msg => (
                 <motion.div 
                   initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
@@ -76,6 +94,15 @@ export default function FloatingWidgets() {
                   </div>
                 </motion.div>
               ))}
+              {isTyping && (
+                <div className="flex justify-start">
+                  <div className="bg-white/5 border border-white/10 rounded-2xl px-4 py-2 flex gap-1">
+                    <span className="w-1.5 h-1.5 bg-white/40 rounded-full animate-bounce" />
+                    <span className="w-1.5 h-1.5 bg-white/40 rounded-full animate-bounce [animation-delay:0.2s]" />
+                    <span className="w-1.5 h-1.5 bg-white/40 rounded-full animate-bounce [animation-delay:0.4s]" />
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Input Area */}
