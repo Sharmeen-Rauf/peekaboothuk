@@ -39,7 +39,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         router.push("/sign-in?redirect_url=/admin");
       } else if (email !== "pekaboothrentalweb1850@gmail.com") {
         console.log("Access denied for email:", email);
-        router.push("/");
+        // router.push("/"); // Commented out to debug
       }
     }
   }, [isLoaded, user, router]);
@@ -49,9 +49,28 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   if (!isLoaded || !isAdmin) {
     return (
-      <div className="min-h-screen bg-[#050505] flex flex-col items-center justify-center gap-4">
-        <div className="w-8 h-8 border-2 border-white/20 border-t-brand-neon rounded-full animate-spin" />
-        <p className="text-white/40 text-sm font-medium">Verifying Admin Access...</p>
+      <div className="min-h-screen bg-[#050505] flex flex-col items-center justify-center gap-6 p-6 text-center">
+        <div className="w-12 h-12 border-4 border-white/10 border-t-brand-neon rounded-full animate-spin" />
+        <div className="space-y-2">
+          <h2 className="text-xl font-bold text-white">Admin Verification</h2>
+          <p className="text-white/40 text-sm max-w-xs mx-auto">
+            Logged in as: <span className="text-brand-neon font-mono">{userEmail || "No Email Found"}</span>
+          </p>
+          {!isLoaded ? (
+            <p className="text-white/20 text-xs">Checking Clerk session...</p>
+          ) : !isAdmin ? (
+            <div className="mt-4 p-4 bg-red-500/10 border border-red-500/20 rounded-xl">
+              <p className="text-red-500 text-xs font-bold uppercase tracking-widest mb-2">Access Denied</p>
+              <p className="text-white/60 text-xs">This email does not have admin privileges. Please log out and use the official admin account.</p>
+              <button 
+                onClick={() => signOut({ redirectUrl: "/" })}
+                className="mt-4 px-4 py-2 bg-red-500 text-white rounded-lg text-xs font-bold hover:bg-red-600 transition-colors"
+              >
+                Sign Out & Try Again
+              </button>
+            </div>
+          ) : null}
+        </div>
       </div>
     );
   }
