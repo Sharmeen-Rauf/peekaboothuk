@@ -27,7 +27,8 @@ export default function Hero() {
             alt="Wedding Photo Booth"
             fill
             priority
-            quality={75}
+            fetchPriority="high"
+            quality={60}
             sizes="(max-width: 768px) 100vw, 100vw"
             className="object-cover opacity-40"
           />

@@ -15,11 +15,11 @@ export default function Loader() {
       return;
     }
 
-    // Hide the loader after 0.5 seconds
+    // Hide the loader after 0.3 seconds
     const timer = setTimeout(() => {
       setIsLoading(false);
       sessionStorage.setItem("hasLoaded", "true");
-    }, 500);
+    }, 300);
     return () => clearTimeout(timer);
   }, []);
 
@@ -30,7 +30,7 @@ export default function Loader() {
           key="loader"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.5, ease: "easeInOut" }}
+          transition={{ duration: 0.3, ease: "easeInOut" }}
           className="fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center"
         >
           <motion.div
