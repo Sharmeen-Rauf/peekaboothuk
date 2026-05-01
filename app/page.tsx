@@ -3,8 +3,8 @@ import dynamic from "next/dynamic";
 import Hero from "@/components/sections/Hero";
 
 export const metadata: Metadata = {
-  title: "Peek-A-Booth PK | #1 Photo Booth Rental in Karachi & Lahore",
-  description: "Pakistan's most trusted photo booth rental company. We offer premium 360 Video, Vogue Magazine, and Open Air photo booths for weddings, birthdays & corporate events in Karachi, Lahore, Islamabad & Multan. Book now!",
+  title: "Pakistan's #1 Photo Booth Rental | Peek-A-Booth PK",
+  description: "Pakistan's top photo booth rentals for weddings, birthday & events across all major cities. Premium 360 & digital booths. Instant prints & sharing.",
   alternates: {
     canonical: "https://peekaboothpk.com",
   }

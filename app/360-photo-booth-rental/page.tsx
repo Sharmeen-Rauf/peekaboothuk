@@ -3,9 +3,8 @@ import ThreeSixtyClient from "./ThreeSixtyClient";
 import { FAQSchema, BreadcrumbSchema } from "@/components/seo/Schema";
 
 export const metadata: Metadata = {
-  title: "360 Photo Booth Rental in Karachi, Lahore & Islamabad | Peek-A-Booth PK",
-  description:
-    "Rent Pakistan's most exciting 360 Video Booth for your wedding, corporate event, or brand activation. Stunning slow-motion video, custom overlays & instant sharing in Karachi and Lahore.",
+  title: "360 Photo Booth Rental Pakistan | Viral Slow-Motion Video",
+  description: "Book Pakistan's top 360 photo booth rental for weddings & events. Slow-motion video, branded overlays & instant sharing across all major cities. Book your date now!",
   alternates: {
     canonical: "https://peekaboothpk.com/360-photo-booth-rental",
   }

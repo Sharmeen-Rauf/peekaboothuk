@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import ThankYouClient from "./ThankYouClient";
 
 export const metadata: Metadata = {
-  title: "Thank You! | Peek-A-Booth PK - We've Received Your Enquiry",
-  description: "Thank you for contacting Peek-A-Booth PK! We've received your enquiry and will be in touch within 24 hours. We look forward to making your event unforgettable!",
+  title: "Thank You for Contacting Us | Peek-A-Booth PK",
+  description: "Thank you for reaching out to Peek-A-Booth PK! We’re excited to help make your event unforgettable with our premium photo booth across Pakistan.",
 };
 
 export default function ThankYouPage() {

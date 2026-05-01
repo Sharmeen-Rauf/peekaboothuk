@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import PricingClient from "./PricingClient";
 
 export const metadata: Metadata = {
-  title: "Photo Booth Rental Pricing in Pakistan | Packages & Rates | Peek-A-Booth PK",
+  title: "Photo Booth Rental Pricing Pakistan | Packages & Rates",
   description:
-    "Explore Peek-A-Booth PK's photo booth rental pricing in Pakistan. Flexible packages for weddings, birthdays & corporate events in Karachi, Lahore, Islamabad & Multan. Get a free quote today!",
+    "View transparent photo booth rental prices in Pakistan. Packages for Open Air, 360, Vogue & Digital booths. Starting from Rs 25,000 for weddings & events.",
+  alternates: {
+    canonical: "https://peekaboothpk.com/pricing",
+  }
 };
 
 export default function PricingPage() {

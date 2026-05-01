@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import PhotoBoothsClient from "./PhotoBoothsClient";
 
 export const metadata: Metadata = {
-  title: "Photo Booths in Pakistan | All Booth Types | Peek-A-Booth PK",
-  description:
-    "Explore all photo booth types available in Pakistan - Open Air, 360, Vogue Magazine, and Digital booths. Premium setups, instant prints & digital sharing. Book yours today!",
+  title: "Photo Booths in Pakistan | Open Air, 360, Vogue & Digital",
+  description: "Explore all photo booth in Pakistan — Open Air, 360 Degree, Vogue Magazine & Digital booths. Premium rentals for weddings & events across all major cities.",
+  alternates: {
+    canonical: "https://peekaboothpk.com/photo-booths",
+  }
 };
 
 export default function PhotoBoothsPage() {

@@ -3,9 +3,8 @@ import MagazineClient from "./MagazineClient";
 import { FAQSchema, BreadcrumbSchema } from "@/components/seo/Schema";
 
 export const metadata: Metadata = {
-  title: "Vogue Magazine Photo Booth Rental in Karachi & Lahore | Peek-A-Booth PK",
-  description:
-    "Hire Pakistan's most glamorous Vogue Magazine Photo Booth for your wedding, event, or brand activation in Karachi, Lahore, Islamabad & Multan. Custom covers, instant prints & red carpet vibes.",
+  title: "Vogue Magazine Photo Booth Rental Pakistan | Peek-A-Booth PK",
+  description: "Rent a Vogue Magazine photo booth rental in Pakistan. Custom covers, high-res prints & red carpet experience for weddings & events. Book your date now!",
   alternates: {
     canonical: "https://peekaboothpk.com/vogue-magazine-photo-booth-rental",
   }

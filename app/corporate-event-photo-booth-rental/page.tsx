@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import BrandClient from "./BrandClient";
 
 export const metadata: Metadata = {
-  title: "Corporate Event Photo Booth Rental in Pakistan | Branded Booth | Peek-A-Booth PK",
-  description: "Elevate your brand with a premium corporate photo booth rental in Pakistan. Branded booths, instant social sharing & professional setups for corporate events & brand activations. Book today!",
+  title: "Corporate Event Photo Booth Rental Pakistan | PeekABooth PK",
+  description: "Boost brand engagement with a corporate photo booth in Pakistan. Custom branded setups, 360 video booths & data capture for product launches.",
+  alternates: {
+    canonical: "https://peekaboothpk.com/corporate-event-photo-booth-rental",
+  }
 };
 
 export default function BrandCorporatePage() {
