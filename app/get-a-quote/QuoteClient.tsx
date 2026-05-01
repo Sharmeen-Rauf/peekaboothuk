@@ -86,10 +86,21 @@ export default function QuoteClient() {
     today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
     setMinDate(today.toISOString().split('T')[0]);
 
-    // Parse incoming addon URL parameter
+    // Parse incoming parameters
     const addonParam = searchParams.get("addon");
     if (addonParam && addonsList.some(a => a.id === addonParam)) {
       setAddons(prev => prev.includes(addonParam) ? prev : [...prev, addonParam]);
+    }
+
+    const cityParam = searchParams.get("city");
+    if (cityParam) {
+      const foundCity = cities.find(c => c.name.toLowerCase() === cityParam.toLowerCase());
+      if (foundCity) setCity(foundCity.id);
+    }
+
+    const dateParam = searchParams.get("date");
+    if (dateParam) {
+      setDetails(prev => ({ ...prev, date: dateParam }));
     }
   }, [searchParams]);
 

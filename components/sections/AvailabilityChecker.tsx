@@ -3,10 +3,19 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Calendar, MapPin, ArrowRight } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function AvailabilityChecker() {
+  const router = useRouter();
   const [date, setDate] = useState("");
   const [location, setLocation] = useState("");
+
+  const handleCheck = () => {
+    const params = new URLSearchParams();
+    if (date) params.append("date", date);
+    if (location) params.append("city", location);
+    router.push(`/get-a-quote?${params.toString()}`);
+  };
 
   return (
     <section className="py-10 md:py-14 relative">
@@ -63,8 +72,11 @@ export default function AvailabilityChecker() {
               </div>
               
               {/* Button */}
-              <button className="w-full sm:w-auto bg-brand-neon text-white font-bold text-sm px-8 py-4 rounded-full flex items-center justify-center whitespace-nowrap hover:bg-brand-glow transition-all shadow-[0_0_30px_rgba(247,54,168,0.4)] hover:shadow-[0_0_40px_rgba(247,54,168,0.6)]">
-                Check Now <ArrowRight className="w-4 h-4 ml-2" />
+              <button 
+                onClick={handleCheck}
+                className="w-full sm:w-auto bg-brand-neon text-white font-bold text-sm px-8 py-4 rounded-full flex items-center justify-center whitespace-nowrap hover:bg-brand-glow transition-all shadow-[0_0_30px_rgba(247,54,168,0.4)] hover:shadow-[0_0_40px_rgba(247,54,168,0.6)] group"
+              >
+                Check Now <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
 
