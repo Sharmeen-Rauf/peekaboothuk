@@ -8,9 +8,17 @@ export default function Loader() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    // Check if loader has already been shown this session
+    const hasLoaded = sessionStorage.getItem("hasLoaded");
+    if (hasLoaded) {
+      setIsLoading(false);
+      return;
+    }
+
     // Hide the loader after 1.5 seconds
     const timer = setTimeout(() => {
       setIsLoading(false);
+      sessionStorage.setItem("hasLoaded", "true");
     }, 1500);
     return () => clearTimeout(timer);
   }, []);
