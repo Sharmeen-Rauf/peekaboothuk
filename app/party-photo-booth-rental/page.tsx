@@ -3,7 +3,7 @@ import PartyClient from "./PartyClient";
 
 export const metadata: Metadata = {
   title: "Party Photo Booth Rental Pakistan | Private Parties & Events",
-  description: "Elevate every party with Pakistan's best photo booth rental. Custom props, boomerangs, GIFs & instant sharing for Eid gatherings, farewell parties & more.",
+  description: "Elevate every event with Pakistan's best party photo booth rental. Custom props, boomerangs, GIFs & instant sharing for Eid gatherings, farewell parties & more.",
   alternates: {
     canonical: "https://peekaboothpk.com/party-photo-booth-rental",
   }
