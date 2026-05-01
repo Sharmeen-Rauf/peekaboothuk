@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
+import NextImage from "next/image";
 import { Phone, Mail, MapPin, Instagram, Facebook, Send, MessageCircle, ArrowRight } from "lucide-react";
 import Contact from "@/components/sections/Contact";
 import Link from "next/link";
@@ -13,7 +13,7 @@ export default function ContactClient() {
       {/* ━━ HERO SECTION ━━ */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
         <div className="absolute inset-0 z-0">
-          <Image src="/booth-setup-3.jpg" alt="Contact Peek-A-Booth" fill priority className="object-cover opacity-30" />
+          <NextImage src="/booth-setup-3.jpg" alt="Contact Peek-A-Booth" fill priority className="object-cover opacity-30" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-background" />
         </div>
 

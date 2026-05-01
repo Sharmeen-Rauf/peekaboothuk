@@ -43,13 +43,13 @@ const faqs = [
 
 export default function KarachiClient() {
   return (
-    <div className="bg-[#050505] min-h-screen text-white selection:bg-brand-neon/30 pt-24">
+    <div className="bg-[#050505] min-h-screen text-white selection:bg-brand-neon/30 pt-16">
       
       {/* ━━ HERO SECTION ━━ */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
+      <section className="relative h-[85vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image 
-            src="/karachi_cityscape_photo_booth_1777593495920.png" 
+            src="/karachi.png" 
             alt="Karachi Skyline Photo Booth" 
             fill 
             className="object-cover opacity-40 grayscale brightness-75"
@@ -71,14 +71,14 @@ export default function KarachiClient() {
           
           <motion.h1 
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.2 }}
-            className="text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1]"
+            className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-[1.1]"
           >
             Photo Booth Rental <br /> in <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Karachi</span>
           </motion.h1>
           
           <motion.p 
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.4 }}
-            className="text-base md:text-xl text-foreground/80 mb-10 max-w-3xl mx-auto font-light leading-relaxed"
+            className="text-base md:text-lg text-foreground/80 mb-10 max-w-3xl mx-auto font-light leading-relaxed"
           >
             From grand baraats in DHA to high-profile corporate launches in the business district, we bring premium photo booth experiences to every corner of Karachi.
           </motion.p>
@@ -114,7 +114,7 @@ export default function KarachiClient() {
       </section>
 
       {/* ━━ SECTION 1: PHOTO BOOTH MOMENTS ACROSS KARACHI ━━ */}
-      <section id="moments" className="py-32 relative overflow-hidden">
+      <section id="moments" className="py-12 md:py-16 relative overflow-hidden">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
             {/* Visual Storytelling Grid */}
@@ -189,77 +189,68 @@ export default function KarachiClient() {
         </div>
       </section>
 
-      {/* ━━ SECTION 2: KARACHI IDENTITY STRIP ━━ */}
-      <section className="py-24 relative overflow-hidden bg-white/[0.02] border-y border-white/5">
+      {/* ━━ SECTION 2: KARACHI IDENTITY GRID ━━ */}
+      <section className="py-12 md:py-16 relative overflow-hidden bg-white/[0.02] border-y border-white/5">
         <div className="container mx-auto px-6 max-w-7xl">
-          <div className="text-center mb-16">
+          <div className="text-center mb-12">
             <motion.h2 
               initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-              className="text-4xl md:text-5xl font-black uppercase tracking-tight"
+              className="text-3xl md:text-5xl font-black uppercase tracking-tight"
             >
               Karachi Vibes, Built Into Every Event
             </motion.h2>
-            <p className="text-white/40 mt-4 tracking-[0.2em] uppercase font-bold text-xs italic">Your event, your city, your vibe.</p>
+            <p className="text-white/40 mt-4 tracking-[0.2em] uppercase font-bold text-[10px] italic">Your event, your city, your vibe.</p>
           </div>
           
-          <div className="relative group">
-            <div className="absolute inset-0 bg-brand-neon/10 blur-[120px] rounded-full opacity-0 group-hover:opacity-40 transition-opacity duration-700 pointer-events-none" />
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-              className="relative aspect-[21/9] rounded-[3rem] overflow-hidden border border-white/10"
-            >
-              <Image 
-                src="/karachi-vibes.png" 
-                alt="Karachi Identity Vibe Strip" 
-                fill 
-                className="object-cover transition-transform duration-1000 group-hover:scale-[1.02]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-              
-              <div className="absolute inset-0 flex items-center justify-around px-10">
-                {[
-                  { icon: <Utensils />, label: "Food Culture" },
-                  { icon: <Heart />, label: "Wedding Aesthetics" },
-                  { icon: <Moon />, label: "Karachi Nightlife" },
-                  { icon: <Music />, label: "Local Textures" }
-                ].map((item, i) => (
-                  <div key={i} className="flex flex-col items-center gap-3 text-white/80 group/icon">
-                    <div className="w-16 h-16 rounded-full bg-black/40 backdrop-blur-md border border-white/10 flex items-center justify-center group-hover/icon:border-brand-neon transition-colors">
-                      {React.cloneElement(item.icon as React.ReactElement, { className: "w-6 h-6 group-hover/icon:text-brand-neon transition-colors" })}
-                    </div>
-                    <span className="text-[10px] font-black uppercase tracking-widest opacity-0 group-hover/icon:opacity-100 transition-opacity">{item.label}</span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {[
+              { label: "Food Culture", img: "/booth-setup-1.jpg" },
+              { label: "Wedding Aesthetics", img: "/booth-setup-2.jpg" },
+              { label: "Karachi Nightlife", img: "/booth-setup-3.jpg" },
+              { label: "Local Textures", img: "/booth-setup-4.jpg" }
+            ].map((item, i) => (
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
+                className="relative aspect-[3/4] rounded-3xl overflow-hidden group border border-white/10"
+              >
+                <Image src={item.img} alt={item.label} fill className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 text-center">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-white/90 bg-black/40 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">{item.label}</span>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* ━━ BOOTH OPTIONS ━━ */}
-      <section className="py-32">
+      <section className="py-12 md:py-16">
         <div className="container mx-auto px-6 max-w-7xl">
-          <div className="text-center mb-20">
-            <h2 className="text-4xl md:text-6xl font-black mb-6 uppercase tracking-tight">Our Karachi Booth Lineup</h2>
-            <p className="text-white/50 max-w-2xl mx-auto text-lg">The most premium selection of photo experiences tailored for Karachi events.</p>
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-5xl font-black mb-6 uppercase tracking-tight">Our Karachi Booth Lineup</h2>
+            <p className="text-white/50 max-w-2xl mx-auto text-base md:text-lg">The most premium selection of photo experiences tailored for Karachi events.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {karachiBooths.map((booth, i) => (
               <motion.div 
                 key={i}
                 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-                className="group relative bg-[#0a0a0a] border border-white/10 rounded-[3rem] overflow-hidden hover:border-brand-neon/30 transition-all flex flex-col"
+                className="group relative bg-[#0a0a0a] border border-white/10 rounded-3xl overflow-hidden hover:border-brand-neon/30 transition-all flex flex-col h-full"
               >
-                <div className="aspect-video relative overflow-hidden">
+                <div className="relative h-48 overflow-hidden">
                   <Image src={booth.img} alt={booth.title} fill className="object-cover transition-transform duration-700 group-hover:scale-110" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent" />
                 </div>
-                <div className="p-10 flex-grow">
-                  <h3 className="text-2xl font-bold mb-4">{booth.title}</h3>
-                  <p className="text-white/60 mb-8 leading-relaxed text-sm md:text-base">{booth.desc}</p>
-                  <Link href={`/${booth.slug}`} className="inline-flex items-center gap-2 text-brand-neon font-bold uppercase tracking-widest text-xs group/btn">
-                    Explore Experience <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-                  </Link>
+                <div className="p-6 flex-grow flex flex-col">
+                  <h3 className="text-lg font-bold mb-3">{booth.title}</h3>
+                  <p className="text-white/60 mb-6 leading-relaxed text-[13px] line-clamp-3">{booth.desc}</p>
+                  <div className="mt-auto">
+                    <Link href={`/${booth.slug}`} className="inline-flex items-center gap-2 text-brand-neon font-bold uppercase tracking-widest text-[10px] group/btn">
+                      Explore Experience <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                    </Link>
+                  </div>
                 </div>
               </motion.div>
             ))}
@@ -268,7 +259,7 @@ export default function KarachiClient() {
       </section>
 
       {/* ━━ SECTION 3: EMOTIONAL CONVERSION ━━ */}
-      <section className="py-40 relative overflow-hidden">
+      <section className="py-12 md:py-16 relative overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image 
             src="/karachi-moments.png" 
@@ -282,24 +273,24 @@ export default function KarachiClient() {
         
         <div className="container mx-auto px-6 max-w-4xl relative z-10 text-center">
           <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}>
-            <div className="w-20 h-20 rounded-3xl bg-brand-neon/20 flex items-center justify-center mx-auto mb-10 border border-brand-neon/30">
-              <Sparkles className="w-10 h-10 text-brand-neon" />
+            <div className="w-16 h-16 rounded-2xl bg-brand-neon/20 flex items-center justify-center mx-auto mb-8 border border-brand-neon/30">
+              <Sparkles className="w-8 h-8 text-brand-neon" />
             </div>
-            <h2 className="text-5xl md:text-7xl font-black mb-10 tracking-tight leading-tight">
+            <h2 className="text-3xl md:text-5xl font-black mb-8 tracking-tight leading-tight">
               More Than Photos — <br/> It&apos;s an <span className="text-brand-neon">Experience</span> Your Guests Remember
             </h2>
-            <p className="text-white/60 text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-white/60 text-base md:text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
               Don&apos;t just throw a party. Create a moment that lives on in the phones and hearts of every guest. Secure your date now.
             </p>
-            <Link href="/get-a-quote?city=karachi" className="inline-flex items-center gap-4 bg-brand-neon text-white px-12 py-6 rounded-full font-black text-lg tracking-widest uppercase hover:scale-110 transition-all shadow-2xl">
-               Get Your Custom Quote in Karachi <ArrowRight className="w-6 h-6" />
+            <Link href="/get-a-quote?city=karachi" className="inline-flex items-center gap-4 bg-brand-neon text-white px-10 py-5 rounded-full font-black text-sm tracking-widest uppercase hover:scale-110 transition-all shadow-2xl">
+               Get Your Custom Quote <ArrowRight className="w-5 h-5" />
             </Link>
           </motion.div>
         </div>
       </section>
 
       {/* ━━ AREAS COVERED ━━ */}
-      <section className="py-32 bg-[#080808] border-y border-white/5">
+      <section className="py-12 md:py-16 bg-[#080808] border-y border-white/5">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="flex flex-col lg:flex-row gap-20 items-center">
             <div className="w-full lg:w-1/2">
@@ -334,10 +325,12 @@ export default function KarachiClient() {
       </section>
 
       {/* ━━ TESTIMONIALS (HOME STYLE) ━━ */}
-      <Testimonials />
+      <section className="py-12 md:py-16">
+        <Testimonials />
+      </section>
 
       {/* ━━ FAQ SECTION ━━ */}
-      <section className="py-32 bg-white/[0.02]">
+      <section className="py-12 md:py-16 bg-white/[0.02]">
         <div className="container mx-auto px-6 max-w-4xl">
           <h2 className="text-4xl md:text-5xl font-black mb-16 text-center uppercase tracking-tight">Karachi FAQ</h2>
           <div className="space-y-8">
@@ -359,7 +352,9 @@ export default function KarachiClient() {
       </section>
 
       {/* ━━ CONTACT FORM (HOME STYLE) ━━ */}
-      <Contact />
+      <section className="py-12 md:py-16">
+        <Contact />
+      </section>
 
     </div>
   );
