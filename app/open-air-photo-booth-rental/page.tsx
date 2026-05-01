@@ -163,13 +163,13 @@ export default function OpenAirPage() {
         </motion.div>
       </section>
 
-      {/* ΓöÇΓöÇ ABOUT / CLASSIC FUN ΓöÇΓöÇ */}
-      <section className="py-16 md:py-20 bg-black">
+      {/* ━━ ABOUT / CLASSIC FUN ━━ */}
+      <section className="py-12 md:py-16 bg-black">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
             {/* Image side */}
             <div className="relative">
-              <div className="relative aspect-[4/5] rounded-[2.5rem] overflow-hidden">
+              <div className="relative aspect-[4/3.8] rounded-[2.5rem] overflow-hidden">
                 <Image
                   src="/booth-setup-17.jpg"
                   alt="Open Air Photo Booth"
@@ -209,8 +209,8 @@ export default function OpenAirPage() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ PRICING ΓöÇΓöÇ */}
-      <section id="pricing" className="py-16 md:py-20 bg-[#050505] border-y border-white/5">
+      {/* ━━ PRICING ━━ */}
+      <section id="pricing" className="py-12 md:py-16 bg-[#050505] border-y border-white/5">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="text-center mb-12">
             <p className="text-brand-neon text-xs font-bold tracking-[0.3em] uppercase mb-3">All Inclusive Packages</p>
@@ -224,7 +224,7 @@ export default function OpenAirPage() {
             {pricingPlans.map((plan) => (
               <div
                 key={plan.hours}
-                className={`relative rounded-[2rem] p-8 border transition-all group ${
+                className={`relative rounded-[2rem] p-6 md:p-7 border transition-all group ${
                   plan.popular
                     ? "bg-brand-neon/10 border-brand-neon shadow-[0_0_40px_rgba(247,54,168,0.2)]"
                     : "bg-[#0a0a0a] border-white/10 hover:border-white/20"
@@ -287,8 +287,8 @@ export default function OpenAirPage() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ RESERVE YOUR DATE ΓöÇΓöÇ */}
-      <section id="reserve" className="py-16 md:py-20 bg-[#050505] border-t border-white/5">
+      {/* ━━ RESERVE YOUR DATE ━━ */}
+      <section id="reserve" className="py-12 md:py-16 bg-[#050505] border-t border-white/5">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -315,15 +315,16 @@ export default function OpenAirPage() {
             {/* Stats grid */}
             <div className="grid grid-cols-2 gap-4">
               {[
-                { val: "Karachi", label: "Available for all events", icon: "🏙️", href: "/photo-booth-rental-karachi" },
-                { val: "Lahore", label: "Pakistan's party capital", icon: "✨", href: "/lahore-photo-booth-rental" },
-                { val: "Islamabad", label: "Corporate & private events", icon: "🏢", href: "/islamabad-photo-booth-rental" },
-                { val: "Multan", label: "Now available!", icon: "🎉", href: "/photo-booth-rental-multan" },
+                { val: "Karachi", label: "Available for all events", img: "/karachi_cityscape_photo_booth_1777593495920.png", href: "/photo-booth-rental-karachi" },
+                { val: "Lahore", label: "Pakistan's party capital", img: "/lahore_cityscape_photo_booth_1777593523477.png", href: "/lahore-photo-booth-rental" },
+                { val: "Islamabad", label: "Corporate & private events", img: "/islamabad_cityscape_photo_booth_1777593552039.png", href: "/islamabad-photo-booth-rental" },
+                { val: "Multan", label: "Now available!", img: "/multan_cityscape_photo_booth_1777593576583.png", href: "/photo-booth-rental-multan" },
               ].map((stat) => (
-                <Link key={stat.label} href={stat.href} className="bg-[#0a0a0a] border border-white/10 hover:border-brand-neon/30 rounded-2xl p-6 text-center transition-all group">
-                  <div className="text-3xl mb-2">{stat.icon}</div>
-                  <p className="text-xl font-extrabold text-white group-hover:text-brand-neon transition-colors mb-1">{stat.val}</p>
-                  <p className="text-white/40 text-xs tracking-wide">{stat.label}</p>
+                <Link key={stat.label} href={stat.href} className="relative h-32 rounded-2xl overflow-hidden border border-white/10 hover:border-brand-neon/30 transition-all group flex flex-col items-center justify-center text-center p-4">
+                  <Image src={stat.img} alt={stat.val} fill className="object-cover opacity-20 group-hover:opacity-40 transition-opacity" />
+                  <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors" />
+                  <p className="relative z-10 text-lg font-extrabold text-white group-hover:text-brand-neon transition-colors mb-0.5">{stat.val}</p>
+                  <p className="relative z-10 text-white/50 text-[9px] tracking-wide uppercase font-bold">{stat.label}</p>
                 </Link>
               ))}
             </div>
@@ -331,8 +332,8 @@ export default function OpenAirPage() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ HIGHLIGHTS GALLERY ΓöÇΓöÇ */}
-      <section className="py-16 md:py-20 bg-black border-t border-white/5">
+      {/* ━━ HIGHLIGHTS GALLERY ━━ */}
+      <section className="py-12 md:py-16 bg-black border-t border-white/5">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="text-center mb-10">
             <p className="text-brand-neon text-xs font-bold tracking-[0.3em] uppercase mb-3">Event Clips</p>
@@ -373,8 +374,8 @@ export default function OpenAirPage() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ FAQ ΓöÇΓöÇ */}
-      <section className="py-16 md:py-20 bg-[#050505] border-t border-white/5">
+      {/* ━━ FAQ ━━ */}
+      <section className="py-12 md:py-16 bg-[#050505] border-t border-white/5">
         <div className="container mx-auto px-6 max-w-4xl">
           <div className="text-center mb-10">
             <p className="text-brand-neon text-xs font-bold tracking-[0.3em] uppercase mb-3">Support</p>

@@ -313,7 +313,7 @@ function Scene4Countdown() {
 
 function Scene5Pricing() {
   return (
-    <section id="pricing" className="py-16 md:py-20 bg-[#050505] border-t border-white/5 relative overflow-hidden">
+    <section id="pricing" className="py-12 md:py-16 bg-[#050505] border-t border-white/5 relative overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-neon/20 to-transparent" />
 
       <div className="container mx-auto px-6 max-w-6xl relative z-10">
@@ -348,7 +348,7 @@ function Scene5Pricing() {
                 </div>
               )}
               <p className="text-white/40 text-xs font-bold tracking-widest uppercase mb-3">{plan.hours} Rental</p>
-              <p className={`text-6xl font-black mb-8 ${plan.popular ? "text-brand-neon" : "text-white"}`}>{plan.price}</p>
+              <p className={`text-5xl font-black mb-8 ${plan.popular ? "text-brand-neon" : "text-white"}`}>{plan.price}</p>
               <ul className="space-y-3 mb-8">
                 {plan.features.map((f) => (
                   <li key={f} className="flex items-center gap-3">
@@ -483,7 +483,7 @@ function SceneVideos() {
 // ΓöÇΓöÇ ABOUT / DESCRIPTION ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
 function SceneAbout() {
   return (
-    <section className="py-16 md:py-20 bg-black border-t border-white/5">
+    <section className="py-12 md:py-16 bg-black border-t border-white/5">
       <div className="container mx-auto px-6 max-w-6xl">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           <motion.div
@@ -526,15 +526,16 @@ function SceneAbout() {
             className="grid grid-cols-2 gap-4"
           >
             {[
-              { val: "Karachi", label: "Available for all events", icon: "🏙️", href: "/karachi-photo-booth-rental" },
-              { val: "Lahore", label: "Pakistan's party capital", icon: "✨", href: "/lahore-photo-booth-rental" },
-              { val: "Islamabad", label: "Corporate & private events", icon: "🏢", href: "/islamabad-photo-booth-rental" },
-              { val: "Multan", label: "Now available!", icon: "🎉", href: "/photo-booth-rental-multan" },
+              { val: "Karachi", label: "Available for all events", img: "/karachi_cityscape_photo_booth_1777593495920.png", href: "/karachi-photo-booth-rental" },
+              { val: "Lahore", label: "Pakistan's party capital", img: "/lahore_cityscape_photo_booth_1777593523477.png", href: "/lahore-photo-booth-rental" },
+              { val: "Islamabad", label: "Corporate & private events", img: "/islamabad_cityscape_photo_booth_1777593552039.png", href: "/islamabad-photo-booth-rental" },
+              { val: "Multan", label: "Now available!", img: "/multan_cityscape_photo_booth_1777593576583.png", href: "/photo-booth-rental-multan" },
             ].map((s) => (
-              <Link key={s.val} href={s.href} className="bg-[#0a0a0a] border border-white/10 hover:border-brand-neon/30 rounded-2xl p-6 text-center transition-all group">
-                <div className="text-3xl mb-2">{s.icon}</div>
-                <p className="text-2xl font-extrabold text-white group-hover:text-brand-neon transition-colors mb-1">{s.val}</p>
-                <p className="text-white/40 text-xs tracking-wide">{s.label}</p>
+              <Link key={s.val} href={s.href} className="relative h-28 rounded-2xl overflow-hidden border border-white/10 hover:border-brand-neon/30 transition-all group flex flex-col items-center justify-center text-center p-4">
+                <Image src={s.img} alt={s.val} fill className="object-cover opacity-20 group-hover:opacity-40 transition-opacity" />
+                <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors" />
+                <p className="relative z-10 text-xl font-extrabold text-white group-hover:text-brand-neon transition-colors mb-0.5">{s.val}</p>
+                <p className="relative z-10 text-white/50 text-[9px] tracking-wide uppercase font-bold">{s.label}</p>
               </Link>
             ))}
           </motion.div>
