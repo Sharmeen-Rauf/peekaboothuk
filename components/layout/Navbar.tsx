@@ -7,6 +7,21 @@ import Link from "next/link";
 import { useUser, UserButton } from "@clerk/nextjs";
 import Image from "next/image";
 
+interface DropdownItem {
+  name: string;
+  href: string;
+  desc?: string;
+  image?: string;
+}
+
+interface NavLink {
+  name: string;
+  href: string;
+  hasDropdown?: boolean;
+  dropdownItems?: DropdownItem[];
+  icon?: boolean;
+}
+
 const boothDropdown = [
   {
     name: "Open Air Photo Booth",
@@ -34,14 +49,14 @@ const boothDropdown = [
   },
 ];
 
-const locationsDropdown = [
+const locationsDropdown: DropdownItem[] = [
   { name: "Karachi", href: "/photo-booth-rental-karachi" },
   { name: "Lahore", href: "/lahore-photo-booth-rental" },
   { name: "Islamabad", href: "/islamabad-photo-booth-rental" },
   { name: "Multan", href: "/photo-booth-rental-multan" },
 ];
 
-const navLinks = [
+const navLinks: NavLink[] = [
   { name: "HOME", href: "/" },
   { name: "PHOTO BOOTHS", href: "/photo-booths", hasDropdown: true, dropdownItems: boothDropdown },
   { name: "LOCATIONS", href: "/locations", hasDropdown: true, dropdownItems: locationsDropdown },
@@ -240,7 +255,7 @@ export default function Navbar() {
                   {activeMobileSubmenu === link.name && (
                     <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
                       <div className="pb-4 pl-4 flex flex-col gap-1">
-                        {link.dropdownItems?.map((item) => (
+                        {link.dropdownItems?.map((item: DropdownItem) => (
                           <Link key={item.name} href={item.href}
                             onClick={() => { setIsMobileOpen(false); setActiveMobileSubmenu(null); }}
                             className="flex items-center gap-3 py-3 px-3 rounded-xl hover:bg-white/5 transition-colors group"
