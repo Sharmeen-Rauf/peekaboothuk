@@ -1,10 +1,10 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, MapPin, CheckCircle2, Star, Camera, Zap, Heart, Utensils, Moon, Music, Sparkles } from "lucide-react";
+import { ArrowRight, MapPin, CheckCircle2, Star, Camera, Zap, Heart, Utensils, Moon, Music, Sparkles, Plus, Minus } from "lucide-react";
 import Contact from "@/components/sections/Contact";
 import Testimonials from "@/components/sections/Testimonials";
 
@@ -35,7 +35,7 @@ const karachiBooths = [
   }
 ];
 
-const faqs = [
+const faqsData = [
   { q: "Do you offer photo booth rental near me in Karachi?", a: "Yes! We cover all areas of Karachi. Fill out our quote form with your venue location and we'll confirm availability immediately." },
   { q: "How much does photo booth rental cost in Karachi?", a: "Pricing depends on the booth type, event duration, and customisation. Contact us for a free, custom Karachi quote." },
   { q: "How early should I book a photo booth in Karachi?", a: "We recommend 2–4 weeks in advance, and 4–6 weeks for weddings. Karachi's event calendar fills up fast — especially during wedding season!" }
@@ -73,7 +73,7 @@ export default function KarachiClient() {
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.2 }}
             className="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-[1.1] max-w-4xl mx-auto"
           >
-            Photo Booth Rental in Karachi — <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon font-black">Pakistan&apos;s #1 Photo Experience</span>
+            Photo Booth Rental in Karachi
           </motion.h1>
           
           <motion.p 
@@ -89,13 +89,13 @@ export default function KarachiClient() {
           >
             <Link href="/get-a-quote?city=karachi" className="w-full sm:w-auto">
               <button className="w-full bg-brand-neon text-white font-bold text-base px-8 py-3 md:px-10 md:py-4 rounded-full hover:bg-brand-glow transition-all shadow-[0_0_30px_rgba(247,54,168,0.4)] group flex items-center justify-center">
-                Book Your Karachi Photo Booth
+                Book your Karachi photo booth
                 <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
               </button>
             </Link>
             <Link href="#moments" className="w-full sm:w-auto">
               <button className="w-full bg-transparent border border-white/20 text-white font-bold text-base px-8 py-3 md:px-10 md:py-4 rounded-full hover:bg-white/10 transition-all flex items-center justify-center">
-                See the Experience
+                See the experience
               </button>
             </Link>
           </motion.div>
@@ -118,8 +118,8 @@ export default function KarachiClient() {
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="flex flex-col lg:flex-row gap-16 items-center">
              <div className="w-full lg:w-1/2">
-                <motion.h2 initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="text-3xl md:text-5xl font-black mb-8 leading-tight tracking-tight uppercase">
-                  Why Karachi Chooses <br/><span className="text-brand-neon">Peek-A-Booth PK</span>
+                <motion.h2 initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="text-3xl md:text-5xl font-black mb-8 leading-tight tracking-tight">
+                  Why Karachi chooses <br/><span className="text-brand-neon">Peek-A-Booth PK</span>
                 </motion.h2>
                 <ul className="space-y-4">
                   {[
@@ -137,13 +137,13 @@ export default function KarachiClient() {
                 </ul>
                 <div className="mt-10">
                    <Link href="/get-a-quote?city=karachi" className="inline-flex items-center gap-3 bg-brand-neon text-white px-8 py-4 rounded-full font-bold text-sm hover:scale-105 transition-all">
-                      Get a Karachi Quote <ArrowRight className="w-5 h-5" />
+                      Get a Karachi quote <ArrowRight className="w-5 h-5" />
                    </Link>
                 </div>
              </div>
              <div className="w-full lg:w-1/2">
                 <div className="relative aspect-video rounded-[2rem] overflow-hidden border border-white/10 group">
-                   <Image src="/karachi-vibes.png" alt="Why Karachi Chooses Peek-A-Booth" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
+                   <Image src="/karachi-vibes.png" alt="Why Karachi chooses Peek-A-Booth" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 </div>
              </div>
@@ -178,7 +178,7 @@ export default function KarachiClient() {
                       </div>
                     ))}
                   </div>
-                  <span className="text-sm font-bold text-white/80 tracking-widest uppercase">Loved by 500+ Karachi Events</span>
+                  <span className="text-sm font-bold text-white/80 tracking-widest uppercase">Loved by 500+ Karachi events</span>
                 </div>
               </div>
             </motion.div>
@@ -186,9 +186,9 @@ export default function KarachiClient() {
             {/* Content Side */}
             <div className="space-y-8">
               <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-                <h2 className="text-3xl md:text-5xl font-black mb-6 leading-tight tracking-tight uppercase">
-                  Photo Booth Rental <br/>
-                  <span className="text-brand-neon">for All Karachi Events</span>
+                <h2 className="text-3xl md:text-5xl font-black mb-6 leading-tight tracking-tight">
+                  Photo booth rental <br/>
+                  <span className="text-brand-neon">for all Karachi events</span>
                 </h2>
                 <ul className="space-y-4 mb-8">
                   {[
@@ -209,8 +209,8 @@ export default function KarachiClient() {
               </motion.div>
 
               <div className="pt-6">
-                <Link href="/get-a-quote?city=karachi" className="inline-flex items-center gap-4 bg-brand-neon text-white px-10 py-5 rounded-full font-black text-sm tracking-widest uppercase hover:scale-105 transition-all shadow-xl">
-                  Book for Your Karachi Event <ArrowRight className="w-5 h-5" />
+                <Link href="/get-a-quote?city=karachi" className="inline-flex items-center gap-4 bg-brand-neon text-white px-10 py-5 rounded-full font-black text-sm tracking-widest group">
+                  Book for your Karachi event <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
             </div>
@@ -222,7 +222,7 @@ export default function KarachiClient() {
       <section className="py-12 md:py-16">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-5xl font-black mb-6 uppercase tracking-tight">Our Photo Booths Available in Karachi</h2>
+            <h2 className="text-3xl md:text-5xl font-black mb-6 tracking-tight">Our photo booths available in Karachi</h2>
             <p className="text-white/50 max-w-2xl mx-auto text-base md:text-lg">The most premium selection of photo experiences tailored for Karachi events.</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -240,8 +240,8 @@ export default function KarachiClient() {
                   <h3 className="text-base font-bold mb-3 tracking-tight">{booth.title}</h3>
                   <p className="text-white/60 mb-6 leading-relaxed text-[13px] line-clamp-4">{booth.desc}</p>
                   <div className="mt-auto">
-                    <Link href={`/${booth.slug}`} className="inline-flex items-center gap-2 text-brand-neon font-bold uppercase tracking-widest text-[10px] group/btn">
-                      Explore Experience <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                    <Link href={`/${booth.slug}`} className="inline-flex items-center gap-2 text-brand-neon font-bold tracking-widest text-[10px] group/btn">
+                      Explore experience <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
                     </Link>
                   </div>
                 </div>
@@ -250,7 +250,7 @@ export default function KarachiClient() {
           </div>
           <div className="text-center mt-12">
              <Link href="/photo-booths" className="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-8 py-4 rounded-full font-bold text-sm hover:bg-white/10 transition-all">
-                Explore All Booths <ArrowRight className="w-4 h-4" />
+                Explore all booths <ArrowRight className="w-4 h-4" />
              </Link>
           </div>
         </div>
@@ -266,13 +266,12 @@ export default function KarachiClient() {
                 <div className="absolute inset-0 border border-brand-neon/10 rounded-full animate-pulse" />
                 <MapPin className="w-32 h-32 text-brand-neon opacity-20 absolute" />
                 <div className="relative z-10 text-center">
-                   <h3 className="text-7xl font-black text-brand-neon mb-2">100%</h3>
-                   <p className="text-white/40 font-bold uppercase tracking-widest text-sm">Karachi Coverage</p>
+                   <p className="text-white/40 font-bold uppercase tracking-widest text-sm">Karachi coverage</p>
                 </div>
               </div>
             </div>
             <div className="w-full lg:w-1/2">
-              <h2 className="text-4xl font-black mb-8 leading-tight tracking-tight uppercase">Areas We Cover <br/> in Karachi</h2>
+              <h2 className="text-4xl font-black mb-8 leading-tight tracking-tight">Areas we cover <br/> in Karachi</h2>
               <p className="text-white/60 mb-8">We provide photo booth rental services across all major areas of Karachi, including:</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
@@ -289,9 +288,9 @@ export default function KarachiClient() {
                 Don&apos;t see your area? Contact us — we cover every corner of Karachi!
               </p>
               <div className="mt-8">
-                 <Link href="/get-a-quote?city=karachi" className="inline-flex items-center gap-2 bg-brand-neon text-white px-8 py-4 rounded-full font-bold text-sm shadow-xl">
-                    Check Availability in Your Area <ArrowRight className="w-5 h-5" />
-                 </Link>
+                <Link href="/get-a-quote?city=karachi" className="inline-flex items-center gap-2 bg-brand-neon text-white px-8 py-4 rounded-full font-bold text-sm shadow-xl group">
+                    Check availability in your area <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </Link>
               </div>
             </div>
           </div>
@@ -299,70 +298,42 @@ export default function KarachiClient() {
       </section>
 
       {/* ━━ TESTIMONIALS ━━ */}
-      <section className="py-12 md:py-16">
-        <div className="container mx-auto px-6 max-w-7xl">
-           <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight">What Karachi Clients Say</h2>
-              <p className="text-white/40 mt-4 tracking-widest uppercase font-bold text-xs italic">Trusted by the city&apos;s best.</p>
-           </div>
-           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {[
-                { 
-                  quote: "We hired Peek-A-Booth PK for our corporate annual dinner in DHA Karachi and it was absolutely perfect. The branded open air booth was professional, elegant, and our guests loved every moment. 5 stars!",
-                  author: "Shahid M.",
-                  role: "Corporate Client, DHA Karachi",
-                  highlight: "Best photo booth company in Karachi!"
-                },
-                {
-                  quote: "The 360 photo booth at our baraat in Clifton was breathtaking. Slow-motion videos sent directly to WhatsApp — every guest was amazed. Peek-A-Booth PK is the real deal!",
-                  author: "Maira & Zain",
-                  role: "Clifton Karachi",
-                  highlight: "360 booth was the star of our baraat!"
-                }
-              ].map((t, i) => (
-                <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="bg-[#0a0a0a] border border-white/10 p-10 rounded-[3rem] relative group">
-                   <div className="text-brand-neon font-black text-sm uppercase tracking-widest mb-4 italic">&quot;{t.highlight}&quot;</div>
-                   <p className="text-white/70 text-lg mb-8 leading-relaxed italic">&quot;{t.quote}&quot;</p>
-                   <div className="flex items-center gap-4 border-t border-white/5 pt-6">
-                      <div className="w-12 h-12 rounded-full bg-brand-neon/20 flex items-center justify-center font-black text-brand-neon">{t.author[0]}</div>
-                      <div>
-                         <div className="font-bold text-white">{t.author}</div>
-                         <div className="text-white/40 text-xs uppercase tracking-widest">{t.role}</div>
-                      </div>
-                   </div>
-                </motion.div>
-              ))}
-           </div>
-           <div className="text-center mt-12">
-              <Link href="/get-a-quote?city=karachi" className="inline-flex items-center gap-4 bg-brand-neon text-white px-10 py-5 rounded-full font-black text-sm tracking-widest uppercase hover:scale-110 transition-all shadow-xl">
-                Book Your Karachi Photo Booth Today <ArrowRight className="w-5 h-5" />
-              </Link>
-           </div>
-        </div>
-      </section>
+      <Testimonials />
 
       {/* ━━ FAQ SECTION ━━ */}
       <section className="py-12 md:py-16 bg-white/[0.02]">
         <div className="container mx-auto px-6 max-w-4xl">
-          <h2 className="text-3xl md:text-5xl font-black mb-12 text-center uppercase tracking-tight">FAQs — Photo Booth Rental Karachi</h2>
-          <div className="space-y-6">
-            {faqs.map((faq, i) => (
-              <motion.div 
-                key={i}
-                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-                className="bg-[#0a0a0a] border border-white/10 p-8 rounded-[2rem] hover:border-brand-neon/30 transition-all"
-              >
-                <h3 className="text-lg font-bold mb-3 flex items-center gap-3 text-brand-neon">
-                   <div className="w-7 h-7 rounded-full bg-brand-neon text-white flex items-center justify-center text-[10px]">?</div>
-                   {faq.q}
-                 </h3>
-                <p className="text-white/60 leading-relaxed pl-10 text-sm">{faq.a}</p>
-              </motion.div>
-            ))}
+          <div className="text-center mb-16">
+             <h2 className="text-3xl md:text-5xl font-black tracking-tight">FAQs — Photo booth rental Karachi</h2>
+             <p className="text-white/40 mt-4 tracking-widest uppercase font-bold text-xs italic">Everything you need to know.</p>
           </div>
+          
+          <div className="space-y-4">
+            {faqsData.map((faq, i) => {
+              const [isOpen, setIsOpen] = useState(i === 0);
+              return (
+                <div key={i} className={`rounded-2xl border transition-all duration-300 overflow-hidden ${isOpen ? "border-brand-neon/40 bg-brand-neon/5" : "border-white/10 bg-[#0a0a0a] hover:border-white/20"}`}>
+                  <button onClick={() => setIsOpen(!isOpen)} className="w-full flex items-center justify-between px-6 py-5 text-left group">
+                    <span className={`font-semibold text-sm md:text-base transition-colors ${isOpen ? "text-brand-neon" : "text-white group-hover:text-brand-neon"}`}>{faq.q}</span>
+                    <div className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center ml-4 transition-all ${isOpen ? "bg-brand-neon text-white" : "bg-white/10 text-white/60"}`}>
+                      {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                    </div>
+                  </button>
+                  <AnimatePresence>
+                    {isOpen && (
+                      <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden">
+                        <p className="px-6 pb-6 text-white/60 text-sm leading-relaxed border-t border-white/5 pt-4">{faq.a}</p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+
           <div className="text-center mt-12">
-             <Link href="/get-a-quote?city=karachi" className="inline-flex items-center gap-4 bg-brand-neon text-white px-10 py-5 rounded-full font-black text-sm tracking-widest uppercase shadow-xl">
-                Book Photo Booth Rental Karachi <ArrowRight className="w-5 h-5" />
+             <Link href="/get-a-quote?city=karachi" className="inline-flex items-center gap-4 bg-brand-neon text-white px-10 py-5 rounded-full font-black text-sm tracking-widest group shadow-xl">
+                Book photo booth rental Karachi <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
              </Link>
           </div>
         </div>
@@ -370,15 +341,13 @@ export default function KarachiClient() {
 
       {/* ━━ CONTACT FORM ━━ */}
       <section className="py-12 md:py-16">
-        <div className="container mx-auto px-6 max-w-7xl">
-           <Contact />
-        </div>
+        <Contact />
       </section>
 
       {/* ━━ FOOTER SEO TEXT ━━ */}
       <section className="py-12 border-t border-white/5 bg-black/50">
         <div className="container mx-auto px-6 max-w-5xl text-center">
-           <p className="text-white/20 text-[10px] md:text-xs leading-relaxed uppercase tracking-[0.1em] font-medium">
+           <p className="text-white/20 text-[10px] md:text-xs leading-relaxed tracking-[0.1em] font-medium">
               Peek-A-Booth PK is Karachi&apos;s leading photo booth rental company. We offer premium open air photo booth, 360 photo booth, Vogue magazine photo booth, and digital photo booth rental services for weddings, birthdays, corporate events, and parties across all areas of Karachi. Book your Karachi photo booth rental today and make your next event truly unforgettable!
            </p>
         </div>
