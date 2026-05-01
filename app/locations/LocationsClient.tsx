@@ -43,11 +43,11 @@ const cities = [
 
 export default function LocationsClient() {
   return (
-    <div className="bg-[#050505] min-h-screen text-white selection:bg-brand-neon/30 pt-24 pb-16">
+    <div className="bg-[#050505] min-h-screen text-white selection:bg-brand-neon/30 pt-16">
       {/* ━━ HERO SECTION ━━ */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
+      <section className="relative h-[85vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <Image src="/booth-setup-5.jpg" alt="Photo Booth Rental Network Pakistan" fill priority className="object-cover opacity-30" />
+          <Image src="/booth-setup-1.jpg" alt="Photo Booth Rental Network Pakistan" fill priority className="object-cover opacity-30" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-background" />
         </div>
 
@@ -70,7 +70,7 @@ export default function LocationsClient() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1]"
+            className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-[1.1]"
           >
             Photo Booth Rental <br className="hidden md:block" />
             Across <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Pakistan</span>
@@ -80,7 +80,7 @@ export default function LocationsClient() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="text-base md:text-xl text-foreground/80 mb-10 max-w-3xl mx-auto font-light leading-relaxed"
+            className="text-base md:text-lg text-foreground/80 mb-10 max-w-3xl mx-auto font-light leading-relaxed"
           >
             Peek-A-Booth PK is proud to offer Pakistan&apos;s most trusted photo booth rental services across multiple cities. Karachi, Lahore, Islamabad, or Multan — we bring premium photo booth experiences directly to your event.
           </motion.p>
@@ -112,8 +112,8 @@ export default function LocationsClient() {
         </motion.div>
       </section>
 
-      {/* ── CITIES GRID ── */}
-      <section className="py-20 relative z-10">
+      {/* ━━ CITIES GRID ━━ */}
+      <section className="py-12 md:py-16 relative z-10">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="flex flex-col gap-32">
             {cities.map((city, index) => (
@@ -176,8 +176,8 @@ export default function LocationsClient() {
         </div>
       </section>
 
-      {/* ── MAP SECTION ── */}
-      <section className="py-20 relative overflow-hidden">
+      {/* ━━ MAP SECTION ━━ */}
+      <section className="py-12 md:py-16 relative overflow-hidden">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="bg-[#0a0a0a] border border-white/10 rounded-[3rem] p-12 lg:p-20 flex flex-col lg:flex-row items-center gap-12 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-neon/5 blur-[120px] rounded-full pointer-events-none" />
@@ -214,8 +214,8 @@ export default function LocationsClient() {
         </div>
       </section>
 
-      {/* ── EXPANDING SECTION ── */}
-      <section className="py-24 relative overflow-hidden">
+      {/* ━━ EXPANDING SECTION ━━ */}
+      <section className="py-12 md:py-16 relative overflow-hidden">
         <div className="container mx-auto px-6 max-w-4xl text-center relative z-10">
           <div className="bg-gradient-to-b from-white/[0.05] to-transparent border border-white/10 rounded-[3rem] p-12 md:p-20 relative overflow-hidden">
              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-1 bg-gradient-to-r from-transparent via-brand-neon to-transparent" />
