@@ -67,7 +67,7 @@ export default function Loader() {
           <motion.div 
             initial={{ width: 0 }}
             animate={{ width: "200px" }}
-            transition={{ duration: 0.5, ease: "easeInOut" }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
             className="h-[2px] bg-brand-neon mt-10 rounded-full shadow-[0_0_10px_rgba(247,54,168,0.8)]"
           ></motion.div>
         </motion.div>
