@@ -1,36 +1,61 @@
 "use client";
 
+import React from "react";
 import { motion } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Star, MapPin, Phone, CheckCircle2, Camera, Video, Sparkles, Layout } from "lucide-react";
-import Stats from "@/components/sections/Stats";
-import BrandLogos from "@/components/sections/BrandLogos";
-import Services from "@/components/sections/Services";
-import Gallery from "@/components/sections/Gallery";
-import Testimonials from "@/components/sections/Testimonials";
+import Image from "next/image";
+import { ArrowRight, MapPin, CheckCircle2, Star, Camera, Zap, Heart, Utensils, Moon, Music, Sparkles } from "lucide-react";
 import Contact from "@/components/sections/Contact";
+import Testimonials from "@/components/sections/Testimonials";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } },
-};
+const multanBooths = [
+  {
+    title: "Open Air Photo Booth",
+    desc: "Our most popular choice for Multan weddings and corporate events. Spacious, elegant, and completely customisable — delivering beautiful group photos and instant prints.",
+    img: "/booth-setup-2.jpg",
+    slug: "open-air-photo-booth-rental"
+  },
+  {
+    title: "360 Photo Booth",
+    desc: "The most exciting photo booth experience in Multan. Perfect for baraat nights, brand activations, and festive events. Slow-motion videos shared instantly.",
+    img: "/booth-setup-3.jpg",
+    slug: "360-photo-booth-rental"
+  },
+  {
+    title: "Vogue Magazine Box",
+    desc: "Make your Multan mehndi night or birthday bash unforgettable with our glamorous life-sized magazine covers — a unique experience for your guests.",
+    img: "/booth-setup-4.jpg",
+    slug: "vogue-magazine-photo-booth-rental"
+  },
+  {
+    title: "Digital Photo Booth",
+    desc: "Modern, sleek, and instantly shareable. Perfect for Multan corporate events, university functions, and house parties. GIFs and boomerangs at your fingertips.",
+    img: "/booth-setup-1.jpg",
+    slug: "digital-photo-booth-rental"
+  }
+];
+
+const faqs = [
+  { q: "Do you offer photo booth rental near me in Multan?", a: "Yes! We cover all areas of Multan, from Bosan Road and Gulgasht to Bahria Town and Cantt. Fill out our quote form with your venue location and we'll confirm availability immediately." },
+  { q: "How much does photo booth rental cost in Multan?", a: "Pricing depends on the booth type, event duration, and customisation. We offer flexible packages for every budget — contact us for a free, custom Multan quote." },
+  { q: "How early should I book a photo booth in Multan?", a: "We recommend 2–4 weeks in advance. For the peak wedding season in Multan, booking 4–6 weeks ahead is recommended to ensure availability." }
+];
 
 export default function MultanClient() {
   return (
-    <div className="bg-black text-white selection:bg-brand-neon/30">
+    <div className="bg-[#050505] min-h-screen text-white selection:bg-brand-neon/30 pt-16">
       
       {/* ━━ HERO SECTION ━━ */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
+      <section className="relative h-[85vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image 
-            src="/multan-hero.png" 
-            alt="Photo Booth Rental Multan" 
+            src="/multan.png" 
+            alt="Multan Skyline Photo Booth" 
             fill 
-            priority 
-            className="object-cover opacity-60 scale-105"
+            className="object-cover opacity-40 grayscale brightness-75"
+            priority
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-background" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-background"></div>
         </div>
 
         <motion.div 
@@ -39,48 +64,40 @@ export default function MultanClient() {
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           className="container mx-auto px-6 relative z-10 text-center"
         >
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}>
-            <span className="inline-block py-1 px-3 rounded-full bg-brand-neon/20 border border-brand-neon/40 text-brand-neon text-[10px] font-bold tracking-[0.3em] uppercase mb-6">
-              Now Serving the City of Saints
-            </span>
+          <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="flex items-center justify-center gap-3 mb-6">
+            <span className="w-10 h-px bg-brand-neon" />
+            <span className="text-brand-neon font-bold tracking-[0.3em] uppercase text-[10px]">Multan&apos;s #1 Photo Experience</span>
           </motion.div>
           
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1]"
+          <motion.h1 
+            initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.2 }}
+            className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-[1.1]"
           >
-            Photo Booth Rental in <br className="hidden md:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Multan</span>
+            Photo Booth Rental <br /> in <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Multan</span>
           </motion.h1>
           
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="text-base md:text-xl text-foreground/80 mb-10 max-w-3xl mx-auto font-light leading-relaxed"
+          <motion.p 
+            initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.4 }}
+            className="text-base md:text-lg text-foreground/80 mb-10 max-w-3xl mx-auto font-light leading-relaxed"
           >
-            Peek-A-Booth PK is proud to bring Pakistan&apos;s most premium photo booth rental services to Multan. From grand weddings to corporate galas.
+            From traditional weddings in Bosan Road and Gulgasht to festive corporate gatherings, we bring premium photo booth experiences to the City of Saints.
           </motion.p>
           
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.6 }}
             className="flex flex-col sm:flex-row justify-center gap-4"
           >
-            <Link href="/get-a-quote" className="w-full sm:w-auto">
+            <Link href="/get-a-quote?city=multan" className="w-full sm:w-auto">
               <button className="w-full bg-brand-neon text-white font-bold text-base px-8 py-3 md:px-10 md:py-4 rounded-full hover:bg-brand-glow transition-all shadow-[0_0_30px_rgba(247,54,168,0.4)] group flex items-center justify-center">
                 Book Your Multan Booth
                 <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
               </button>
             </Link>
-            <a href="tel:+923260760786" className="w-full sm:w-auto">
+            <Link href="#moments" className="w-full sm:w-auto">
               <button className="w-full bg-transparent border border-white/20 text-white font-bold text-base px-8 py-3 md:px-10 md:py-4 rounded-full hover:bg-white/10 transition-all flex items-center justify-center">
-                <Phone className="w-5 h-5 mr-2" /> +92 326 0760786
+                See the Experience
               </button>
-            </a>
+            </Link>
           </motion.div>
         </motion.div>
 
@@ -96,161 +113,249 @@ export default function MultanClient() {
         </motion.div>
       </section>
 
-      <Stats />
-      <BrandLogos />
-
-      {/* ── WHY MULTAN ── */}
-      <section className="py-24 bg-[#050505] relative overflow-hidden">
+      {/* ━━ SECTION 1: PHOTO BOOTH MOMENTS ACROSS MULTAN ━━ */}
+      <section id="moments" className="py-12 md:py-16 relative overflow-hidden">
         <div className="container mx-auto px-6 max-w-7xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp}>
-              <span className="text-brand-neon text-xs font-bold tracking-[0.3em] uppercase mb-4 block">PREMIUM SERVICE</span>
-              <h2 className="text-3xl md:text-5xl font-extrabold mb-8 tracking-tight leading-tight">
-                Peek-A-Booth PK in Multan - <br />
-                <span className="text-brand-neon">What We Offer</span>
-              </h2>
-              <div className="space-y-6 mb-10">
-                {[
-                  "Full range of premium photo booths available in Multan",
-                  "Serving all major areas: Cantt, Gulgasht, Bosan Road & more",
-                  "Professional team with studio-grade equipment",
-                  "Customised setups for Multani weddings & celebrations",
-                  "Competitive pricing with flexible packages"
-                ].map((item, i) => (
-                  <div key={i} className="flex items-start gap-4">
-                    <CheckCircle2 className="w-6 h-6 text-brand-neon shrink-0 mt-0.5" />
-                    <p className="text-white/70 text-lg leading-relaxed">{item}</p>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            {/* Visual Storytelling Grid */}
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              className="relative aspect-square lg:aspect-auto lg:h-[700px] rounded-[3rem] overflow-hidden group"
+            >
+              <Image 
+                src="/karachi-moments.png" 
+                alt="Multan Photo Booth Moments" 
+                fill 
+                className="object-cover transition-transform duration-1000 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+              <div className="absolute bottom-10 left-10 right-10">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="flex -space-x-3">
+                    {[1,2,3,4].map(i => (
+                      <div key={i} className="w-10 h-10 rounded-full border-2 border-brand-neon overflow-hidden">
+                        <Image src={`/booth-setup-${i}.jpg`} alt="User" width={40} height={40} className="object-cover" />
+                      </div>
+                    ))}
                   </div>
+                  <span className="text-sm font-bold text-white/80 tracking-widest uppercase">Loved by 500+ Multan Events</span>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Content Side */}
+            <div className="space-y-10">
+              <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+                <h2 className="text-3xl md:text-5xl font-black mb-6 leading-tight tracking-tight">
+                  Real Multan Events. <br/>
+                  <span className="text-brand-neon">Real Moments.</span> <br/>
+                  Captured Perfectly.
+                </h2>
+                <p className="text-white/50 text-base md:text-lg leading-relaxed mb-10">
+                  From traditional festive weddings to corporate gatherings, our photo booths turn every Multan event into an interactive experience your guests will never forget.
+                </p>
+              </motion.div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                {[
+                  { icon: <Zap className="text-brand-neon" />, title: "Instant Sharing", desc: "Guests get their 360 videos & photos instantly via WhatsApp & AirDrop." },
+                  { icon: <MapPin className="text-brand-neon" />, title: "City-Wide Setup", desc: "Seamless delivery and setup across Bosan Road, Gulgasht, Cantt & more." },
+                  { icon: <Heart className="text-brand-neon" />, title: "Custom Themes", desc: "Props and print designs tailored to your event&apos;s unique Multan vibe." },
+                  { icon: <Camera className="text-brand-neon" />, title: "Premium Gear", desc: "Studio-quality lighting and DSLR cameras for professional results." }
+                ].map((feature, i) => (
+                  <motion.div 
+                    key={i}
+                    initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
+                    className="space-y-3"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-brand-neon/10 flex items-center justify-center border border-brand-neon/20">
+                      {feature.icon}
+                    </div>
+                    <h3 className="font-bold text-lg">{feature.title}</h3>
+                    <p className="text-white/40 text-sm leading-relaxed">{feature.desc}</p>
+                  </motion.div>
                 ))}
               </div>
-              <Link href="/get-a-quote" className="inline-flex items-center gap-2 bg-brand-neon/10 border border-brand-neon/30 hover:bg-brand-neon/20 text-brand-neon px-8 py-4 rounded-full font-bold transition-all group">
-                Get a Multan Quote <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </motion.div>
-            
-            <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative aspect-square rounded-[3rem] overflow-hidden border border-white/10">
-              <Image src="/booth-setup-14.jpg" alt="Multan Wedding Photo Booth" fill className="object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-            </motion.div>
+
+              <div className="pt-6">
+                <Link href="/get-a-quote?city=multan" className="inline-flex items-center gap-4 bg-brand-neon text-white px-10 py-5 rounded-full font-black text-sm tracking-widest uppercase hover:scale-105 transition-all shadow-xl">
+                  Book Your Multan Photo Booth <ArrowRight className="w-5 h-5" />
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ── BOOTH OPTIONS ── */}
-      <section className="py-24 bg-black">
+      {/* ━━ SECTION 2: MULTAN IDENTITY GRID ━━ */}
+      <section className="py-12 md:py-16 relative overflow-hidden bg-white/[0.02] border-y border-white/5">
         <div className="container mx-auto px-6 max-w-7xl">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-6">Photo Booths Available in <span className="text-brand-neon">Multan</span></h2>
-            <p className="text-white/50 max-w-2xl mx-auto">We bring our complete collection of world-class photo booths to the City of Saints.</p>
+          <div className="text-center mb-12">
+            <motion.h2 
+              initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              className="text-3xl md:text-5xl font-black uppercase tracking-tight"
+            >
+              Multan Vibes, Built Into Every Event
+            </motion.h2>
+            <p className="text-white/40 mt-4 tracking-[0.2em] uppercase font-bold text-[10px] italic">Your event, your city, your vibe.</p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { 
-                title: "Open Air Photo Booth Multan", 
-                desc: "Our most popular setup. Perfect for Multan's large wedding gatherings and family celebrations. Custom backdrops and branded prints.",
-                icon: Camera,
-                link: "/open-air-photo-booth-rental"
-              },
-              { 
-                title: "360 Photo Booth Multan", 
-                desc: "Experience the excitement of the 360 booth in Multan! Stunning slow-motion videos perfect for baraats and corporate events.",
-                icon: Video,
-                link: "/360-photo-booth-rental"
-              },
-              { 
-                title: "Vogue Magazine Photo Booth Multan", 
-                desc: "Bring the glamour of a magazine cover to your Multan event. Life-sized, custom covers that every guest will love.",
-                icon: Sparkles,
-                link: "/vogue-magazine-photo-booth-rental"
-              },
-              { 
-                title: "Digital Photo Booth Multan", 
-                desc: "Perfect for modern Multan events - instant GIFs, boomerangs, and WhatsApp sharing. Great for university functions.",
-                icon: Layout,
-                link: "/digital-photo-booth-rental"
-              }
-            ].map((booth, i) => (
+              { label: "Sufi Heritage", img: "/booth-setup-13.jpg" },
+              { label: "Traditional Craft", img: "/booth-setup-14.jpg" },
+              { label: "Multan Heat", img: "/booth-setup-15.jpg" },
+              { label: "Festive Vibes", img: "/booth-setup-16.jpg" }
+            ].map((item, i) => (
               <motion.div 
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="group bg-[#0a0a0a] border border-white/5 hover:border-brand-neon/30 p-10 rounded-[2.5rem] transition-all"
+                initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
+                className="relative aspect-[3/4] rounded-3xl overflow-hidden group border border-white/10"
               >
-                <div className="w-14 h-14 rounded-2xl bg-brand-neon/10 border border-brand-neon/20 flex items-center justify-center mb-8 group-hover:bg-brand-neon/20 transition-all">
-                  <booth.icon className="w-6 h-6 text-brand-neon" />
+                <Image src={item.img} alt={item.label} fill className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 text-center">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-white/90 bg-black/40 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">{item.label}</span>
                 </div>
-                <h3 className="text-2xl font-bold mb-4">{booth.title}</h3>
-                <p className="text-white/60 leading-relaxed mb-8">{booth.desc}</p>
-                <Link href={booth.link} className="inline-flex items-center gap-2 text-white font-bold text-sm uppercase tracking-wider hover:text-brand-neon transition-colors">
-                  Learn More <ArrowRight className="w-4 h-4" />
-                </Link>
               </motion.div>
             ))}
           </div>
-          
-          <div className="mt-16 text-center">
-            <Link href="/get-a-quote" className="bg-brand-neon hover:bg-brand-glow text-white px-10 py-5 rounded-full font-bold transition-all shadow-[0_0_30px_rgba(247,54,168,0.4)] inline-flex items-center gap-2 group">
-              Explore Multan Photo Booths <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
+        </div>
+      </section>
+
+      {/* ━━ BOOTH OPTIONS ━━ */}
+      <section className="py-12 md:py-16">
+        <div className="container mx-auto px-6 max-w-7xl">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-5xl font-black mb-6 uppercase tracking-tight">Our Multan Booth Lineup</h2>
+            <p className="text-white/50 max-w-2xl mx-auto text-base md:text-lg">The most premium selection of photo experiences tailored for Multan events.</p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {multanBooths.map((booth, i) => (
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
+                className="group relative bg-[#0a0a0a] border border-white/10 rounded-3xl overflow-hidden hover:border-brand-neon/30 transition-all flex flex-col h-full"
+              >
+                <div className="relative h-48 overflow-hidden">
+                  <Image src={booth.img} alt={booth.title} fill className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent" />
+                </div>
+                <div className="p-6 flex-grow flex flex-col">
+                  <h3 className="text-lg font-bold mb-3">{booth.title}</h3>
+                  <p className="text-white/60 mb-6 leading-relaxed text-[13px] line-clamp-3">{booth.desc}</p>
+                  <div className="mt-auto">
+                    <Link href={`/${booth.slug}`} className="inline-flex items-center gap-2 text-brand-neon font-bold uppercase tracking-widest text-[10px] group/btn">
+                      Explore Experience <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                    </Link>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ── AREAS WE COVER ── */}
-      <section className="py-24 bg-[#050505] border-y border-white/5">
+      {/* ━━ SECTION 3: EMOTIONAL CONVERSION ━━ */}
+      <section className="py-12 md:py-16 relative overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <Image 
+            src="/karachi-moments.png" 
+            alt="Experience Background" 
+            fill 
+            className="object-cover opacity-20 blur-sm scale-110"
+          />
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-3xl" />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-brand-neon/5 to-transparent" />
+        </div>
+        
+        <div className="container mx-auto px-6 max-w-4xl relative z-10 text-center">
+          <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}>
+            <div className="w-16 h-16 rounded-2xl bg-brand-neon/20 flex items-center justify-center mx-auto mb-8 border border-brand-neon/30">
+              <Sparkles className="w-8 h-8 text-brand-neon" />
+            </div>
+            <h2 className="text-3xl md:text-5xl font-black mb-8 tracking-tight leading-tight">
+              More Than Photos — <br/> It&apos;s an <span className="text-brand-neon">Experience</span> Your Guests Remember
+            </h2>
+            <p className="text-white/60 text-base md:text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
+              Don&apos;t just throw a party. Create a moment that lives on in the phones and hearts of every guest. Secure your date now.
+            </p>
+            <Link href="/get-a-quote?city=multan" className="inline-flex items-center gap-4 bg-brand-neon text-white px-10 py-5 rounded-full font-black text-sm tracking-widest uppercase hover:scale-110 transition-all shadow-2xl">
+               Get Your Custom Quote <ArrowRight className="w-5 h-5" />
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ━━ AREAS COVERED ━━ */}
+      <section className="py-12 md:py-16 bg-[#080808] border-y border-white/5">
         <div className="container mx-auto px-6 max-w-7xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp}>
-              <h2 className="text-3xl md:text-5xl font-extrabold mb-8 tracking-tight">Areas We Cover in <span className="text-brand-neon">Multan</span></h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
+          <div className="flex flex-col lg:flex-row gap-20 items-center">
+            <div className="w-full lg:w-1/2">
+              <div className="relative aspect-square max-w-[500px] mx-auto bg-brand-neon/5 rounded-full flex items-center justify-center border border-white/5 p-12">
+                <div className="absolute inset-0 border border-brand-neon/10 rounded-full animate-pulse" />
+                <MapPin className="w-32 h-32 text-brand-neon opacity-20 absolute" />
+                <div className="relative z-10 text-center">
+                   <h3 className="text-7xl font-black text-brand-neon mb-2">100%</h3>
+                   <p className="text-white/40 font-bold uppercase tracking-widest text-sm">Multan Coverage</p>
+                </div>
+              </div>
+            </div>
+            <div className="w-full lg:w-1/2">
+              <h2 className="text-4xl font-black mb-8 leading-tight">Areas We Cover <br/> in Multan</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
-                  "Multan Cantt",
-                  "Gulgasht Colony",
-                  "Shah Rukn-e-Alam Colony",
-                  "New Multan & Model Town",
-                  "Bosan Road Area",
-                  "Chungi Amarsidhu Area"
-                ].map((area, i) => (
-                  <div key={i} className="flex items-center gap-3 p-4 bg-white/5 border border-white/10 rounded-2xl group hover:border-brand-neon/30 transition-all">
-                    <MapPin className="w-5 h-5 text-brand-neon" />
-                    <span className="font-bold text-sm">{area}</span>
+                  "Bosan Road", "Gulgasht Colony", "Multan Cantt", "Wapda Town",
+                  "Model Town", "Shah Rukn-e-Alam", "Suraj Miani", "New Multan"
+                ].map(area => (
+                  <div key={area} className="flex items-center gap-3 bg-white/5 p-4 rounded-2xl border border-white/5">
+                    <Zap className="w-4 h-4 text-brand-neon" />
+                    <span className="font-medium text-white/90">{area}</span>
                   </div>
                 ))}
               </div>
-              <Link href="/get-a-quote" className="bg-brand-neon hover:bg-brand-glow text-white px-10 py-5 rounded-full font-bold transition-all shadow-[0_0_30px_rgba(247,54,168,0.4)] inline-flex items-center gap-2 group">
-                Check Multan Availability <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </motion.div>
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.9 }} 
-              whileInView={{ opacity: 1, scale: 1 }} 
-              viewport={{ once: true }}
-              className="relative aspect-video rounded-[3rem] overflow-hidden border border-white/10"
-            >
-              <Image src="/multan-hero.png" alt="Multan Service Map" fill className="object-cover" />
-              <div className="absolute inset-0 bg-brand-neon/20 mix-blend-overlay" />
-            </motion.div>
+              <p className="mt-10 text-white/50 text-lg italic">
+                Don&apos;t see your area? Contact us — we cover every corner of Multan!
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      <Services />
-      <Gallery />
-      <Testimonials />
+      {/* ━━ TESTIMONIALS (HOME STYLE) ━━ */}
+      <section className="py-12 md:py-16">
+        <Testimonials />
+      </section>
 
-      {/* ── FOOTER SEO ── */}
-      <section className="py-16 bg-black border-t border-white/5">
-        <div className="container mx-auto px-6 max-w-4xl text-center">
-          <p className="text-white/40 text-xs leading-relaxed">
-            Peek-A-Booth PK is proud to offer premium photo booth rental services in Multan. Our open air, 360, Vogue magazine, and digital photo booths are now available for weddings, birthdays, corporate events, and parties across Multan. Book your Multan photo booth rental today and give your guests the most memorable event experience in the City of Saints!
-          </p>
+      {/* ━━ FAQ SECTION ━━ */}
+      <section className="py-12 md:py-16 bg-white/[0.02]">
+        <div className="container mx-auto px-6 max-w-4xl">
+          <h2 className="text-3xl md:text-5xl font-black mb-12 text-center uppercase tracking-tight">Multan FAQ</h2>
+          <div className="space-y-6">
+            {faqs.map((faq, i) => (
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
+                className="bg-[#0a0a0a] border border-white/10 p-8 rounded-[2rem] hover:border-brand-neon/30 transition-all"
+              >
+                <h3 className="text-lg font-bold mb-3 flex items-center gap-3 text-brand-neon">
+                   <div className="w-7 h-7 rounded-full bg-brand-neon text-white flex items-center justify-center text-[10px]">?</div>
+                   {faq.q}
+                 </h3>
+                <p className="text-white/60 leading-relaxed pl-10 text-sm">{faq.a}</p>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 
-      <Contact />
+      {/* ━━ CONTACT FORM (HOME STYLE) ━━ */}
+      <section className="py-12 md:py-16">
+        <Contact />
+      </section>
+
     </div>
   );
 }
