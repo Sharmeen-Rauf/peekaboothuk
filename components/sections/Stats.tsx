@@ -14,9 +14,14 @@ function Counter({ from, to, duration = 2 }: { from: number; to: number; duratio
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-50px" });
   const [count, setCount] = useState(from);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    if (!inView) return;
+    setIsMobile(window.innerWidth < 768);
+    if (!inView || window.innerWidth < 768) {
+      if (window.innerWidth < 768) setCount(to);
+      return;
+    }
 
     let startTimestamp: number;
     const step = (timestamp: number) => {

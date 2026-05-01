@@ -10,10 +10,18 @@ import Loader from "@/components/ui/Loader";
 export default function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [showWidgets, setShowWidgets] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    
     const timer = setTimeout(() => setShowWidgets(true), 2000);
-    return () => clearTimeout(timer);
+    return () => {
+      window.removeEventListener("resize", checkMobile);
+      clearTimeout(timer);
+    };
   }, []);
 
   if (pathname.startsWith("/admin") || pathname.startsWith("/portal")) {
@@ -22,7 +30,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      {pathname === "/" && <Loader />}
+      {pathname === "/" && !isMobile && <Loader />}
       <Navbar />
       <main className="flex-grow flex flex-col relative z-10">{children}</main>
       {showWidgets && <FloatingWidgets />}

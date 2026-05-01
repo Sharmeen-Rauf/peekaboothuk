@@ -28,7 +28,11 @@ export default function BrandLogos() {
         <motion.div 
           className="flex items-center gap-16 md:gap-24 px-12"
           animate={{ x: ["0%", "-50%"] }}
-          transition={{ duration: 60, ease: "linear", repeat: Infinity }}
+          transition={{ 
+            duration: typeof window !== 'undefined' && window.innerWidth < 768 ? 80 : 60, 
+            ease: "linear", 
+            repeat: Infinity 
+          }}
         >
           {/* Double array to ensure seamless looping */}
           {[...brandLogos, ...brandLogos].map((src, i) => (

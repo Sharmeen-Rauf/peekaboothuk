@@ -6,8 +6,19 @@ import { ArrowRight } from "lucide-react";
 import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useState, useEffect } from "react";
+
 export default function Hero() {
   const ref = useRef(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
@@ -17,7 +28,7 @@ export default function Hero() {
   const opacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
 
   return (
-    <section ref={ref} className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
+    <section ref={ref} className="relative h-[90vh] md:h-screen flex items-center justify-center overflow-hidden pt-20">
       {/* Animated Background */}
       <div className="absolute inset-0 z-0">
         {/* Background Image */}
@@ -35,8 +46,13 @@ export default function Hero() {
           <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-background"></div>
         </div>
 
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-neon/20 rounded-full blur-[120px] mix-blend-screen animate-pulse-slow"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-[30rem] h-[30rem] bg-blue-500/20 rounded-full blur-[150px] mix-blend-screen animate-pulse-slow" style={{ animationDelay: "2s" }}></div>
+        {/* Pulse effects disabled on mobile */}
+        {!isMobile && (
+          <>
+            <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-neon/20 rounded-full blur-[120px] mix-blend-screen animate-pulse-slow"></div>
+            <div className="absolute bottom-1/4 right-1/4 w-[30rem] h-[30rem] bg-blue-500/20 rounded-full blur-[150px] mix-blend-screen animate-pulse-slow" style={{ animationDelay: "2s" }}></div>
+          </>
+        )}
         
         {/* Anti-gravity floating elements - Disabled on mobile for performance */}
         <div className="hidden md:block">
@@ -66,15 +82,13 @@ export default function Hero() {
       </div>
 
       <motion.div 
-        style={{ y, opacity }}
+        style={!isMobile ? { y, opacity } : {}}
         className="container mx-auto px-6 relative z-10 text-center"
       >
-
-        
         <motion.h1
-          initial={{ opacity: 0, y: 30 }}
+          initial={isMobile ? { opacity: 0 } : { opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
           className="text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1]"
         >
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">
@@ -85,18 +99,18 @@ export default function Hero() {
         </motion.h1>
         
         <motion.p
-          initial={{ opacity: 0, y: 30 }}
+          initial={isMobile ? { opacity: 0 } : { opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
           className="text-base md:text-xl text-foreground/80 mb-10 max-w-3xl mx-auto font-light leading-relaxed"
         >
           Turn Your Event Into an Unforgettable Experience — From Shaadi Nights to Corporate Galas, We Deliver the Perfect Photo Booth for Every Occasion.
         </motion.p>
         
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={isMobile ? { opacity: 0 } : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
           className="flex flex-col sm:flex-row justify-center gap-4"
         >
           <Link href="/get-a-quote" className="w-full sm:w-auto">
@@ -112,8 +126,6 @@ export default function Hero() {
           </Link>
         </motion.div>
       </motion.div>
-      
-
     </section>
   );
 }
