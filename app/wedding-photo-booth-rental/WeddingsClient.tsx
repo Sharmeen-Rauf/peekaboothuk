@@ -49,6 +49,14 @@ const boothOptions = [
     image: "/booth-setup-3.jpg",
     icon: MonitorSmartphone,
     link: "/digital-photo-booth-rental"
+  },
+  {
+    title: "MIRROR PHOTO BOOTH",
+    desc: "An interactive, full-length touch mirror that captures stunning wedding portraits.",
+    features: ["Interactive touch screen", "Full-length mirror shots", "Instant high-quality prints", "Animations & emojis"],
+    image: "/booth-setup-1.jpg",
+    icon: Sparkles,
+    link: "/vogue-magazine-photo-booth-rental"
   }
 ];
 
@@ -178,7 +186,7 @@ export default function WeddingsClient() {
       </section>
 
       {/* ΓöÇΓöÇ CREATE MEMORIES ΓöÇΓöÇ */}
-      <section className="py-16 md:py-24 bg-[#050505] relative overflow-hidden border-t border-white/5">
+      <section className="py-12 md:py-16 bg-[#050505] relative overflow-hidden border-t border-white/5">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-neon/10 blur-[150px] rounded-full pointer-events-none" />
         
         <div className="container mx-auto px-6 max-w-7xl relative z-10">
@@ -208,7 +216,7 @@ export default function WeddingsClient() {
       </section>
 
       {/* ΓöÇΓöÇ HOLLYWOOD MOMENT & CUSTOMIZE ΓöÇΓöÇ */}
-      <section className="py-16 md:py-24 bg-black relative overflow-hidden border-t border-white/5">
+      <section className="py-12 md:py-16 bg-black relative overflow-hidden border-t border-white/5">
         <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brand-neon/5 blur-[150px] rounded-full pointer-events-none" />
 
         <div className="container mx-auto px-6 max-w-7xl relative z-10 space-y-24">
@@ -253,7 +261,7 @@ export default function WeddingsClient() {
       </section>
 
       {/* ΓöÇΓöÇ GLAM BOOTH HIGHLIGHT ΓöÇΓöÇ */}
-      <section className="py-16 md:py-24 bg-[#050505] relative overflow-hidden border-t border-white/5">
+      <section className="py-12 md:py-16 bg-[#050505] relative overflow-hidden border-t border-white/5">
         <div className="absolute inset-0 z-0">
           <Image src="/booth-setup-2.jpg" alt="Glam Booth" fill sizes="100vw" className="object-cover opacity-10 blur-sm" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#050505] via-[#050505]/90 to-[#050505]" />
@@ -276,7 +284,7 @@ export default function WeddingsClient() {
       </section>
 
       {/* ΓöÇΓöÇ BOOTH OPTIONS ΓöÇΓöÇ */}
-      <section className="py-16 md:py-24 bg-black border-t border-white/5">
+      <section className="py-12 md:py-16 bg-black border-t border-white/5">
         <div className="container mx-auto px-6 max-w-7xl">
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-16">
             <motion.p variants={fadeUp} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Our Services</motion.p>
@@ -286,7 +294,7 @@ export default function WeddingsClient() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
             {boothOptions.map((booth, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: i * 0.1 }} className="group rounded-[2rem] bg-[#0a0a0a] border border-white/10 hover:border-brand-neon/40 transition-all overflow-hidden flex flex-col shadow-[0_0_0_rgba(247,54,168,0)] hover:shadow-[0_0_30px_rgba(247,54,168,0.15)] h-full">
-                <div className="relative h-64 w-full overflow-hidden">
+                <div className="relative h-52 w-full overflow-hidden">
                   <Image src={booth.image} alt={booth.title} fill className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] to-transparent opacity-90" />
                   <div className="absolute bottom-6 left-6 w-14 h-14 rounded-2xl bg-brand-neon/20 border border-brand-neon/50 flex items-center justify-center backdrop-blur-md">
@@ -315,7 +323,7 @@ export default function WeddingsClient() {
       </section>
 
       {/* ΓöÇΓöÇ HIGHLIGHTS GALLERY ΓöÇΓöÇ */}
-      <section className="py-16 md:py-24 bg-[#050505] border-t border-white/5 overflow-hidden">
+      <section className="py-12 md:py-16 bg-[#050505] border-t border-white/5 overflow-hidden">
         <div className="container mx-auto px-6 max-w-7xl">
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-16">
             <motion.p variants={fadeUp} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Portfolio</motion.p>
@@ -345,7 +353,7 @@ export default function WeddingsClient() {
       <Testimonials testimonialsData={customTestimonials} />
 
       {/* ΓöÇΓöÇ EXPLORE WEDDINGS ΓöÇΓöÇ */}
-      <section className="py-16 md:py-24 bg-[#050505] border-t border-white/5 relative overflow-hidden">
+      <section className="py-12 md:py-16 bg-[#050505] border-t border-white/5 relative overflow-hidden">
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-brand-neon/10 blur-[120px] rounded-full pointer-events-none" />
 
         <div className="container mx-auto px-6 max-w-6xl relative z-10">
@@ -356,15 +364,16 @@ export default function WeddingsClient() {
           
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { city: "Karachi", label: "Available for all events", icon: "🏙️", href: "/photo-booth-rental-karachi" },
-              { city: "Lahore", label: "Pakistan's party capital", icon: "✨", href: "/lahore-photo-booth-rental" },
-              { city: "Islamabad", label: "Corporate & private events", icon: "🏢", href: "/islamabad-photo-booth-rental" },
-              { city: "Multan", label: "Now available!", icon: "🎉", href: "/photo-booth-rental-multan" }
+              { city: "Karachi", label: "Available for all events", img: "/karachi_cityscape_photo_booth_1777593495920.png", href: "/photo-booth-rental-karachi" },
+              { city: "Lahore", label: "Pakistan's party capital", img: "/lahore_cityscape_photo_booth_1777593523477.png", href: "/lahore-photo-booth-rental" },
+              { city: "Islamabad", label: "Corporate & private events", img: "/islamabad_cityscape_photo_booth_1777593552039.png", href: "/islamabad-photo-booth-rental" },
+              { city: "Multan", label: "Now available!", img: "/multan_cityscape_photo_booth_1777593576583.png", href: "/photo-booth-rental-multan" }
             ].map((study, i) => (
               <Link key={i} href={study.href} className="group relative border border-white/10 hover:border-brand-neon/40 rounded-[2rem] overflow-hidden flex flex-col items-center justify-center text-center h-48 transition-all shadow-[0_0_0_rgba(247,54,168,0)] hover:shadow-[0_0_30px_rgba(247,54,168,0.15)] cursor-pointer bg-[#0a0a0a]">
-                <h3 className="text-xl md:text-2xl font-extrabold text-white mb-2 relative z-20 group-hover:scale-105 group-hover:text-brand-neon transition-all duration-300">{study.city}</h3>
-                <p className="text-brand-neon text-[10px] md:text-xs font-bold tracking-widest uppercase relative z-20 bg-black/50 px-3 py-1 rounded-full border border-brand-neon/30 backdrop-blur-md">{study.label}</p>
-                <div className="absolute top-4 right-4 text-2xl z-20 opacity-40 group-hover:opacity-100 transition-opacity">{study.icon}</div>
+                <Image src={study.img} alt={study.city} fill className="object-cover opacity-20 group-hover:opacity-40 transition-opacity" />
+                <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors" />
+                <h3 className="relative z-20 text-xl md:text-2xl font-extrabold text-white mb-2 group-hover:scale-105 group-hover:text-brand-neon transition-all duration-300">{study.city}</h3>
+                <p className="relative z-20 text-brand-neon text-[10px] md:text-xs font-bold tracking-widest uppercase bg-black/50 px-3 py-1 rounded-full border border-brand-neon/30 backdrop-blur-md">{study.label}</p>
               </Link>
             ))}
           </div>
@@ -372,7 +381,7 @@ export default function WeddingsClient() {
       </section>
 
       {/* ΓöÇΓöÇ FAQ ΓöÇΓöÇ */}
-      <section className="py-16 md:py-24 bg-black border-t border-white/5">
+      <section className="py-12 md:py-16 bg-black border-t border-white/5">
         <div className="container mx-auto px-6 max-w-4xl">
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-16">
             <motion.p variants={fadeUp} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Support</motion.p>
