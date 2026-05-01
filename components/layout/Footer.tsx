@@ -53,8 +53,8 @@ export default function Footer() {
               <Link href="/contact-us" className="inline-block mt-6 text-sm font-semibold text-foreground hover:text-brand-neon underline underline-offset-4 decoration-white/30 hover:decoration-brand-neon transition-colors">
                 Contact us
               </Link>
-              <Link href="/portal/dashboard" className="block mt-4 text-[11px] font-bold text-brand-neon/60 hover:text-brand-neon uppercase tracking-widest transition-colors">
-                Γ£¿ The VIP Vault
+              <Link href="/portal/dashboard" className="flex items-center gap-2 mt-4 text-[11px] font-bold text-brand-neon hover:text-brand-glow uppercase tracking-widest transition-colors">
+                <Sparkles className="w-3 h-3" /> The VIP Vault
               </Link>
             </div>
           </div>
