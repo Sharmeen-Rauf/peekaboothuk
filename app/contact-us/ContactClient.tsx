@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { Phone, Mail, MapPin, Instagram, Facebook, Send, MessageCircle, ArrowRight } from "lucide-react";
 import Contact from "@/components/sections/Contact";
 import Link from "next/link";
