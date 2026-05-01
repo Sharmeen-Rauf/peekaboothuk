@@ -46,42 +46,42 @@ export default function KarachiClient() {
     <div className="bg-[#050505] min-h-screen text-white selection:bg-brand-neon/30 pt-24">
       
       {/* ━━ HERO SECTION ━━ */}
-      <section className="relative min-h-[90vh] flex items-center overflow-hidden py-24">
+      <section className="relative min-h-[70vh] flex items-center overflow-hidden py-20">
         <div className="absolute inset-0 z-0">
           <Image 
             src="/karachi_cityscape_photo_booth_1777593495920.png" 
             alt="Karachi Skyline Photo Booth" 
             fill 
-            className="object-cover opacity-30 grayscale brightness-50"
+            className="object-cover opacity-40 grayscale brightness-75"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent" />
         </div>
 
         <div className="container mx-auto px-6 max-w-7xl relative z-10">
-          <div className="max-w-4xl">
-            <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="flex items-center gap-3 mb-6">
-              <span className="w-12 h-px bg-brand-neon" />
-              <span className="text-brand-neon font-bold tracking-[0.3em] uppercase text-xs">Karachi&apos;s #1 Photo Experience</span>
+          <div className="max-w-3xl">
+            <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="flex items-center gap-3 mb-4">
+              <span className="w-10 h-px bg-brand-neon" />
+              <span className="text-brand-neon font-bold tracking-[0.3em] uppercase text-[10px]">Karachi&apos;s #1 Photo Experience</span>
             </motion.div>
             <motion.h1 
               initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}
-              className="text-5xl md:text-8xl font-black tracking-tight mb-8 leading-[0.95]"
+              className="text-4xl md:text-6xl font-black tracking-tight mb-6 leading-tight"
             >
-              Photo Booth Rental in <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Karachi</span>
+              Photo Booth Rental <br /> in <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Karachi</span>
             </motion.h1>
             <motion.p 
               initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-white/70 text-lg md:text-xl font-light leading-relaxed mb-12 max-w-2xl"
+              className="text-white/70 text-base md:text-lg font-light leading-relaxed mb-10 max-w-xl"
             >
               From grand baraats in DHA to high-profile corporate launches in the business district, we bring premium photo booth experiences to every corner of Karachi.
             </motion.p>
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3 }} className="flex flex-wrap gap-5">
-              <Link href="/get-a-quote?city=karachi" className="px-10 py-5 bg-brand-neon text-white rounded-full font-bold text-sm tracking-widest uppercase hover:scale-105 transition-all shadow-[0_10px_40px_rgba(247,54,168,0.4)]">
-                Book Your Karachi Booth
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3 }} className="flex flex-wrap gap-4">
+              <Link href="/get-a-quote?city=karachi" className="px-8 py-4 bg-brand-neon text-white rounded-full font-bold text-xs tracking-widest uppercase hover:scale-105 transition-all shadow-[0_10px_40px_rgba(247,54,168,0.4)]">
+                Book Karachi Booth
               </Link>
-              <Link href="#moments" className="px-10 py-5 border border-white/20 hover:border-brand-neon/50 text-white rounded-full font-bold text-sm tracking-widest uppercase transition-all backdrop-blur-sm">
-                See the Experience
+              <Link href="#moments" className="px-8 py-4 border border-white/20 hover:border-brand-neon/50 text-white rounded-full font-bold text-xs tracking-widest uppercase transition-all backdrop-blur-sm">
+                Experience More
               </Link>
             </motion.div>
           </div>
