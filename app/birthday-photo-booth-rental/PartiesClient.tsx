@@ -135,11 +135,7 @@ export default function PartiesClient() {
           </motion.div>
         </div>
 
-        {/* Scroll indicator */}
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2, duration: 1 }} className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20">
-          <span className="text-[10px] tracking-[0.4em] text-white/30 uppercase">Scroll</span>
-          <motion.div className="w-px h-10 bg-gradient-to-b from-brand-neon/60 to-transparent" animate={{ scaleY: [0, 1, 0] }} transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }} />
-        </motion.div>
+
       </section>
 
       {/* ── SNAP. PRINT. SHARE. ── */}

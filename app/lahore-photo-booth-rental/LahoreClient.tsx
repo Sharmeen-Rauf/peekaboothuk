@@ -41,6 +41,27 @@ const faqsData = [
   { q: "How early should I book a photo booth in Lahore?", a: "We recommend 2–4 weeks in advance, and 4–6 weeks for weddings. Lahore's event calendar fills up fast — especially during wedding season!" }
 ];
 
+const lahoreTestimonials = [
+  {
+    id: 1,
+    name: "Alina & Hamza",
+    avatar: "/booth-setup-4.jpg",
+    text: "Every couple in Lahore needs Peek-A-Booth PK's 360 booth at their baraat. The slow-mo videos were the highlight of our night. Guests are still talking about it!",
+  },
+  {
+    id: 2,
+    name: "Ahmad R.",
+    avatar: "/booth-setup-5.jpg",
+    text: "The branded open air photo booth at our Lahore product launch was incredibly professional. Peek-A-Booth PK's team was outstanding. Highly recommend!",
+  },
+  {
+    id: 3,
+    name: "Zainab S.",
+    avatar: "/booth-setup-6.jpg",
+    text: "Best photo booth service in Lahore. The props were high quality and the attendant was very helpful during the whole event in Gulberg.",
+  }
+];
+
 export default function LahoreClient() {
   return (
     <div className="bg-[#050505] min-h-screen text-white selection:bg-brand-neon/30 pt-16">
@@ -101,16 +122,7 @@ export default function LahoreClient() {
           </motion.div>
         </motion.div>
 
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 3.0, duration: 1.5 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-        >
-          <span className="text-xs uppercase tracking-widest text-foreground/40">Scroll</span>
-          <div className="w-[1px] h-12 bg-gradient-to-b from-foreground/40 to-transparent"></div>
-        </motion.div>
+
       </section>
 
       {/* ━━ WHY CHOOSE US ━━ */}
@@ -298,7 +310,9 @@ export default function LahoreClient() {
       </section>
 
       {/* ━━ TESTIMONIALS ━━ */}
-      <Testimonials />
+      <section className="py-12 md:py-16">
+        <Testimonials testimonialsData={lahoreTestimonials} />
+      </section>
 
       {/* ━━ FAQ SECTION ━━ */}
       <section className="py-12 md:py-16 bg-white/[0.02]">

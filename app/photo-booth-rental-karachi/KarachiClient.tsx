@@ -41,6 +41,27 @@ const faqsData = [
   { q: "How early should I book a photo booth in Karachi?", a: "We recommend 2–4 weeks in advance, and 4–6 weeks for weddings. Karachi's event calendar fills up fast — especially during wedding season!" }
 ];
 
+const karachiTestimonials = [
+  {
+    id: 1,
+    name: "Sarah K.",
+    avatar: "/booth-setup-1.jpg",
+    text: "The 360 booth was the highlight of our wedding at DHA Golf Club! Everyone loved the instant videos. Highly recommended!",
+  },
+  {
+    id: 2,
+    name: "Faisal M.",
+    avatar: "/booth-setup-2.jpg",
+    text: "Peek-A-Booth PK delivered an amazing experience for our corporate launch at Pearl Continental. Very professional team.",
+  },
+  {
+    id: 3,
+    name: "Ayesha R.",
+    avatar: "/booth-setup-3.jpg",
+    text: "Loved the Vogue magazine booth for my birthday at Clifton. It was so unique and the pictures came out amazing!",
+  }
+];
+
 export default function KarachiClient() {
   return (
     <div className="bg-[#050505] min-h-screen text-white selection:bg-brand-neon/30 pt-16">
@@ -101,16 +122,7 @@ export default function KarachiClient() {
           </motion.div>
         </motion.div>
 
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 3.0, duration: 1.5 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-        >
-          <span className="text-xs uppercase tracking-widest text-foreground/40">Scroll</span>
-          <div className="w-[1px] h-12 bg-gradient-to-b from-foreground/40 to-transparent"></div>
-        </motion.div>
+
       </section>
 
       {/* ━━ WHY CHOOSE US ━━ */}
@@ -298,7 +310,9 @@ export default function KarachiClient() {
       </section>
 
       {/* ━━ TESTIMONIALS ━━ */}
-      <Testimonials />
+      <section className="py-12 md:py-16">
+        <Testimonials testimonialsData={karachiTestimonials} />
+      </section>
 
       {/* ━━ FAQ SECTION ━━ */}
       <section className="py-12 md:py-16 bg-white/[0.02]">
