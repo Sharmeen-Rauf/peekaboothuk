@@ -12,7 +12,7 @@ const cities = [
     slug: "karachi",
     tagline: "Pakistan's Largest City",
     desc: "Peek-A-Booth PK serves Karachi's diverse event scene — from grand wedding receptions in Defence and Clifton to corporate events and private parties across the city. Karachi is our flagship market, and we deliver our best photo booth experiences here.",
-    image: "/karachi_cityscape_photo_booth_1777593495920.png",
+    image: "/karachi.png",
     areas: "DHA, Clifton, KDA, Gulshan, North Nazimabad & more."
   },
   {
@@ -20,7 +20,7 @@ const cities = [
     slug: "lahore",
     tagline: "The City of Culture",
     desc: "Lahore is famous for its grand celebrations, lively weddings, and vibrant events — and Peek-A-Booth PK is the city's go-to photo booth company. From Model Town and Gulberg to DHA and Bahria Town, we cover all areas of Lahore.",
-    image: "/lahore_cityscape_photo_booth_1777593523477.png",
+    image: "/lahore.png",
     areas: "DHA, Gulberg, Model Town, Bahria Town, Johar Town & more."
   },
   {
@@ -28,7 +28,7 @@ const cities = [
     slug: "islamabad",
     tagline: "The Capital City",
     desc: "For corporate events, government functions, private parties, and weddings in Pakistan's capital — Peek-A-Booth PK delivers the premium photo booth experience Islamabad's discerning clients expect. We serve all sectors and surrounding areas.",
-    image: "/islamabad_cityscape_photo_booth_1777593552039.png",
+    image: "/isamabad.png",
     areas: "E, F, G, H Sectors, Bahria Town, DHA Islamabad & more."
   },
   {
@@ -36,7 +36,7 @@ const cities = [
     slug: "multan",
     tagline: "The City of Saints",
     desc: "Peek-A-Booth PK is proud to bring premium photo booth rentals to Multan. Whether it's a traditional wedding, a family celebration, or a corporate event in the City of Saints — we're here to make it unforgettable.",
-    image: "/multan_cityscape_photo_booth_1777593576583.png",
+    image: "/multan.png",
     areas: "Bosan Road, Gulgasht, DHA Multan, Cantt & more."
   }
 ];
@@ -47,7 +47,7 @@ export default function LocationsClient() {
       {/* ━━ HERO SECTION ━━ */}
       <section className="relative h-[85vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <Image src="/booth-setup-1.jpg" alt="Photo Booth Rental Network Pakistan" fill priority className="object-cover opacity-30" />
+          <Image src="/location-hero.png" alt="Photo Booth Rental Network Pakistan" fill priority className="object-cover opacity-30" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-background" />
         </div>
 
