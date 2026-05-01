@@ -49,6 +49,30 @@ const boothOptions = [
     image: "/booth-setup-19.jpg",
     icon: MonitorSmartphone,
     link: "/digital-photo-booth-rental"
+  },
+  {
+    title: "MIRROR PHOTO BOOTH",
+    desc: "Interactive full-length touch mirror that adds a touch of magic to any party.",
+    features: ["Full-length mirror shots", "Interactive touch screen", "Instant high-quality prints", "Animations & Emojis"],
+    image: "/booth-setup-1.jpg",
+    icon: Sparkles,
+    link: "/vogue-magazine-photo-booth-rental"
+  },
+  {
+    title: "GLAM PHOTO BOOTH",
+    desc: "Kardashian-style skin smoothing filter for flawless party portraits.",
+    features: ["Beauty filter effect", "B&W or Color options", "Elegant & minimal setup", "High-end portrait quality"],
+    image: "/booth-setup-2.jpg",
+    icon: Star,
+    link: "/open-air-photo-booth-rental"
+  },
+  {
+    title: "AI STUDIO BOOTH",
+    desc: "AI-powered backgrounds and transformations for a futuristic party experience.",
+    features: ["AI background removal", "Custom AI themes", "Instant digital delivery", "Cutting-edge technology"],
+    image: "/booth-setup-4.jpg",
+    icon: Sparkles,
+    link: "/ai-studio"
   }
 ];
 
@@ -165,8 +189,8 @@ export default function PartyClient() {
         </motion.div>
       </section>
 
-      {/* ΓöÇΓöÇ SNAP. PRINT. SHARE. ΓöÇΓöÇ */}
-      <section className="py-16 md:py-20 bg-[#050505] relative overflow-hidden border-t border-white/5">
+      {/* ━━ SNAP. PRINT. SHARE. ━━ */}
+      <section className="py-12 md:py-16 bg-[#050505] relative overflow-hidden border-t border-white/5">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-neon/10 blur-[150px] rounded-full pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-purple-900/10 blur-[150px] rounded-full pointer-events-none" />
         
@@ -212,8 +236,8 @@ export default function PartyClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ WHY CHOOSE US ΓöÇΓöÇ */}
-      <section className="py-16 md:py-20 bg-black border-t border-white/5 relative overflow-hidden">
+      {/* ━━ WHY CHOOSE US ━━ */}
+      <section className="py-12 md:py-16 bg-black border-t border-white/5 relative overflow-hidden">
         <div className="container mx-auto px-6 max-w-6xl relative z-10">
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-16">
             <motion.p variants={fadeUp} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Our Guarantee</motion.p>
@@ -234,8 +258,8 @@ export default function PartyClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ BOOTH OPTIONS ΓöÇΓöÇ */}
-      <section className="py-16 md:py-20 bg-[#050505] border-t border-white/5">
+      {/* ━━ BOOTH OPTIONS ━━ */}
+      <section className="py-12 md:py-16 bg-[#050505] border-t border-white/5">
         <div className="container mx-auto px-6 max-w-7xl">
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-16">
             <motion.p variants={fadeUp} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Our Services</motion.p>
@@ -273,8 +297,8 @@ export default function PartyClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ HIGHLIGHTS GALLERY ΓöÇΓöÇ */}
-      <section className="py-16 md:py-20 bg-black border-t border-white/5 overflow-hidden">
+      {/* ━━ HIGHLIGHTS GALLERY ━━ */}
+      <section className="py-12 md:py-16 bg-black border-t border-white/5 overflow-hidden">
         <div className="container mx-auto px-6 max-w-7xl">
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-16">
             <motion.p variants={fadeUp} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Portfolio</motion.p>
@@ -301,11 +325,11 @@ export default function PartyClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ TESTIMONIALS ΓöÇΓöÇ */}
+      {/* ━━ TESTIMONIALS ━━ */}
       <Testimonials testimonialsData={customTestimonials} />
 
-      {/* ΓöÇΓöÇ EXPLORE EVENTS ΓöÇΓöÇ */}
-      <section className="py-16 md:py-20 bg-[#050505] border-t border-white/5 relative overflow-hidden">
+      {/* ━━ EXPLORE EVENTS ━━ */}
+      <section className="py-12 md:py-16 bg-[#050505] border-t border-white/5 relative overflow-hidden">
         {/* Decorative background glow */}
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-brand-neon/10 blur-[120px] rounded-full pointer-events-none" />
 
@@ -317,23 +341,24 @@ export default function PartyClient() {
           
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { city: "Karachi", label: "Available for all events", icon: "🏙️", href: "/karachi-photo-booth-rental" },
-              { city: "Lahore", label: "Pakistan's party capital", icon: "✨", href: "/lahore-photo-booth-rental" },
-              { city: "Islamabad", label: "Corporate & private events", icon: "🏢", href: "/islamabad-photo-booth-rental" },
-              { city: "Multan", label: "Now available!", icon: "🎉", href: "/photo-booth-rental-multan" }
+              { city: "Karachi", label: "Available for all events", img: "/karachi_cityscape_photo_booth_1777593495920.png", href: "/karachi-photo-booth-rental" },
+              { city: "Lahore", label: "Pakistan's party capital", img: "/lahore_cityscape_photo_booth_1777593523477.png", href: "/lahore-photo-booth-rental" },
+              { city: "Islamabad", label: "Corporate & private events", img: "/islamabad_cityscape_photo_booth_1777593552039.png", href: "/islamabad-photo-booth-rental" },
+              { city: "Multan", label: "Now available!", img: "/multan_cityscape_photo_booth_1777593576583.png", href: "/photo-booth-rental-multan" }
             ].map((study, i) => (
               <Link key={i} href={study.href} className="group relative border border-white/10 hover:border-brand-neon/40 rounded-[2rem] overflow-hidden flex flex-col items-center justify-center text-center h-48 transition-all shadow-[0_0_0_rgba(247,54,168,0)] hover:shadow-[0_0_30px_rgba(247,54,168,0.15)] cursor-pointer bg-[#0a0a0a]">
-                <h3 className="text-xl md:text-2xl font-extrabold text-white mb-2 relative z-20 group-hover:scale-105 group-hover:text-brand-neon transition-all duration-300">{study.city}</h3>
-                <p className="text-brand-neon text-[10px] md:text-xs font-bold tracking-widest uppercase relative z-20 bg-black/50 px-3 py-1 rounded-full border border-brand-neon/30 backdrop-blur-md">{study.label}</p>
-                <div className="absolute top-4 right-4 text-2xl z-20 opacity-40 group-hover:opacity-100 transition-opacity">{study.icon}</div>
+                <Image src={study.img} alt={study.city} fill className="object-cover opacity-20 group-hover:opacity-40 transition-opacity" />
+                <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors" />
+                <h3 className="relative z-20 text-xl md:text-2xl font-extrabold text-white mb-2 group-hover:scale-105 group-hover:text-brand-neon transition-all duration-300">{study.city}</h3>
+                <p className="relative z-20 text-brand-neon text-[10px] md:text-xs font-bold tracking-widest uppercase bg-black/50 px-3 py-1 rounded-full border border-brand-neon/30 backdrop-blur-md">{study.label}</p>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ FAQ ΓöÇΓöÇ */}
-      <section className="py-16 md:py-20 bg-black border-t border-white/5">
+      {/* ━━ FAQ ━━ */}
+      <section className="py-12 md:py-16 bg-black border-t border-white/5">
         <div className="container mx-auto px-6 max-w-4xl">
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-16">
             <motion.p variants={fadeUp} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Support</motion.p>
@@ -365,7 +390,7 @@ export default function PartyClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ CONTACT ΓöÇΓöÇ */}
+      {/* ━━ CONTACT ━━ */}
       <Contact />
 
     </div>

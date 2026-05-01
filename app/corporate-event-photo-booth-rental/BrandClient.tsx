@@ -46,6 +46,13 @@ const collectionOptions = [
     image: "/booth-setup-21.jpg",
     icon: Star,
     link: "/vogue-magazine-photo-booth-box"
+  },
+  {
+    title: "Glam Photo Booth Rental",
+    desc: "Our Glam Booth offers a professional skin-smoothing filter for high-end corporate portraits that guests will love to share on social media.",
+    image: "/booth-setup-2.jpg",
+    icon: Award,
+    link: "/open-air-photo-booth-rental"
   }
 ];
 
@@ -170,11 +177,11 @@ export default function CorporateClient() {
         </motion.div>
       </section>
 
-      {/* ΓöÇΓöÇ LOGOS ΓöÇΓöÇ */}
+      {/* ━━ LOGOS ━━ */}
       <BrandLogos />
 
-      {/* ΓöÇΓöÇ INTRO / ENGAGE ΓöÇΓöÇ */}
-      <section className="py-16 md:py-20 bg-[#050505] relative overflow-hidden border-t border-white/5">
+      {/* ━━ INTRO / ENGAGE ━━ */}
+      <section className="py-12 md:py-16 bg-[#050505] relative overflow-hidden border-t border-white/5">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-neon/10 blur-[150px] rounded-full pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-purple-900/10 blur-[150px] rounded-full pointer-events-none" />
         
@@ -221,8 +228,8 @@ export default function CorporateClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ PHOTO BOOTH COLLECTION ΓöÇΓöÇ */}
-      <section className="py-16 md:py-20 bg-[#050505] border-t border-white/5 relative overflow-hidden">
+      {/* ━━ PHOTO BOOTH COLLECTION ━━ */}
+      <section className="py-12 md:py-16 bg-[#050505] border-t border-white/5 relative overflow-hidden">
         {/* Subtle background effects */}
         <div className="absolute top-0 right-0 w-full h-[500px] bg-gradient-to-b from-brand-neon/5 to-transparent pointer-events-none" />
         
@@ -240,7 +247,7 @@ export default function CorporateClient() {
               <motion.div key={i} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: i * 0.1 }} className="group relative rounded-[2.5rem] bg-black border border-white/10 hover:border-brand-neon/50 transition-all duration-500 overflow-hidden flex flex-col h-full">
                 
                 {/* Image Section */}
-                <div className="relative h-64 md:h-72 w-full overflow-hidden">
+                <div className="relative h-52 md:h-60 w-full overflow-hidden">
                   <div className="absolute inset-0 bg-brand-neon/20 mix-blend-overlay z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   <Image src={booth.image} alt={booth.title} fill className="object-cover transition-transform duration-700 group-hover:scale-110" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent z-10" />
@@ -268,8 +275,8 @@ export default function CorporateClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ WHY CHOOSE US ΓöÇΓöÇ */}
-      <section className="py-16 md:py-20 bg-black border-t border-white/5">
+      {/* ━━ WHY CHOOSE US ━━ */}
+      <section className="py-12 md:py-16 bg-black border-t border-white/5">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>
@@ -295,8 +302,8 @@ export default function CorporateClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ HIGHLIGHTS GALLERY ΓöÇΓöÇ */}
-      <section className="py-20 bg-[#050505] border-t border-white/5 overflow-hidden">
+      {/* ━━ HIGHLIGHTS GALLERY ━━ */}
+      <section className="py-12 md:py-16 bg-[#050505] border-t border-white/5 overflow-hidden">
         <div className="container mx-auto px-6 max-w-7xl">
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-12">
             <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">View Latest Events Highlights</motion.h2>
@@ -318,8 +325,8 @@ export default function CorporateClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ EXPLORE EVENTS ΓöÇΓöÇ */}
-      <section className="py-16 md:py-20 bg-[#050505] border-t border-white/5 relative overflow-hidden">
+      {/* ━━ EXPLORE EVENTS ━━ */}
+      <section className="py-12 md:py-16 bg-[#050505] border-t border-white/5 relative overflow-hidden">
         {/* Decorative background glow */}
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-brand-neon/10 blur-[120px] rounded-full pointer-events-none" />
 
@@ -331,26 +338,27 @@ export default function CorporateClient() {
           
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { city: "Karachi", label: "Pakistan's business capital", icon: "🏙️" },
-              { city: "Lahore", label: "Punjab's commercial hub", icon: "✨" },
-              { city: "Islamabad", label: "Government & corporate events", icon: "🏢" },
-              { city: "Multan", label: "Available for all clients", icon: "🎉" }
+              { city: "Karachi", label: "Pakistan's business capital", img: "/karachi_cityscape_photo_booth_1777593495920.png", href: "/karachi-photo-booth-rental" },
+              { city: "Lahore", label: "Punjab's commercial hub", img: "/lahore_cityscape_photo_booth_1777593523477.png", href: "/lahore-photo-booth-rental" },
+              { city: "Islamabad", label: "Government & corporate events", img: "/islamabad_cityscape_photo_booth_1777593552039.png", href: "/islamabad-photo-booth-rental" },
+              { city: "Multan", label: "Available for all clients", img: "/multan_cityscape_photo_booth_1777593576583.png", href: "/photo-booth-rental-multan" }
             ].map((study, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.1 }} className="group relative border border-white/10 hover:border-brand-neon/40 rounded-[2rem] overflow-hidden flex flex-col items-center justify-center text-center h-48 transition-all shadow-[0_0_0_rgba(247,54,168,0)] hover:shadow-[0_0_30px_rgba(247,54,168,0.15)] cursor-pointer bg-[#0a0a0a]">
-                <h3 className="text-xl md:text-2xl font-extrabold text-white mb-2 relative z-20 group-hover:scale-105 group-hover:text-brand-neon transition-all duration-300">{study.city}</h3>
-                <p className="text-brand-neon text-[10px] md:text-xs font-bold tracking-widest uppercase relative z-20 bg-black/50 px-3 py-1 rounded-full border border-brand-neon/30 backdrop-blur-md">{study.label}</p>
-                <div className="absolute top-4 right-4 text-2xl z-20 opacity-40 group-hover:opacity-100 transition-opacity">{study.icon}</div>
-              </motion.div>
+              <Link key={i} href={study.href} className="group relative border border-white/10 hover:border-brand-neon/40 rounded-[2rem] overflow-hidden flex flex-col items-center justify-center text-center h-48 transition-all shadow-[0_0_0_rgba(247,54,168,0)] hover:shadow-[0_0_30px_rgba(247,54,168,0.15)] cursor-pointer bg-[#0a0a0a]">
+                <Image src={study.img} alt={study.city} fill className="object-cover opacity-20 group-hover:opacity-40 transition-opacity" />
+                <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors" />
+                <h3 className="relative z-20 text-xl md:text-2xl font-extrabold text-white mb-2 group-hover:scale-105 group-hover:text-brand-neon transition-all duration-300">{study.city}</h3>
+                <p className="relative z-20 text-brand-neon text-[10px] md:text-xs font-bold tracking-widest uppercase bg-black/50 px-3 py-1 rounded-full border border-brand-neon/30 backdrop-blur-md">{study.label}</p>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ TESTIMONIALS ΓöÇΓöÇ */}
+      {/* ━━ TESTIMONIALS ━━ */}
       <Testimonials testimonialsData={customTestimonials} />
 
-      {/* ΓöÇΓöÇ FAQ ΓöÇΓöÇ */}
-      <section className="py-16 md:py-20 bg-black border-t border-white/5">
+      {/* ━━ FAQ ━━ */}
+      <section className="py-12 md:py-16 bg-black border-t border-white/5">
         <div className="container mx-auto px-6 max-w-4xl">
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-16">
             <motion.p variants={fadeUp} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Support</motion.p>
@@ -382,7 +390,7 @@ export default function CorporateClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ CONTACT ΓöÇΓöÇ */}
+      {/* ━━ CONTACT ━━ */}
       <Contact />
 
     </div>
