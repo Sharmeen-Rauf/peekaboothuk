@@ -58,9 +58,9 @@ export default function KarachiClient() {
           <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent" />
         </div>
 
-        <div className="container mx-auto px-6 max-w-7xl relative z-10">
-          <div className="max-w-3xl">
-            <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="flex items-center gap-3 mb-4">
+        <div className="container mx-auto px-6 max-w-7xl relative z-10 flex flex-col items-center text-center">
+          <div className="max-w-3xl flex flex-col items-center">
+            <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-3 mb-4">
               <span className="w-10 h-px bg-brand-neon" />
               <span className="text-brand-neon font-bold tracking-[0.3em] uppercase text-[10px]">Karachi&apos;s #1 Photo Experience</span>
             </motion.div>
@@ -72,7 +72,7 @@ export default function KarachiClient() {
             </motion.h1>
             <motion.p 
               initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-white/70 text-base md:text-lg font-light leading-relaxed mb-10 max-w-xl"
+              className="text-white/60 text-sm md:text-base font-light leading-relaxed mb-10 max-w-xl"
             >
               From grand baraats in DHA to high-profile corporate launches in the business district, we bring premium photo booth experiences to every corner of Karachi.
             </motion.p>
@@ -123,12 +123,12 @@ export default function KarachiClient() {
             {/* Content Side */}
             <div className="space-y-10">
               <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-                <h2 className="text-4xl md:text-6xl font-black mb-8 leading-tight tracking-tight">
+                <h2 className="text-3xl md:text-5xl font-black mb-6 leading-tight tracking-tight">
                   Real Karachi Events. <br/>
                   <span className="text-brand-neon">Real Moments.</span> <br/>
                   Captured Perfectly.
                 </h2>
-                <p className="text-white/60 text-lg md:text-xl leading-relaxed mb-12">
+                <p className="text-white/50 text-base md:text-lg leading-relaxed mb-10">
                   From weddings to corporate events, our photo booths turn every Karachi gathering into an interactive experience your guests will never forget. It&apos;s not just a photo; it&apos;s the highlight of the night.
                 </p>
               </motion.div>
