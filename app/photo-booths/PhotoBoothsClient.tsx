@@ -107,9 +107,9 @@ const faqs = [
 
 export default function PhotoBoothsClient() {
   return (
-    <main className="bg-[#050505] min-h-screen text-white pt-32">
+    <main className="bg-[#050505] min-h-screen text-white">
       {/* ━━ HERO SECTION ━━ */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
+      <section className="relative h-screen flex items-center justify-center overflow-hidden pt-10 md:pt-20">
         <div className="absolute inset-0 z-0">
           <Image src="/booth-setup-6.jpg" alt="Peek-A-Booth Photo Booth Collection" fill priority className="object-cover opacity-30" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-background" />
