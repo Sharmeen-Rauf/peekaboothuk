@@ -130,7 +130,7 @@ export default function MagazineClient() {
       </section>
 
       {/* ── ABOUT ── */}
-      <section className="py-16 md:py-20 bg-black border-t border-white/5">
+      <section className="py-12 md:py-16 bg-black border-t border-white/5">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <motion.div initial={{ opacity:0,x:-30 }} whileInView={{ opacity:1,x:0 }} viewport={{ once:true }} transition={{ duration:0.8 }}>
@@ -162,7 +162,7 @@ export default function MagazineClient() {
                 ))}
               </div>
             </motion.div>
-            <motion.div initial={{ opacity:0,x:30 }} whileInView={{ opacity:1,x:0 }} viewport={{ once:true }} transition={{ duration:0.8,delay:0.15 }} className="relative aspect-[4/5] rounded-[2.5rem] overflow-hidden">
+            <motion.div initial={{ opacity:0,x:30 }} whileInView={{ opacity:1,x:0 }} viewport={{ once:true }} transition={{ duration:0.8,delay:0.15 }} className="relative aspect-[4/3.8] rounded-[2.5rem] overflow-hidden">
               <Image src="/booth-setup-23.jpg" alt="Vogue Magazine Photo Booth Experience" fill sizes="(max-width:768px) 100vw, 50vw" className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
               <div className="absolute -bottom-4 -right-4 md:-right-6 bg-brand-neon px-5 py-4 rounded-2xl shadow-[0_0_30px_rgba(247,54,168,0.5)]">
@@ -175,7 +175,7 @@ export default function MagazineClient() {
       </section>
 
       {/* ── COVER STAR / CITIES SERVED ── */}
-      <section className="py-16 md:py-20 bg-[#050505] border-t border-white/5">
+      <section className="py-12 md:py-16 bg-[#050505] border-t border-white/5">
         <div className="container mx-auto px-6 max-w-6xl">
           <motion.div initial="hidden" whileInView="show" viewport={{ once:true }} variants={stagger} className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <motion.div variants={fadeUp}>
@@ -208,14 +208,14 @@ export default function MagazineClient() {
       </section>
 
       {/* ── PRICING ── */}
-      <section id="pricing" className="py-16 md:py-20 bg-black border-t border-white/5">
+      <section id="pricing" className="py-12 md:py-16 bg-black border-t border-white/5">
         <div className="container mx-auto px-6 max-w-6xl">
           <motion.div initial="hidden" whileInView="show" viewport={{ once:true }} variants={stagger} className="text-center mb-12">
             <motion.p variants={fadeUp} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Features Included</motion.p>
             <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-extrabold tracking-tight mb-3">Vogue Magazine Photo Booth Rental Packages</motion.h2>
             <motion.p variants={fadeUp} className="text-white/50 text-sm max-w-xl mx-auto leading-relaxed">Every package includes a fully custom magazine cover design, LED lighting, setup &amp; breakdown, and a dedicated attendant.</motion.p>
           </motion.div>
-          <motion.div initial="hidden" whileInView="show" viewport={{ once:true }} variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {pricing.map(plan => (
               <motion.div key={plan.hours} variants={fadeUp} className={`relative rounded-[2rem] p-7 border transition-all ${plan.popular ? "bg-brand-neon/10 border-brand-neon shadow-[0_0_40px_rgba(247,54,168,0.2)]" : "bg-[#0a0a0a] border-white/10 hover:border-white/20"}`}>
                 {plan.popular && <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-brand-neon text-white text-[10px] font-extrabold tracking-widest uppercase px-4 py-1.5 rounded-full shadow-[0_0_20px_rgba(247,54,168,0.5)]">Most Popular</div>}
@@ -254,7 +254,7 @@ export default function MagazineClient() {
       </section>
 
       {/* ── RESERVE ── */}
-      <section className="py-16 md:py-20 bg-[#050505] border-t border-white/5">
+      <section className="py-12 md:py-16 bg-[#050505] border-t border-white/5">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <motion.div initial={{ opacity:0,x:-30 }} whileInView={{ opacity:1,x:0 }} viewport={{ once:true }} transition={{ duration:0.8 }}>
@@ -281,7 +281,7 @@ export default function MagazineClient() {
       </section>
 
       {/* ── GALLERY ── */}
-      <section className="py-16 md:py-20 bg-black border-t border-white/5">
+      <section className="py-12 md:py-16 bg-black border-t border-white/5">
         <div className="container mx-auto px-6 max-w-6xl">
           <motion.div initial="hidden" whileInView="show" viewport={{ once:true }} variants={stagger} className="text-center mb-10">
             <motion.p variants={fadeUp} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Event Clips</motion.p>
@@ -318,7 +318,7 @@ export default function MagazineClient() {
       </section>
 
       {/* ── TESTIMONIALS ── */}
-      <section className="py-16 md:py-20 bg-[#050505] border-t border-white/5">
+      <section className="py-12 md:py-16 bg-[#050505] border-t border-white/5">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="text-center mb-12">
             <p className="text-brand-neon text-xs font-bold tracking-[0.3em] uppercase mb-3">Reviews</p>
@@ -346,7 +346,7 @@ export default function MagazineClient() {
       </section>
 
       {/* ── FAQ ── */}
-      <section className="py-16 md:py-20 bg-black border-t border-white/5">
+      <section className="py-12 md:py-16 bg-black border-t border-white/5">
         <div className="container mx-auto px-6 max-w-4xl">
           <motion.div initial="hidden" whileInView="show" viewport={{ once:true }} variants={stagger} className="text-center mb-10">
             <motion.p variants={fadeUp} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Support</motion.p>

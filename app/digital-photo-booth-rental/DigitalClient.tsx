@@ -129,8 +129,8 @@ export default function DigitalClient() {
         </motion.div>
       </section>
 
-      {/* ABOUT */}
-      <section className="py-16 md:py-20 bg-black border-t border-white/5">
+      {/* ━━ ABOUT ━━ */}
+      <section className="py-12 md:py-16 bg-black border-t border-white/5">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>
@@ -153,7 +153,7 @@ export default function DigitalClient() {
                 ))}
               </div>
             </motion.div>
-            <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.15 }} className="relative aspect-[4/5] rounded-[2.5rem] overflow-hidden">
+            <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.15 }} className="relative aspect-[4/3.8] rounded-[2.5rem] overflow-hidden">
               <Image src="/booth-setup-21.jpg" alt="Digital Photo Booth Experience" fill sizes="(max-width:768px) 100vw, 50vw" className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
               <div className="absolute -bottom-4 -right-4 md:-right-6 bg-brand-neon px-5 py-4 rounded-2xl shadow-[0_0_30px_rgba(247,54,168,0.5)]">
@@ -165,8 +165,8 @@ export default function DigitalClient() {
         </div>
       </section>
 
-      {/* FEATURES GRID */}
-      <section className="py-16 md:py-20 bg-[#050505] border-t border-white/5">
+      {/* ━━ FEATURES GRID ━━ */}
+      <section className="py-12 md:py-16 bg-[#050505] border-t border-white/5">
         <div className="container mx-auto px-6 max-w-6xl">
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-12">
             <motion.p variants={fadeUp} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">All Inclusive</motion.p>
@@ -193,8 +193,8 @@ export default function DigitalClient() {
         </div>
       </section>
 
-      {/* PRICING */}
-      <section id="pricing" className="py-16 md:py-20 bg-black border-t border-white/5">
+      {/* ━━ PRICING ━━ */}
+      <section id="pricing" className="py-12 md:py-16 bg-black border-t border-white/5">
         <div className="container mx-auto px-6 max-w-5xl">
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-12">
             <motion.p variants={fadeUp} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">All Inclusive</motion.p>
@@ -239,8 +239,8 @@ export default function DigitalClient() {
         </div>
       </section>
 
-      {/* RESERVE */}
-      <section className="py-16 md:py-20 bg-[#050505] border-t border-white/5">
+      {/* ━━ RESERVE ━━ */}
+      <section className="py-12 md:py-16 bg-[#050505] border-t border-white/5">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>
@@ -259,11 +259,17 @@ export default function DigitalClient() {
               </div>
             </motion.div>
             <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.15 }} className="grid grid-cols-2 gap-4">
-              {[{ val: "Karachi", label: "Available for all events", icon: "🏙️", href: "/photo-booth-rental-karachi" }, { val: "Lahore", label: "Pakistan's party capital", icon: "✨", href: "/lahore-photo-booth-rental" }, { val: "Islamabad", label: "Corporate & private events", icon: "🏢", href: "/islamabad-photo-booth-rental" }, { val: "Multan", label: "Now available!", icon: "🎉", href: "/photo-booth-rental-multan" }].map(s => (
-                <Link key={s.val} href={s.href} className="bg-[#0a0a0a] border border-white/10 hover:border-brand-neon/30 rounded-2xl p-6 text-center transition-all group">
-                  <div className="text-3xl mb-2">{s.icon}</div>
-                  <p className="text-2xl font-extrabold text-white group-hover:text-brand-neon transition-colors mb-1">{s.val}</p>
-                  <p className="text-white/40 text-xs tracking-wide">{s.label}</p>
+              {[
+                { val: "Karachi", label: "Available for all events", img: "/karachi_cityscape_photo_booth_1777593495920.png", href: "/photo-booth-rental-karachi" },
+                { val: "Lahore", label: "Pakistan's party capital", img: "/lahore_cityscape_photo_booth_1777593523477.png", href: "/lahore-photo-booth-rental" },
+                { val: "Islamabad", label: "Corporate & private events", img: "/islamabad_cityscape_photo_booth_1777593552039.png", href: "/islamabad-photo-booth-rental" },
+                { val: "Multan", label: "Now available!", img: "/multan_cityscape_photo_booth_1777593576583.png", href: "/photo-booth-rental-multan" }
+              ].map(s => (
+                <Link key={s.val} href={s.href} className="relative h-28 rounded-2xl overflow-hidden border border-white/10 hover:border-brand-neon/30 transition-all group flex flex-col items-center justify-center text-center p-4">
+                  <Image src={s.img} alt={s.val} fill className="object-cover opacity-20 group-hover:opacity-40 transition-opacity" />
+                  <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors" />
+                  <p className="relative z-10 text-xl font-extrabold text-white group-hover:text-brand-neon transition-colors mb-0.5">{s.val}</p>
+                  <p className="relative z-10 text-white/50 text-[9px] tracking-wide uppercase font-bold">{s.label}</p>
                 </Link>
               ))}
             </motion.div>
@@ -271,8 +277,8 @@ export default function DigitalClient() {
         </div>
       </section>
 
-      {/* VIDEO GALLERY */}
-      <section className="py-16 md:py-20 bg-black border-t border-white/5">
+      {/* ━━ VIDEO GALLERY ━━ */}
+      <section className="py-12 md:py-16 bg-black border-t border-white/5">
         <div className="container mx-auto px-6 max-w-6xl">
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
             <motion.p variants={fadeUp} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Event Clips</motion.p>
@@ -308,8 +314,8 @@ export default function DigitalClient() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="py-16 md:py-20 bg-[#050505] border-t border-white/5">
+      {/* ━━ FAQ ━━ */}
+      <section className="py-12 md:py-16 bg-[#050505] border-t border-white/5">
         <div className="container mx-auto px-6 max-w-4xl">
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
             <motion.p variants={fadeUp} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Support</motion.p>
