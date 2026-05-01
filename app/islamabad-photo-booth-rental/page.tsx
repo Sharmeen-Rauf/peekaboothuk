@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import IslamabadClient from "./IslamabadClient";
 
 export const metadata: Metadata = {
-  title: "Photo Booth Rental in Islamabad | Premium Event Experiences | Peek-A-Booth PK",
-  description: "Experience the best photo booth rental in Islamabad. Peek-A-Booth PK offers high-end 360, digital, and open-air booths for weddings, corporate events, and parties in Islamabad.",
+  title: "Photo Booth Rental Islamabad | Premium Photo Booth in Islamabad | Peek-A-Booth PK",
+  description: "Premium photo booth rental in Islamabad for weddings, corporate events & parties. Open Air, 360, Vogue & Digital booths. Serving all sectors of Islamabad. Book today!",
+  alternates: {
+    canonical: "https://peekaboothpk.com/photo-booth-rental-islamabad",
+  }
 };
 
 export default function IslamabadPage() {

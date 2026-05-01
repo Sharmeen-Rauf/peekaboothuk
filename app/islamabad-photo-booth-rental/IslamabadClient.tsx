@@ -10,26 +10,26 @@ import Testimonials from "@/components/sections/Testimonials";
 
 const islamabadBooths = [
   {
-    title: "Open Air Photo Booth",
-    desc: "Our most popular choice for Islamabad weddings and corporate events. Spacious, elegant, and completely customisable — delivering beautiful group photos and instant prints.",
+    title: "Open Air Photo Booth Islamabad",
+    desc: "The elegant choice for Islamabad's formal events. Our open air booth delivers professional group photos with instant branded prints — perfect for corporate dinners, wedding receptions, and government events.",
     img: "/booth-setup-2.jpg",
     slug: "open-air-photo-booth-rental"
   },
   {
-    title: "360 Photo Booth",
-    desc: "The most exciting photo booth experience in Islamabad. Perfect for high-end receptions, brand activations, and VIP corporate events. Slow-motion videos shared instantly.",
+    title: "360 Photo Booth Islamabad",
+    desc: "Make your Islamabad event go viral. The 360 booth is increasingly popular at Islamabad's high-profile corporate events, product launches, and baraat celebrations. Stunning slow-mo videos delivered instantly.",
     img: "/booth-setup-3.jpg",
     slug: "360-photo-booth-rental"
   },
   {
-    title: "Vogue Magazine Box",
-    desc: "Make your Islamabad event unforgettable with our glamorous life-sized magazine covers — a premium experience for the capital's most discerning clients.",
+    title: "Vogue Magazine Photo Booth Islamabad",
+    desc: "Islamabad's most exclusive photo booth experience. Perfect for luxury weddings, mehndi nights, and brand events in the capital. Custom magazine covers that make every guest feel like a VIP.",
     img: "/booth-setup-4.jpg",
     slug: "vogue-magazine-photo-booth-rental"
   },
   {
-    title: "Digital Photo Booth",
-    desc: "Modern, sleek, and instantly shareable. Perfect for Islamabad corporate functions, university events, and private house parties. GIFs and boomerangs at your fingertips.",
+    title: "Digital Photo Booth Islamabad",
+    desc: "The ideal choice for Islamabad's corporate conferences, university events, and office parties. Modern, professional, and instantly shareable.",
     img: "/booth-setup-1.jpg",
     slug: "digital-photo-booth-rental"
   }
@@ -39,6 +39,27 @@ const faqsData = [
   { q: "Do you offer photo booth rental near me in Islamabad?", a: "Yes! We cover all areas of Islamabad, from the main sectors (E, F, G, H) to Bahria Town and DHA. Fill out our quote form with your venue location and we'll confirm availability immediately." },
   { q: "How much does photo booth rental cost in Islamabad?", a: "Pricing depends on the booth type, event duration, and customisation. We offer flexible packages for every budget — contact us for a free, custom Islamabad quote." },
   { q: "How early should I book a photo booth in Islamabad?", a: "We recommend 2–4 weeks in advance. For major corporate events or wedding season, booking 4–6 weeks ahead is ideal to secure your preferred date." }
+];
+
+const islamabadTestimonials = [
+  {
+    id: 1,
+    name: "Nadia K.",
+    avatar: "/booth-setup-1.jpg",
+    text: "We used Peek-A-Booth PK for our annual corporate conference in F-7 Islamabad. The digital photo booth was branded perfectly and our team loved it. Professional and seamless service!",
+  },
+  {
+    id: 2,
+    name: "Zaid S.",
+    avatar: "/booth-setup-2.jpg",
+    text: "The 360 booth at our wedding in Bahria Town Phase 7 was spectacular. The quality of the videos and the professionalism of the team was top-notch.",
+  },
+  {
+    id: 3,
+    name: "Marium A.",
+    avatar: "/booth-setup-3.jpg",
+    text: "Best decision for our brand launch in F-6. The Vogue booth attracted so many people and the social media engagement was amazing!",
+  }
 ];
 
 export default function IslamabadClient() {
@@ -73,14 +94,14 @@ export default function IslamabadClient() {
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.2 }}
             className="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-[1.1] max-w-4xl mx-auto"
           >
-            Photo Booth Rental in Islamabad
+            Photo Booth Rental in Islamabad for Premium Experiences
           </motion.h1>
           
           <motion.p 
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.4 }}
             className="text-base md:text-lg text-foreground/80 mb-10 max-w-4xl mx-auto font-light leading-relaxed"
           >
-            For high-end corporate events, government functions, and elite weddings in the capital city — we bring premium photo booth experiences to your venue.
+            Islamabad&apos;s events are known for their elegance and sophistication — and Peek-A-Booth PK delivers photo booth experiences that match that standard perfectly. As one of Pakistan&apos;s most prestigious cities for corporate events, government functions, and high-end weddings, Islamabad deserves nothing less than the best.
           </motion.p>
           
           <motion.div 
@@ -89,7 +110,7 @@ export default function IslamabadClient() {
           >
             <Link href="/get-a-quote?city=islamabad" className="w-full sm:w-auto">
               <button className="w-full bg-brand-neon text-white font-bold text-base px-8 py-3 md:px-10 md:py-4 rounded-full hover:bg-brand-glow transition-all shadow-[0_0_30px_rgba(247,54,168,0.4)] group flex items-center justify-center">
-                Book your Islamabad booth
+                Book your Islamabad photo booth
                 <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
               </button>
             </Link>
@@ -100,8 +121,44 @@ export default function IslamabadClient() {
             </Link>
           </motion.div>
         </motion.div>
+      </section>
 
-
+      {/* ━━ WHY CHOOSE US ━━ */}
+      <section className="py-12 md:py-16 relative overflow-hidden bg-white/[0.02] border-y border-white/5">
+        <div className="container mx-auto px-6 max-w-7xl">
+          <div className="flex flex-col lg:flex-row gap-16 items-center">
+             <div className="w-full lg:w-1/2">
+                <motion.h2 initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="text-3xl md:text-5xl font-black mb-8 leading-tight tracking-tight">
+                  Why Islamabad chooses <br/><span className="text-brand-neon">Peek-A-Booth PK</span>
+                </motion.h2>
+                <ul className="space-y-4">
+                  {[
+                    "Serving all sectors — F-6, F-7, F-8, F-10, F-11, E-7, DHA Islamabad & more",
+                    "Also covering Rawalpindi — Bahria Town, DHA Rawalpindi, and surrounding areas",
+                    "Premium corporate and wedding photo booth setups",
+                    "Professional, discreet, and elegant service suitable for Islamabad's formal events",
+                    "Flexible packages for both government/corporate functions and private celebrations"
+                  ].map((point, i) => (
+                    <motion.li key={i} initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.1 }} className="flex items-start gap-3">
+                       <CheckCircle2 className="w-5 h-5 text-brand-neon shrink-0 mt-1" />
+                       <span className="text-white/80 font-medium">{point}</span>
+                    </motion.li>
+                  ))}
+                </ul>
+                <div className="mt-10">
+                   <Link href="/get-a-quote?city=islamabad" className="inline-flex items-center gap-3 bg-brand-neon text-white px-8 py-4 rounded-full font-bold text-sm hover:scale-105 transition-all">
+                      Get an Islamabad quote <ArrowRight className="w-5 h-5" />
+                   </Link>
+                </div>
+             </div>
+             <div className="w-full lg:w-1/2">
+                <div className="relative aspect-video rounded-[2rem] overflow-hidden border border-white/10 group">
+                   <Image src="/isamabad.png" alt="Why Islamabad chooses Peek-A-Booth" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
+                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                </div>
+             </div>
+          </div>
+        </div>
       </section>
 
       {/* ━━ SECTION 1: PHOTO BOOTH MOMENTS ACROSS ISLAMABAD ━━ */}
@@ -145,7 +202,7 @@ export default function IslamabadClient() {
                   Captured perfectly.
                 </h2>
                 <p className="text-white/50 text-base md:text-lg leading-relaxed mb-10">
-                  From high-profile corporate galas to elegant weddings, our photo booths turn every Islamabad gathering into an interactive experience your guests will never forget.
+                  Our premium photo booth rental in Islamabad covers all sectors of the city and surrounding areas of Rawalpindi, bringing our full range of booth options to every type of event in the twin cities.
                 </p>
               </motion.div>
 
@@ -180,47 +237,11 @@ export default function IslamabadClient() {
         </div>
       </section>
 
-      {/* ━━ SECTION 2: ISLAMABAD IDENTITY GRID ━━ */}
-      <section className="py-12 md:py-16 relative overflow-hidden bg-white/[0.02] border-y border-white/5">
-        <div className="container mx-auto px-6 max-w-7xl">
-          <div className="text-center mb-12">
-            <motion.h2 
-              initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-              className="text-3xl md:text-5xl font-black tracking-tight"
-            >
-              Islamabad vibes, built into every event
-            </motion.h2>
-            <p className="text-white/40 mt-4 tracking-[0.2em] uppercase font-bold text-[10px] italic">Your event, your city, your vibe.</p>
-          </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {[
-              { label: "Diplomatic Gala", img: "/booth-setup-9.jpg" },
-              { label: "Modern Aesthetics", img: "/booth-setup-10.jpg" },
-              { label: "Margalla Views", img: "/booth-setup-11.jpg" },
-              { label: "Tech Hub Vibes", img: "/booth-setup-12.jpg" }
-            ].map((item, i) => (
-              <motion.div 
-                key={i}
-                initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-                className="relative aspect-[3/4] rounded-3xl overflow-hidden group border border-white/10"
-              >
-                <Image src={item.img} alt={item.label} fill className="object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4 text-center">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-white/90 bg-black/40 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">{item.label}</span>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ━━ BOOTH OPTIONS ━━ */}
       <section className="py-12 md:py-16">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-5xl font-black mb-6 tracking-tight">Our Islamabad booth lineup</h2>
+            <h2 className="text-3xl md:text-5xl font-black mb-6 tracking-tight">Photo booths available in Islamabad</h2>
             <p className="text-white/50 max-w-2xl mx-auto text-base md:text-lg">The most premium selection of photo experiences tailored for Islamabad events.</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -246,37 +267,11 @@ export default function IslamabadClient() {
               </motion.div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ━━ SECTION 3: EMOTIONAL CONVERSION ━━ */}
-      <section className="py-12 md:py-16 relative overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <Image 
-            src="/karachi-moments.png" 
-            alt="Experience Background" 
-            fill 
-            className="object-cover opacity-20 blur-sm scale-110"
-          />
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-3xl" />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-brand-neon/5 to-transparent" />
-        </div>
-        
-        <div className="container mx-auto px-6 max-w-4xl relative z-10 text-center">
-          <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}>
-            <div className="w-16 h-16 rounded-2xl bg-brand-neon/20 flex items-center justify-center mx-auto mb-8 border border-brand-neon/30">
-              <Sparkles className="w-8 h-8 text-brand-neon" />
-            </div>
-            <h2 className="text-3xl md:text-5xl font-black mb-8 tracking-tight leading-tight">
-              More than photos — <br/> it&apos;s an <span className="text-brand-neon">experience</span> your guests remember
-            </h2>
-            <p className="text-white/60 text-base md:text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
-              Don&apos;t just throw a party. Create a moment that lives on in the phones and hearts of every guest. Secure your date now.
-            </p>
-            <Link href="/get-a-quote?city=islamabad" className="inline-flex items-center gap-4 bg-brand-neon text-white px-10 py-5 rounded-full font-black text-sm tracking-widest group shadow-2xl">
-               Get your custom quote <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </motion.div>
+          <div className="text-center mt-12">
+             <Link href="/photo-booths" className="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-8 py-4 rounded-full font-bold text-sm hover:bg-white/10 transition-all">
+                Explore Islamabad booths <ArrowRight className="w-4 h-4" />
+             </Link>
+          </div>
         </div>
       </section>
 
@@ -294,11 +289,13 @@ export default function IslamabadClient() {
               </div>
             </div>
             <div className="w-full lg:w-1/2">
-              <h2 className="text-4xl font-black mb-8 leading-tight">Areas we cover <br/> in Islamabad</h2>
+              <h2 className="text-4xl font-black mb-8 leading-tight">Areas we cover in Islamabad & Rawalpindi</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
-                  "E-Sectors", "F-Sectors", "G-Sectors", "H-Sectors",
-                  "DHA Islamabad", "Bahria Town (Ph 1–8)", "Gulberg Greens", "Diplomatic Enclave"
+                  "F-6, F-7, F-8, F-10, F-11 — Islamabad", "E-7, E-11 — Islamabad", 
+                  "G-6, G-7, G-8, G-9, G-10, G-11 — Islamabad", "DHA Islamabad",
+                  "Bahria Town Islamabad", "Bahria Town Rawalpindi", 
+                  "DHA Rawalpindi", "Saddar, Westridge, and Rawalpindi areas"
                 ].map(area => (
                   <div key={area} className="flex items-center gap-3 bg-white/5 p-4 rounded-2xl border border-white/5">
                     <Zap className="w-4 h-4 text-brand-neon" />
@@ -306,16 +303,18 @@ export default function IslamabadClient() {
                   </div>
                 ))}
               </div>
-              <p className="mt-10 text-white/50 text-lg italic">
-                Don&apos;t see your area? Contact us — we cover every corner of Islamabad!
-              </p>
+              <div className="mt-10">
+                 <Link href="/get-a-quote?city=islamabad" className="inline-flex items-center gap-2 bg-brand-neon text-white px-8 py-4 rounded-full font-bold text-sm shadow-xl group">
+                    Check Islamabad availability <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                 </Link>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ━━ TESTIMONIALS (HOME STYLE) ━━ */}
-      <Testimonials />
+      {/* ━━ TESTIMONIALS ━━ */}
+      <Testimonials testimonialsData={islamabadTestimonials} />
 
       {/* ━━ FAQ SECTION ━━ */}
       <section className="py-12 md:py-16 bg-white/[0.02]">
@@ -344,10 +343,16 @@ export default function IslamabadClient() {
               );
             })}
           </div>
+
+          <div className="text-center mt-12">
+             <Link href="/get-a-quote?city=islamabad" className="inline-flex items-center gap-4 bg-brand-neon text-white px-10 py-5 rounded-full font-black text-sm tracking-widest group shadow-xl">
+                Book photo booth rental Islamabad <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+             </Link>
+          </div>
         </div>
       </section>
 
-      {/* ━━ CONTACT FORM (HOME STYLE) ━━ */}
+      {/* ━━ CONTACT FORM ━━ */}
       <Contact />
 
     </div>
