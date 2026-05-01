@@ -108,45 +108,76 @@ const faqs = [
 export default function PhotoBoothsClient() {
   return (
     <main className="bg-[#050505] min-h-screen text-white pt-32">
-      {/* ΓöÇΓöÇ HERO SECTION ΓöÇΓöÇ */}
-      <section className="relative overflow-hidden pb-12 pt-10">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(247,54,168,0.12),transparent_40%),radial-gradient(circle_at_20%_80%,rgba(247,54,168,0.06),transparent_35%)] pointer-events-none" />
-        <div className="container mx-auto px-6 relative z-10 max-w-5xl">
-          <motion.p 
-            initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-            className="text-brand-neon text-xs tracking-[0.4em] uppercase font-bold mb-4"
+      {/* ━━ HERO SECTION ━━ */}
+      <section className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
+        <div className="absolute inset-0 z-0">
+          <Image src="/booth-setup-6.jpg" alt="Peek-A-Booth Photo Booth Collection" fill priority className="object-cover opacity-30" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-background" />
+        </div>
+
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          className="container mx-auto px-6 relative z-10 text-center"
+        >
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.3 }}
+            className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-6"
           >
             Explore Services
           </motion.p>
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-            className="text-4xl md:text-6xl lg:text-7xl font-black leading-[1.1] tracking-tight mb-8"
+
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1]"
           >
-            Pakistan&apos;s Premium<br />
+            Pakistan&apos;s Premium <br className="hidden md:block" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Photo Booth Collection</span>
           </motion.h1>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-            className="text-white/60 text-base md:text-lg leading-relaxed max-w-3xl font-light"
+
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="text-base md:text-xl text-foreground/80 mb-10 max-w-3xl mx-auto font-light leading-relaxed"
           >
             From viral 360 videos to high-fashion magazine covers, we bring the world&apos;s most exciting photo experiences to Karachi, Lahore, Islamabad, and Multan.
           </motion.p>
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
-            className="mt-10"
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col sm:flex-row justify-center gap-4"
           >
-            <Link
-              href="/get-a-quote"
-              className="inline-flex items-center gap-3 bg-brand-neon hover:bg-brand-glow text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all shadow-[0_10px_40px_rgba(247,54,168,0.4)]"
-            >
-              Start Your Booking <ArrowRight className="w-5 h-5" />
+            <Link href="/get-a-quote" className="w-full sm:w-auto">
+              <button className="w-full bg-brand-neon text-white font-bold text-base px-8 py-3 md:px-10 md:py-4 rounded-full hover:bg-brand-glow transition-all shadow-[0_0_30px_rgba(247,54,168,0.4)] group flex items-center justify-center">
+                Start Your Booking
+                <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+              </button>
             </Link>
           </motion.div>
-        </div>
+        </motion.div>
+
+        {/* Scroll indicator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 3.0, duration: 1.5 }}
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        >
+          <span className="text-xs uppercase tracking-widest text-foreground/40">Scroll</span>
+          <div className="w-[1px] h-12 bg-gradient-to-b from-foreground/40 to-transparent"></div>
+        </motion.div>
       </section>
 
-      {/* ΓöÇΓöÇ SERVICE CARDS ΓöÇΓöÇ */}
-      <section className="py-20 relative">
+      {/* ━━ SERVICE CARDS ━━ */}
+      <section className="py-16 relative">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {boothServices.map((service, idx) => (
@@ -190,8 +221,8 @@ export default function PhotoBoothsClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ DECISION GUIDE ΓöÇΓöÇ */}
-      <section className="py-20 bg-[#080808] border-y border-white/5">
+      {/* ━━ DECISION GUIDE ━━ */}
+      <section className="py-16 bg-[#080808] border-y border-white/5">
         <div className="container mx-auto px-6 max-w-5xl">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-black tracking-tight mb-6">Find Your <span className="text-brand-neon">Match</span></h2>
@@ -220,8 +251,8 @@ export default function PhotoBoothsClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ INCLUSIONS & EVENTS ΓöÇΓöÇ */}
-      <section className="py-20">
+      {/* ━━ INCLUSIONS & EVENTS ━━ */}
+      <section className="py-16">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
             {/* Inclusions */}
@@ -263,8 +294,8 @@ export default function PhotoBoothsClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ FAQ ΓöÇΓöÇ */}
-      <section className="py-20 bg-black border-t border-white/5">
+      {/* ━━ FAQ ━━ */}
+      <section className="py-16 bg-black border-t border-white/5">
         <div className="container mx-auto px-6 max-w-4xl">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-black tracking-tight mb-4">Common Questions</h2>
@@ -287,15 +318,6 @@ export default function PhotoBoothsClient() {
               Check Availability & Rates <ArrowRight className="w-5 h-5" />
             </Link>
           </div>
-        </div>
-      </section>
-
-      {/* ΓöÇΓöÇ FOOTER SEO ΓöÇΓöÇ */}
-      <section className="py-12 border-t border-white/5 bg-[#030303]">
-        <div className="container mx-auto px-6 max-w-5xl">
-          <p className="text-white/30 text-[10px] leading-relaxed text-center tracking-wide uppercase">
-            Peek-A-Booth PK offers the widest range of photo booths in Pakistan - from classic open air photo booths to immersive 360 experiences, glamorous Vogue magazine booths, and modern digital selfie booths. Our portable, mobile photo booth services are available for weddings, corporate events, birthdays, and private parties across Karachi, Lahore, Islamabad, and Multan.
-          </p>
         </div>
       </section>
     </main>
