@@ -15,22 +15,22 @@ export default function Loader() {
       return;
     }
 
-    // Hide the loader after 1.5 seconds
+    // Hide the loader after 0.5 seconds
     const timer = setTimeout(() => {
       setIsLoading(false);
       sessionStorage.setItem("hasLoaded", "true");
-    }, 1500);
+    }, 500);
     return () => clearTimeout(timer);
   }, []);
 
   return (
-    <AnimatePresence>
+    <AnimatePresence mode="wait">
       {isLoading && (
         <motion.div
           key="loader"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.8, ease: "easeInOut" }}
+          transition={{ duration: 0.5, ease: "easeInOut" }}
           className="fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center"
         >
           <motion.div
@@ -67,7 +67,7 @@ export default function Loader() {
           <motion.div 
             initial={{ width: 0 }}
             animate={{ width: "200px" }}
-            transition={{ duration: 1.5, ease: "easeInOut" }}
+            transition={{ duration: 0.5, ease: "easeInOut" }}
             className="h-[2px] bg-brand-neon mt-10 rounded-full shadow-[0_0_10px_rgba(247,54,168,0.8)]"
           ></motion.div>
         </motion.div>

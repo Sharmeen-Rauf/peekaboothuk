@@ -12,7 +12,7 @@ export default function MarketingPixels() {
       {/* Meta (Facebook) Pixel */}
       <Script
         id="meta-pixel"
-        strategy="afterInteractive"
+        strategy="lazyOnload"
         dangerouslySetInnerHTML={{
           __html: `
             !function(f,b,e,v,n,t,s)
@@ -41,7 +41,7 @@ export default function MarketingPixels() {
       {/* TikTok Pixel */}
       <Script
         id="tiktok-pixel"
-        strategy="afterInteractive"
+        strategy="lazyOnload"
         dangerouslySetInnerHTML={{
           __html: `
             !function (w, d, t) {
@@ -56,7 +56,7 @@ export default function MarketingPixels() {
       {/* LinkedIn Insight Tag */}
       <Script
         id="linkedin-insight"
-        strategy="afterInteractive"
+        strategy="lazyOnload"
         dangerouslySetInnerHTML={{
           __html: `
             _linkedin_partner_id = "${LINKEDIN_PARTNER_ID}";

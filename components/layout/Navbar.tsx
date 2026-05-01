@@ -86,30 +86,31 @@ export default function Navbar() {
       >
         <div className="container mx-auto px-4 md:px-6 flex justify-between items-center h-full">
           <div className="flex items-center gap-6 text-[11px] md:text-xs text-white/80 font-medium tracking-wide">
-            <a href="tel:+923260760786" className="flex items-center gap-2 hover:text-brand-neon transition-colors">
+            <a href="tel:+923260760786" className="flex items-center gap-2 hover:text-brand-neon transition-colors" aria-label="Call us at +92 326 0760786">
               <Phone size={12} className="text-brand-neon" />
               +92 326 0760786
             </a>
-            <a href="mailto:info@peekaboothpk.com" className="hidden sm:flex items-center gap-2 hover:text-brand-neon transition-colors">
+            <a href="mailto:info@peekaboothpk.com" className="hidden sm:flex items-center gap-2 hover:text-brand-neon transition-colors" aria-label="Email us at info@peekaboothpk.com">
               <Mail size={12} className="text-brand-neon" />
               info@peekaboothpk.com
             </a>
           </div>
           <div className="flex items-center h-full">
             <div className="flex items-center gap-2 mr-4">
-              <a href="https://www.facebook.com/peekaboothpk" target="_blank" rel="noopener noreferrer" className="w-5 h-5 md:w-6 md:h-6 rounded-full bg-brand-neon text-white flex items-center justify-center hover:bg-white hover:text-brand-neon transition-colors">
+              <a href="https://www.facebook.com/peekaboothpk" target="_blank" rel="noopener noreferrer" className="w-5 h-5 md:w-6 md:h-6 rounded-full bg-brand-neon text-white flex items-center justify-center hover:bg-white hover:text-brand-neon transition-colors" aria-label="Follow us on Facebook">
                 <Facebook size={10} className="md:w-3 md:h-3" />
               </a>
-              <a href="https://www.instagram.com/peekaboothpk" target="_blank" rel="noopener noreferrer" className="w-5 h-5 md:w-6 md:h-6 rounded-full bg-brand-neon text-white flex items-center justify-center hover:bg-white hover:text-brand-neon transition-colors">
+              <a href="https://www.instagram.com/peekaboothpk" target="_blank" rel="noopener noreferrer" className="w-5 h-5 md:w-6 md:h-6 rounded-full bg-brand-neon text-white flex items-center justify-center hover:bg-white hover:text-brand-neon transition-colors" aria-label="Follow us on Instagram">
                 <Instagram size={10} className="md:w-3 md:h-3" />
               </a>
-              <a href="#" className="w-5 h-5 md:w-6 md:h-6 rounded-full bg-brand-neon text-white flex items-center justify-center hover:bg-white hover:text-brand-neon transition-colors">
+              <a href="#" className="w-5 h-5 md:w-6 md:h-6 rounded-full bg-brand-neon text-white flex items-center justify-center hover:bg-white hover:text-brand-neon transition-colors" aria-label="Follow us on Youtube">
                 <Youtube size={10} className="md:w-3 md:h-3" />
               </a>
             </div>
             <a 
               href="/get-a-quote" 
               className="h-full px-4 md:px-6 bg-brand-neon flex items-center justify-center text-[10px] md:text-xs font-bold text-white hover:bg-white hover:text-brand-neon transition-colors tracking-widest uppercase"
+              aria-label="Get a free quote"
             >
               Get A Quote
             </a>
@@ -126,7 +127,7 @@ export default function Navbar() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex items-center">
             {/* Logo */}
-            <Link href="/" className="flex items-center hover:scale-105 transition-transform duration-300 mr-12 xl:mr-16 shrink-0">
+            <Link href="/" className="flex items-center hover:scale-105 transition-transform duration-300 mr-12 xl:mr-16 shrink-0" aria-label="Peek-A-Booth PK Home">
               <Image 
                 src="/1.png" 
                 alt="Peek-A-Booth PK Logo" 
@@ -134,6 +135,7 @@ export default function Navbar() {
                 height={106}
                 className="h-9 md:h-12 lg:h-14 w-auto object-contain transition-all duration-300"
                 id="navbar-logo"
+                priority
               />
             </Link>
 
@@ -195,6 +197,8 @@ export default function Navbar() {
               <button
                 className="relative z-10 text-white hover:text-brand-neon transition-colors p-2"
                 onClick={() => setIsMobileOpen(!isMobileOpen)}
+                aria-label={isMobileOpen ? "Close menu" : "Open menu"}
+                aria-expanded={isMobileOpen}
               >
                 {isMobileOpen ? <X size={28} /> : <Menu size={28} />}
               </button>
@@ -298,13 +302,13 @@ export default function Navbar() {
             </a>
           </div>
           <div className="flex items-center gap-4 mt-4">
-             <a href="https://www.facebook.com/peekaboothpk" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/5 text-white flex items-center justify-center hover:bg-brand-neon hover:text-white transition-colors">
+             <a href="https://www.facebook.com/peekaboothpk" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/5 text-white flex items-center justify-center hover:bg-brand-neon hover:text-white transition-colors" aria-label="Facebook">
                <Facebook size={18} />
              </a>
-             <a href="https://www.instagram.com/peekaboothpk" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/5 text-white flex items-center justify-center hover:bg-brand-neon hover:text-white transition-colors">
+             <a href="https://www.instagram.com/peekaboothpk" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/5 text-white flex items-center justify-center hover:bg-brand-neon hover:text-white transition-colors" aria-label="Instagram">
                <Instagram size={18} />
              </a>
-             <a href="#" className="w-10 h-10 rounded-full bg-white/5 text-white flex items-center justify-center hover:bg-brand-neon hover:text-white transition-colors">
+             <a href="#" className="w-10 h-10 rounded-full bg-white/5 text-white flex items-center justify-center hover:bg-brand-neon hover:text-white transition-colors" aria-label="Youtube">
                <Youtube size={18} />
              </a>
           </div>

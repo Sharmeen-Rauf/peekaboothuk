@@ -49,6 +49,8 @@ export const metadata: Metadata = {
   },
 };
 
+import Script from "next/script";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -58,17 +60,18 @@ export default function RootLayout({
     <ClerkProvider>
       <html lang="en" className="scroll-smooth">
         <head>
-          <script async src="https://www.googletagmanager.com/gtag/js?id=G-K01M0D03KP"></script>
-          <script
-            dangerouslySetInnerHTML={{
-              __html: `
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', 'G-K01M0D03KP');
-              `,
-            }}
+          <Script
+            src="https://www.googletagmanager.com/gtag/js?id=G-K01M0D03KP"
+            strategy="lazyOnload"
           />
+          <Script id="google-analytics" strategy="lazyOnload">
+            {`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-K01M0D03KP');
+            `}
+          </Script>
           <MarketingPixels />
           <LocalBusinessSchema />
         </head>

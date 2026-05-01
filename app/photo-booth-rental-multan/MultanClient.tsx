@@ -75,6 +75,8 @@ export default function MultanClient() {
             fill
             className="object-cover opacity-40 grayscale brightness-75"
             priority
+            quality={90}
+            sizes="100vw"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-background"></div>
         </div>
