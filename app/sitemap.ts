@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/about-us',
     '/blogs',
     '/faqs',
+    '/locations',
     '/photo-booth-rental-karachi',
     '/photo-booth-rental-lahore',
     '/photo-booth-rental-islamabad',
