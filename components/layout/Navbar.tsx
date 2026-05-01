@@ -161,7 +161,7 @@ export default function Navbar() {
                         >
                           {link.dropdownItems?.map((item, i) => (
                             <Link key={item.name} href={item.href} onClick={() => setActiveDropdown(null)}
-                              className={`flex items-center justify-between px-5 py-3.5 text-sm font-semibold text-white/70 hover:text-white hover:bg-white/5 transition-all group ${i !== link.dropdownItems.length - 1 ? "border-b border-white/5" : ""}`}
+                              className={`flex items-center justify-between px-5 py-3.5 text-sm font-semibold text-white/70 hover:text-white hover:bg-white/5 transition-all group ${i !== (link.dropdownItems?.length || 0) - 1 ? "border-b border-white/5" : ""}`}
                             >
                               <span className="group-hover:text-brand-neon transition-colors tracking-wide">{item.name}</span>
                               <ArrowRight className="w-3.5 h-3.5 text-white/20 group-hover:text-brand-neon group-hover:translate-x-0.5 transition-all" />
