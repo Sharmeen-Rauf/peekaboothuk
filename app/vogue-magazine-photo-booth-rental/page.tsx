@@ -3,7 +3,7 @@ import MagazineClient from "./MagazineClient";
 import { FAQSchema, BreadcrumbSchema } from "@/components/seo/Schema";
 
 export const metadata: Metadata = {
-  title: "Vogue Magazine Photo Booth Rental Pakistan",
+  title: "Vogue Magazine Photo Booth Rental Pakistan | Peek-A-Booth PK",
   description: "Rent a Vogue Magazine photo booth rental in Pakistan. Custom covers, high-res prints & red carpet experience for weddings & events. Book your date now!",
   alternates: {
     canonical: "https://peekaboothpk.com/vogue-magazine-photo-booth-rental",

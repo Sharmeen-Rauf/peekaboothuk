@@ -12,17 +12,14 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://peekaboothpk.com'),
-  title: {
-    default: "Pakistan's #1 Photo Booth Rental | Peek-A-Booth PK",
-    template: "%s | Peek-A-Booth PK"
-  },
+  title: "Pakistan's #1 Photo Booth Rental | Peek-A-Booth PK",
   description: "Elevate your events with our high-end, immersive photo booth experiences. Serving luxury weddings, corporate events, and exclusive parties in Pakistan (Karachi, Lahore, Islamabad, Multan).",
   keywords: ["photo booth rental pakistan", "360 photo booth", "vogue magazine booth", "wedding photo booth karachi", "corporate event photo booth lahore"],
   openGraph: {
     type: "website",
     locale: "en_PK",
     url: "https://peekaboothpk.com",
-    title: "Peekabooth PK | Premium Photo Booth Rentals",
+    title: "Pakistan's #1 Photo Booth Rental | Peek-A-Booth PK",
     description: "Elevate your events with our high-end, immersive photo booth experiences. Serving luxury weddings, corporate events, and exclusive parties in Pakistan.",
     siteName: "Peekabooth PK",
     images: [{
@@ -34,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Peekabooth PK | Premium Photo Booth Rentals",
+    title: "Open Air Photo Booth Rental in Pakistan | Peek-A-Booth PK",
     description: "High-end photo booth rentals in Pakistan.",
     images: ["/premium-photobooth.png"],
   },
