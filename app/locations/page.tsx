@@ -3,7 +3,7 @@ import LocationsClient from "./LocationsClient";
 
 export const metadata: Metadata = {
   title: "Photo Booth Rental Locations in Pakistan",
-  description: "Peek-A-Booth PK provides premium photo booth rentals across Pakistan. Find our services in Karachi, Lahore, Islamabad & Multan. Book your city's photo booth today!",
+  description: "Find Peek-A-Booth PK photo booth rentals near you. We serve Karachi, Lahore, Islamabad, Multan & other major cities across Pakistan. Book your event today!",
   keywords: ["photo booth rental pakistan", "photo booth cities pakistan", "photo booth near me pakistan", "karachi photo booth", "lahore photo booth"],
 };
 

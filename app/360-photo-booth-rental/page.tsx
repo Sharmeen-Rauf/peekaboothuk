@@ -4,7 +4,7 @@ import { FAQSchema, BreadcrumbSchema } from "@/components/seo/Schema";
 
 export const metadata: Metadata = {
   title: "360 Photo Booth Rental Pakistan | Viral Slow-Motion Video",
-  description: "Book Pakistan's top 360 photo booth rental for weddings & events. Slow-motion video, branded overlays & instant sharing across all major cities. Book your date now!",
+  description: "Book Pakistan's top 360 photo booth rental for weddings & events. Slow-motion video, branded overlays & instant sharing across all major cities.",
   alternates: {
     canonical: "https://peekaboothpk.com/360-photo-booth-rental",
   }
@@ -18,8 +18,8 @@ const faqs = [
 ];
 
 const breadcrumbs = [
-  { name: "Home", item: "https://peekaboothpk.com" },
-  { name: "Photo Booth Rentals", item: "https://peekaboothpk.com/events" },
+  { name: "Lahore", item: "https://peekaboothpk.com/photo-booth-rental-lahore" },
+  { name: "Islamabad", item: "https://peekaboothpk.com/photo-booth-rental-islamabad" },
   { name: "360 Video Booth", item: "https://peekaboothpk.com/360-photo-booth-rental" }
 ];
 

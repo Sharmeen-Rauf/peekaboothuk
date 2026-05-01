@@ -51,8 +51,8 @@ const boothDropdown = [
 
 const locationsDropdown: DropdownItem[] = [
   { name: "Karachi", href: "/photo-booth-rental-karachi" },
-  { name: "Lahore", href: "/lahore-photo-booth-rental" },
-  { name: "Islamabad", href: "/islamabad-photo-booth-rental" },
+  { name: "Lahore", href: "/photo-booth-rental-lahore" },
+  { name: "Islamabad", href: "/photo-booth-rental-islamabad" },
   { name: "Multan", href: "/photo-booth-rental-multan" },
 ];
 
