@@ -399,7 +399,7 @@ export default function PricingClient() {
 
               <div className="grid grid-cols-2 gap-4">
                 {[
-                  { name: "Karachi", href: "/karachi-photo-booth-rental" },
+                  { name: "Karachi", href: "/photo-booth-rental-karachi" },
                   { name: "Lahore", href: "/lahore-photo-booth-rental" },
                   { name: "Islamabad", href: "/islamabad-photo-booth-rental" },
                   { name: "Multan", href: "/photo-booth-rental-multan" }

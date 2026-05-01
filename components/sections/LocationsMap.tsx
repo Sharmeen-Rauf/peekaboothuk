@@ -34,7 +34,7 @@ export default function LocationsMap() {
             </p>
             
             <p className="text-foreground/50 text-xs md:text-sm leading-loose md:leading-relaxed max-w-3xl mx-auto font-medium">
-              <Link href="/karachi-photo-booth-rental" className="hover:text-brand-neon transition-colors">Photo Booth Rental Karachi</Link> <span className="text-brand-neon mx-1">|</span> 
+              <Link href="/photo-booth-rental-karachi" className="hover:text-brand-neon transition-colors">Photo Booth Rental Karachi</Link> <span className="text-brand-neon mx-1">|</span> 
               <Link href="/lahore-photo-booth-rental" className="hover:text-brand-neon transition-colors">Photo Booth Rental Lahore</Link> <span className="text-brand-neon mx-1">|</span> 
               <Link href="/islamabad-photo-booth-rental" className="hover:text-brand-neon transition-colors">Photo Booth Rental Islamabad</Link> <span className="text-brand-neon mx-1">|</span> 
               <Link href="/photo-booth-rental-multan" className="hover:text-brand-neon transition-colors">Photo Booth Rental Multan</Link>

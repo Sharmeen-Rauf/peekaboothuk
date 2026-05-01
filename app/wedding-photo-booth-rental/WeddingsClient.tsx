@@ -325,7 +325,7 @@ export default function WeddingsClient() {
           
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { city: "Karachi", label: "Available for all events", icon: "🏙️", href: "/karachi-photo-booth-rental" },
+              { city: "Karachi", label: "Available for all events", icon: "🏙️", href: "/photo-booth-rental-karachi" },
               { city: "Lahore", label: "Pakistan's party capital", icon: "✨", href: "/lahore-photo-booth-rental" },
               { city: "Islamabad", label: "Corporate & private events", icon: "🏢", href: "/islamabad-photo-booth-rental" },
               { city: "Multan", label: "Now available!", icon: "🎉", href: "/photo-booth-rental-multan" }

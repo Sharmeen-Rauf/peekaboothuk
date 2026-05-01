@@ -125,10 +125,10 @@ export default function LocationsClient() {
                   </div>
 
                   <Link 
-                    href={`/get-a-quote?city=${city.slug}`}
+                    href={city.name === "Karachi" ? "/photo-booth-rental-karachi" : `/get-a-quote?city=${city.slug}`}
                     className="inline-flex items-center gap-3 text-brand-neon font-bold tracking-widest uppercase text-sm group"
                   >
-                    Book Photo Booth in {city.name} <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform" />
+                    {city.name === "Karachi" ? "Explore Karachi Services" : `Book Photo Booth in ${city.name}`} <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform" />
                   </Link>
                 </div>
               </motion.div>

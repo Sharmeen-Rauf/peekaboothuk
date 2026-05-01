@@ -276,7 +276,7 @@ export default function OpenAirPage() {
             {/* Stats grid */}
             <div className="grid grid-cols-2 gap-4">
               {[
-                { val: "Karachi", label: "Available for all events", icon: "🏙️", href: "/karachi-photo-booth-rental" },
+                { val: "Karachi", label: "Available for all events", icon: "🏙️", href: "/photo-booth-rental-karachi" },
                 { val: "Lahore", label: "Pakistan's party capital", icon: "✨", href: "/lahore-photo-booth-rental" },
                 { val: "Islamabad", label: "Corporate & private events", icon: "🏢", href: "/islamabad-photo-booth-rental" },
                 { val: "Multan", label: "Now available!", icon: "🎉", href: "/photo-booth-rental-multan" },
