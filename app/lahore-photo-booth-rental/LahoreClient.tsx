@@ -49,7 +49,7 @@ export default function LahoreClient() {
       <section className="relative h-[85vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image 
-            src="/lahore.png" 
+            src="/Gemini_Generated_Image_fe9tbife9tbife9t.png" 
             alt="Lahore Skyline Photo Booth" 
             fill 
             className="object-cover opacity-40 grayscale brightness-75"
@@ -73,7 +73,7 @@ export default function LahoreClient() {
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.2 }}
             className="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-[1.1] max-w-4xl mx-auto"
           >
-            Photo Booth Rental in Lahore
+            Photo Booth Rental Lahore for Unforgettable Events
           </motion.h1>
           
           <motion.p 
@@ -143,7 +143,7 @@ export default function LahoreClient() {
              </div>
              <div className="w-full lg:w-1/2">
                 <div className="relative aspect-video rounded-[2rem] overflow-hidden border border-white/10 group">
-                   <Image src="/lahore.png" alt="Why Lahore Loves Peek-A-Booth" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
+                   <Image src="/Gemini_Generated_Image_fe9tbife9tbife9t (1).png" alt="Why Lahore loves Peek-A-Booth" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 </div>
              </div>
@@ -163,7 +163,7 @@ export default function LahoreClient() {
               className="relative aspect-square lg:aspect-auto lg:h-[600px] rounded-[3rem] overflow-hidden group"
             >
               <Image 
-                src="/karachi-moments.png" 
+                src="/Gemini_Generated_Image_fe9tbife9tbife9t (2).png" 
                 alt="Lahore Photo Booth Moments" 
                 fill 
                 className="object-cover transition-transform duration-1000 group-hover:scale-105"
@@ -262,6 +262,7 @@ export default function LahoreClient() {
           <div className="flex flex-col lg:flex-row gap-20 items-center">
             <div className="w-full lg:w-1/2">
               <div className="relative aspect-square max-w-[500px] mx-auto bg-brand-neon/5 rounded-full flex items-center justify-center border border-white/5 p-12 overflow-hidden">
+                <Image src="/Gemini_Generated_Image_fe9tbife9tbife9t (3).png" alt="Lahore Area Coverage Map" fill className="object-contain opacity-20" />
                 <div className="absolute inset-0 border border-brand-neon/10 rounded-full animate-pulse" />
                 <MapPin className="w-32 h-32 text-brand-neon opacity-20 absolute" />
                 <div className="relative z-10 text-center">

@@ -1,10 +1,10 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, MapPin, CheckCircle2, Star, Camera, Zap, Heart, Utensils, Moon, Music, Sparkles } from "lucide-react";
+import { ArrowRight, MapPin, CheckCircle2, Star, Camera, Zap, Heart, Utensils, Moon, Music, Sparkles, Plus, Minus } from "lucide-react";
 import Contact from "@/components/sections/Contact";
 import Testimonials from "@/components/sections/Testimonials";
 
@@ -35,7 +35,7 @@ const islamabadBooths = [
   }
 ];
 
-const faqs = [
+const faqsData = [
   { q: "Do you offer photo booth rental near me in Islamabad?", a: "Yes! We cover all areas of Islamabad, from the main sectors (E, F, G, H) to Bahria Town and DHA. Fill out our quote form with your venue location and we'll confirm availability immediately." },
   { q: "How much does photo booth rental cost in Islamabad?", a: "Pricing depends on the booth type, event duration, and customisation. We offer flexible packages for every budget — contact us for a free, custom Islamabad quote." },
   { q: "How early should I book a photo booth in Islamabad?", a: "We recommend 2–4 weeks in advance. For major corporate events or wedding season, booking 4–6 weeks ahead is ideal to secure your preferred date." }
@@ -71,14 +71,14 @@ export default function IslamabadClient() {
           
           <motion.h1 
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.2 }}
-            className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-[1.1]"
+            className="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-[1.1] max-w-4xl mx-auto"
           >
-            Photo Booth Rental <br /> in <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Islamabad</span>
+            Photo Booth Rental in Islamabad
           </motion.h1>
           
           <motion.p 
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.4 }}
-            className="text-base md:text-lg text-foreground/80 mb-10 max-w-3xl mx-auto font-light leading-relaxed"
+            className="text-base md:text-lg text-foreground/80 mb-10 max-w-4xl mx-auto font-light leading-relaxed"
           >
             For high-end corporate events, government functions, and elite weddings in the capital city — we bring premium photo booth experiences to your venue.
           </motion.p>
@@ -89,13 +89,13 @@ export default function IslamabadClient() {
           >
             <Link href="/get-a-quote?city=islamabad" className="w-full sm:w-auto">
               <button className="w-full bg-brand-neon text-white font-bold text-base px-8 py-3 md:px-10 md:py-4 rounded-full hover:bg-brand-glow transition-all shadow-[0_0_30px_rgba(247,54,168,0.4)] group flex items-center justify-center">
-                Book Your Islamabad Booth
+                Book your Islamabad booth
                 <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
               </button>
             </Link>
             <Link href="#moments" className="w-full sm:w-auto">
               <button className="w-full bg-transparent border border-white/20 text-white font-bold text-base px-8 py-3 md:px-10 md:py-4 rounded-full hover:bg-white/10 transition-all flex items-center justify-center">
-                See the Experience
+                See the experience
               </button>
             </Link>
           </motion.div>
@@ -122,7 +122,7 @@ export default function IslamabadClient() {
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              className="relative aspect-square lg:aspect-auto lg:h-[700px] rounded-[3rem] overflow-hidden group"
+              className="relative aspect-square lg:aspect-auto lg:h-[600px] rounded-[3rem] overflow-hidden group"
             >
               <Image 
                 src="/karachi-moments.png" 
@@ -140,7 +140,7 @@ export default function IslamabadClient() {
                       </div>
                     ))}
                   </div>
-                  <span className="text-sm font-bold text-white/80 tracking-widest uppercase">Loved by 500+ Islamabad Events</span>
+                  <span className="text-sm font-bold text-white/80 tracking-widest uppercase">Loved by 500+ Islamabad events</span>
                 </div>
               </div>
             </motion.div>
@@ -149,9 +149,9 @@ export default function IslamabadClient() {
             <div className="space-y-10">
               <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                 <h2 className="text-3xl md:text-5xl font-black mb-6 leading-tight tracking-tight">
-                  Real Islamabad Events. <br/>
-                  <span className="text-brand-neon">Real Moments.</span> <br/>
-                  Captured Perfectly.
+                  Real Islamabad events. <br/>
+                  <span className="text-brand-neon">Real moments.</span> <br/>
+                  Captured perfectly.
                 </h2>
                 <p className="text-white/50 text-base md:text-lg leading-relaxed mb-10">
                   From high-profile corporate galas to elegant weddings, our photo booths turn every Islamabad gathering into an interactive experience your guests will never forget.
@@ -180,8 +180,8 @@ export default function IslamabadClient() {
               </div>
 
               <div className="pt-6">
-                <Link href="/get-a-quote?city=islamabad" className="inline-flex items-center gap-4 bg-brand-neon text-white px-10 py-5 rounded-full font-black text-sm tracking-widest uppercase hover:scale-105 transition-all shadow-xl">
-                  Book Your Islamabad Photo Booth <ArrowRight className="w-5 h-5" />
+                <Link href="/get-a-quote?city=islamabad" className="inline-flex items-center gap-4 bg-brand-neon text-white px-10 py-5 rounded-full font-black text-sm tracking-widest group shadow-xl">
+                  Book your Islamabad photo booth <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
             </div>
@@ -195,9 +195,9 @@ export default function IslamabadClient() {
           <div className="text-center mb-12">
             <motion.h2 
               initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-              className="text-3xl md:text-5xl font-black uppercase tracking-tight"
+              className="text-3xl md:text-5xl font-black tracking-tight"
             >
-              Islamabad Vibes, Built Into Every Event
+              Islamabad vibes, built into every event
             </motion.h2>
             <p className="text-white/40 mt-4 tracking-[0.2em] uppercase font-bold text-[10px] italic">Your event, your city, your vibe.</p>
           </div>
@@ -229,7 +229,7 @@ export default function IslamabadClient() {
       <section className="py-12 md:py-16">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-5xl font-black mb-6 uppercase tracking-tight">Our Islamabad Booth Lineup</h2>
+            <h2 className="text-3xl md:text-5xl font-black mb-6 tracking-tight">Our Islamabad booth lineup</h2>
             <p className="text-white/50 max-w-2xl mx-auto text-base md:text-lg">The most premium selection of photo experiences tailored for Islamabad events.</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -247,8 +247,8 @@ export default function IslamabadClient() {
                   <h3 className="text-lg font-bold mb-3">{booth.title}</h3>
                   <p className="text-white/60 mb-6 leading-relaxed text-[13px] line-clamp-3">{booth.desc}</p>
                   <div className="mt-auto">
-                    <Link href={`/${booth.slug}`} className="inline-flex items-center gap-2 text-brand-neon font-bold uppercase tracking-widest text-[10px] group/btn">
-                      Explore Experience <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                    <Link href={`/${booth.slug}`} className="inline-flex items-center gap-2 text-brand-neon font-bold tracking-widest text-[10px] group/btn">
+                      Explore experience <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
                     </Link>
                   </div>
                 </div>
@@ -277,13 +277,13 @@ export default function IslamabadClient() {
               <Sparkles className="w-8 h-8 text-brand-neon" />
             </div>
             <h2 className="text-3xl md:text-5xl font-black mb-8 tracking-tight leading-tight">
-              More Than Photos — <br/> It&apos;s an <span className="text-brand-neon">Experience</span> Your Guests Remember
+              More than photos — <br/> it&apos;s an <span className="text-brand-neon">experience</span> your guests remember
             </h2>
             <p className="text-white/60 text-base md:text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
               Don&apos;t just throw a party. Create a moment that lives on in the phones and hearts of every guest. Secure your date now.
             </p>
-            <Link href="/get-a-quote?city=islamabad" className="inline-flex items-center gap-4 bg-brand-neon text-white px-10 py-5 rounded-full font-black text-sm tracking-widest uppercase hover:scale-110 transition-all shadow-2xl">
-               Get Your Custom Quote <ArrowRight className="w-5 h-5" />
+            <Link href="/get-a-quote?city=islamabad" className="inline-flex items-center gap-4 bg-brand-neon text-white px-10 py-5 rounded-full font-black text-sm tracking-widest group shadow-2xl">
+               Get your custom quote <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
           </motion.div>
         </div>
@@ -294,17 +294,16 @@ export default function IslamabadClient() {
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="flex flex-col lg:flex-row gap-20 items-center">
             <div className="w-full lg:w-1/2">
-              <div className="relative aspect-square max-w-[500px] mx-auto bg-brand-neon/5 rounded-full flex items-center justify-center border border-white/5 p-12">
+              <div className="relative aspect-square max-w-[500px] mx-auto bg-brand-neon/5 rounded-full flex items-center justify-center border border-white/5 p-12 overflow-hidden">
                 <div className="absolute inset-0 border border-brand-neon/10 rounded-full animate-pulse" />
                 <MapPin className="w-32 h-32 text-brand-neon opacity-20 absolute" />
                 <div className="relative z-10 text-center">
-                   <h3 className="text-7xl font-black text-brand-neon mb-2">100%</h3>
-                   <p className="text-white/40 font-bold uppercase tracking-widest text-sm">Islamabad Coverage</p>
+                   <p className="text-white/40 font-bold uppercase tracking-widest text-sm">Islamabad coverage</p>
                 </div>
               </div>
             </div>
             <div className="w-full lg:w-1/2">
-              <h2 className="text-4xl font-black mb-8 leading-tight">Areas We Cover <br/> in Islamabad</h2>
+              <h2 className="text-4xl font-black mb-8 leading-tight">Areas we cover <br/> in Islamabad</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
                   "E-Sectors", "F-Sectors", "G-Sectors", "H-Sectors",
@@ -325,36 +324,40 @@ export default function IslamabadClient() {
       </section>
 
       {/* ━━ TESTIMONIALS (HOME STYLE) ━━ */}
-      <section className="py-12 md:py-16">
-        <Testimonials />
-      </section>
+      <Testimonials />
 
       {/* ━━ FAQ SECTION ━━ */}
       <section className="py-12 md:py-16 bg-white/[0.02]">
         <div className="container mx-auto px-6 max-w-4xl">
-          <h2 className="text-3xl md:text-5xl font-black mb-12 text-center uppercase tracking-tight">Islamabad FAQ</h2>
-          <div className="space-y-6">
-            {faqs.map((faq, i) => (
-              <motion.div 
-                key={i}
-                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-                className="bg-[#0a0a0a] border border-white/10 p-8 rounded-[2rem] hover:border-brand-neon/30 transition-all"
-              >
-                <h3 className="text-lg font-bold mb-3 flex items-center gap-3 text-brand-neon">
-                   <div className="w-7 h-7 rounded-full bg-brand-neon text-white flex items-center justify-center text-[10px]">?</div>
-                   {faq.q}
-                 </h3>
-                <p className="text-white/60 leading-relaxed pl-10 text-sm">{faq.a}</p>
-              </motion.div>
-            ))}
+          <h2 className="text-3xl md:text-5xl font-black mb-12 text-center tracking-tight">Islamabad FAQ</h2>
+          
+          <div className="space-y-4">
+            {faqsData.map((faq, i) => {
+              const [isOpen, setIsOpen] = useState(i === 0);
+              return (
+                <div key={i} className={`rounded-2xl border transition-all duration-300 overflow-hidden ${isOpen ? "border-brand-neon/40 bg-brand-neon/5" : "border-white/10 bg-[#0a0a0a] hover:border-white/20"}`}>
+                  <button onClick={() => setIsOpen(!isOpen)} className="w-full flex items-center justify-between px-6 py-5 text-left group">
+                    <span className={`font-semibold text-sm md:text-base transition-colors ${isOpen ? "text-brand-neon" : "text-white group-hover:text-brand-neon"}`}>{faq.q}</span>
+                    <div className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center ml-4 transition-all ${isOpen ? "bg-brand-neon text-white" : "bg-white/10 text-white/60"}`}>
+                      {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                    </div>
+                  </button>
+                  <AnimatePresence>
+                    {isOpen && (
+                      <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden">
+                        <p className="px-6 pb-6 text-white/60 text-sm leading-relaxed border-t border-white/5 pt-4">{faq.a}</p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* ━━ CONTACT FORM (HOME STYLE) ━━ */}
-      <section className="py-12 md:py-16">
-        <Contact />
-      </section>
+      <Contact />
 
     </div>
   );
