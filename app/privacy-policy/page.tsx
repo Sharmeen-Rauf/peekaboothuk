@@ -78,7 +78,7 @@ export default function PrivacyPage() {
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 uppercase">
             Privacy <span className="text-brand-neon">Policy</span>
           </h1>
-          <p className="text-white/50">Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })} ΓÇó Peek-A-Booth PK</p>
+          <p className="text-white/50">Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })} | Peek-A-Booth PK</p>
         </motion.div>
 
         {/* Content */}

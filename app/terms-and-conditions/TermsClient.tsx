@@ -76,7 +76,7 @@ export default function TermsClient() {
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 uppercase">
             Terms & <span className="text-brand-neon">Conditions</span>
           </h1>
-          <p className="text-white/50">Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })} ΓÇó Peek-A-Booth PK</p>
+          <p className="text-white/50">Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })} | Peek-A-Booth PK</p>
         </motion.div>
 
         {/* Content */}
@@ -130,9 +130,9 @@ export default function TermsClient() {
               For any questions or concerns regarding these Terms, please reach out to our team.
             </p>
             <div className="flex flex-wrap justify-center gap-6">
-              <a href="mailto:hello@peekaboothpk.com" className="flex items-center gap-3 bg-white/5 hover:bg-white/10 px-6 py-3 rounded-full transition-all border border-white/10">
+              <a href="mailto:info@peekaboothpk.com" className="flex items-center gap-3 bg-white/5 hover:bg-white/10 px-6 py-3 rounded-full transition-all border border-white/10">
                 <Mail className="w-4 h-4 text-brand-neon" />
-                <span className="text-sm font-medium">hello@peekaboothpk.com</span>
+                <span className="text-sm font-medium">info@peekaboothpk.com</span>
               </a>
               <a href="https://wa.me/923260760786" className="flex items-center gap-3 bg-white/5 hover:bg-white/10 px-6 py-3 rounded-full transition-all border border-white/10">
                 <Phone className="w-4 h-4 text-brand-neon" />

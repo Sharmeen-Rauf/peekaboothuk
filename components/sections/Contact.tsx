@@ -94,7 +94,7 @@ export default function Contact({ hideHeader = false }: ContactProps) {
                     <div className="w-10 h-10 rounded-full border border-border flex items-center justify-center bg-foreground/5 shrink-0 group-hover:border-brand-neon/50 transition-colors">
                       <Mail className="w-4 h-4 text-foreground group-hover:text-brand-neon transition-colors" />
                     </div>
-                    <span className="text-foreground font-medium text-sm md:text-base tracking-wide">hello@peekaboothpk.com</span>
+                    <span className="text-foreground font-medium text-sm md:text-base tracking-wide">info@peekaboothpk.com</span>
                   </div>
                   
                   <div className="flex items-center gap-4 group">
