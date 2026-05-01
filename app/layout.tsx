@@ -65,7 +65,7 @@ export default function RootLayout({
             href="/photo-booth-rental-herro.png"
             as="image"
             type="image/png"
-            fetchpriority="high"
+            fetchPriority="high"
           />
           <Script
             src="https://www.googletagmanager.com/gtag/js?id=G-K01M0D03KP"
