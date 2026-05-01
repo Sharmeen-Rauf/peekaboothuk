@@ -156,29 +156,76 @@ export default function PricingClient() {
   return (
     <div className="bg-[#050505] min-h-screen text-white selection:bg-brand-neon/30 pt-16">
       
-      {/* ━━━ HEADER ━━━ */}
-      <section className="relative overflow-hidden pb-8 pt-6">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-brand-neon/5 blur-[150px] rounded-full pointer-events-none" />
-        
-        <div className="container mx-auto px-6 relative z-10 text-center">
-          <motion.h3 
-            initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-            className="text-brand-neon font-bold tracking-[0.4em] uppercase text-xs mb-4"
+      {/* ━━ HERO SECTION ━━ */}
+      <section className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
+        <div className="absolute inset-0 z-0">
+          <Image src="/booth-setup-1.jpg" alt="Premium Photo Booth Setup" fill priority className="object-cover opacity-30" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-background" />
+        </div>
+
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          className="container mx-auto px-6 relative z-10 text-center"
+        >
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.3 }}
+            className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-6"
           >
             Pricing Guide
-          </motion.h3>
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }}
-            className="text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight leading-[1.1] mb-6"
+          </motion.p>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1]"
           >
-            Premium Photo Booth<br />
+            Premium Photo Booth <br className="hidden md:block" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Packages & Rates</span>
           </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }} className="text-white/70 text-base md:text-lg max-w-3xl mx-auto font-light leading-relaxed mb-10">
+
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="text-base md:text-xl text-foreground/80 mb-10 max-w-3xl mx-auto font-light leading-relaxed"
+          >
             Transparent pricing for the best photo booth experience in Pakistan. Choose your booth type and duration below.
           </motion.p>
-        </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col sm:flex-row justify-center gap-4"
+          >
+            <Link href="#packages" className="w-full sm:w-auto">
+              <button className="w-full bg-brand-neon text-white font-bold text-base px-8 py-3 md:px-10 md:py-4 rounded-full hover:bg-brand-glow transition-all shadow-[0_0_30px_rgba(247,54,168,0.4)] group flex items-center justify-center">
+                View Our Packages
+                <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+              </button>
+            </Link>
+          </motion.div>
+        </motion.div>
+
+        {/* Scroll indicator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 3.0, duration: 1.5 }}
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        >
+          <span className="text-xs uppercase tracking-widest text-foreground/40">Scroll</span>
+          <div className="w-[1px] h-12 bg-gradient-to-b from-foreground/40 to-transparent"></div>
+        </motion.div>
       </section>
+
+      {/* Add id to the pricing section to allow smooth scroll */}
+      <div id="packages" />
 
       {/* ━━━ PRICING CARDS ━━━ */}
       <section className="relative z-10 pb-12 pt-6">

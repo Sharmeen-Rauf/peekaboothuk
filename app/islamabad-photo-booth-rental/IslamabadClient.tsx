@@ -19,7 +19,7 @@ const Contact = dynamic(() => import("@/components/sections/Contact"));
 export default function IslamabadClient() {
   return (
     <div className="bg-black text-white">
-      {/* Hero Section */}
+      {/* HERO SECTION */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
         <div className="absolute inset-0 z-0">
           <Image 
@@ -32,11 +32,16 @@ export default function IslamabadClient() {
           <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-background"></div>
         </div>
 
-        <div className="container mx-auto px-6 relative z-10 text-center">
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          className="container mx-auto px-6 relative z-10 text-center"
+        >
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 1, delay: 0.3 }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-neon/10 border border-brand-neon/20 mb-6"
           >
             <MapPin className="w-4 h-4 text-brand-neon" />
@@ -46,10 +51,10 @@ export default function IslamabadClient() {
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.2 }}
-            className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-tight"
+            transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1]"
           >
-            Modern Sophistication for <br />
+            Modern Sophistication for <br className="hidden md:block" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">
               Events in Islamabad
             </span>
@@ -58,8 +63,8 @@ export default function IslamabadClient() {
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.4 }}
-            className="text-lg md:text-xl text-white/70 mb-10 max-w-3xl mx-auto font-light leading-relaxed"
+            transition={{ duration: 1.2, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="text-base md:text-xl text-foreground/80 mb-10 max-w-3xl mx-auto font-light leading-relaxed"
           >
             From executive corporate conferences at the Marriott to elegant garden weddings in E-7 and F-6 - we provide high-end photo booth experiences for the Capital.
           </motion.p>
@@ -67,22 +72,33 @@ export default function IslamabadClient() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.6 }}
+            transition={{ duration: 1.2, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col sm:flex-row justify-center gap-4"
           >
-            <Link href="/get-a-quote">
-              <Button size="lg" variant="primary" className="group">
+            <Link href="/get-a-quote" className="w-full sm:w-auto">
+              <button className="w-full bg-brand-neon text-white font-bold text-base px-8 py-3 md:px-10 md:py-4 rounded-full hover:bg-brand-glow transition-all shadow-[0_0_30px_rgba(247,54,168,0.4)] group flex items-center justify-center">
                 Book Your Islamabad Event
                 <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-              </Button>
+              </button>
             </Link>
-            <a href="tel:+923260760786">
-              <Button size="lg" variant="outline">
-                <Phone className="w-5 h-5 mr-2" /> Call Us Now
-              </Button>
+            <a href="tel:+923260760786" className="w-full sm:w-auto">
+              <button className="w-full bg-transparent border border-white/20 text-white font-bold text-base px-8 py-3 md:px-10 md:py-4 rounded-full hover:bg-white/10 transition-all flex items-center justify-center">
+                <Phone className="w-5 h-5 mr-2" /> +92 326 0760786
+              </button>
             </a>
           </motion.div>
-        </div>
+        </motion.div>
+
+        {/* Scroll indicator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 3.0, duration: 1.5 }}
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        >
+          <span className="text-xs uppercase tracking-widest text-foreground/40">Scroll</span>
+          <div className="w-[1px] h-12 bg-gradient-to-b from-foreground/40 to-transparent"></div>
+        </motion.div>
       </section>
 
       {/* Localized Content Section */}

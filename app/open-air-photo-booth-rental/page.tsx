@@ -1,19 +1,15 @@
+"use client";
+
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Phone, Calendar, MapPin, ChevronDown } from "lucide-react";
 import Contact from "@/components/sections/Contact";
 import OpenAirPageClient from "./OpenAirPageClient";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 
 import { FAQSchema, BreadcrumbSchema } from "@/components/seo/Schema";
-
-export const metadata: Metadata = {
-  title: "Open Air Photo Booth Rental in Karachi & Lahore | Peek-A-Booth PK",
-  description: "Rent a premium open air photo booth in Pakistan for your wedding, birthday, or corporate event. Spacious setup, instant prints & custom backdrops. Available in Karachi, Lahore, Islamabad & Multan.",
-  alternates: {
-    canonical: "https://peekaboothpk.com/open-air-photo-booth-rental",
-  }
-};
 
 const faqs = [
   { q: "What is an Open Air Photo Booth?", a: "Unlike traditional enclosed booths with curtains, an Open Air Photo Booth consists of a freestanding camera tower and a separate backdrop. This allows more people to fit into a single photo and provides a highly engaging, social experience for other guests watching." },
@@ -78,14 +74,19 @@ const highlights = [
 ];
 
 export default function OpenAirPage() {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
+  const opacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
+
   return (
     <>
       <BreadcrumbSchema items={breadcrumbs} />
       <FAQSchema faqs={faqs} />
       <main className="min-h-screen bg-black text-white">
 
-      {/* ΓöÇΓöÇ HERO ΓöÇΓöÇ */}
-      <section className="relative min-h-[90vh] flex items-center overflow-hidden">
+      {/* ━━ HERO SECTION ━━ */}
+      <section ref={ref} className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
         <div className="absolute inset-0 z-0">
           <Image
             src="/premium-photobooth.png"
@@ -95,33 +96,71 @@ export default function OpenAirPage() {
             className="object-cover opacity-40"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-black/60" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/30" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-background" />
         </div>
-        <div className="container mx-auto px-6 max-w-5xl relative z-10 pt-32 pb-20 text-center">
-          <p className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-4">Open Air Photo Booth</p>
-          <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-5">
-            Open Air Photo Booth{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-neon to-brand-glow">Rental in Pakistan</span>
-          </h1>
-          <p className="text-white/70 text-base md:text-lg max-w-3xl mx-auto mb-8 leading-relaxed font-light">
-            Looking for a spacious, fun, and stylish photo booth for your next event? Our Open Air Photo Booth Rental is Pakistan's most popular choice for weddings, corporate events, birthday parties, and family gatherings. With no enclosed walls, the open air setup allows for large group shots, flexible backdrops, and a truly social experience that keeps your guests entertained.
-          </p>
-          <div className="flex flex-wrap gap-4 justify-center">
-            <Link
-              href="/get-a-quote"
-              className="inline-flex items-center gap-2 bg-brand-neon hover:bg-brand-glow text-white px-7 py-3.5 rounded-full font-bold text-sm transition-all shadow-[0_0_25px_rgba(247,54,168,0.4)] group"
-            >
-              Get A Quote <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+
+        <motion.div 
+          style={{ y, opacity }}
+          className="container mx-auto px-6 relative z-10 text-center"
+        >
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.3 }}
+            className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-6"
+          >
+            Classic Social Fun
+          </motion.p>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1]"
+          >
+            Open Air Photo Booth <br className="hidden md:block" />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Rental in Pakistan</span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="text-base md:text-xl text-foreground/80 mb-10 max-w-3xl mx-auto font-light leading-relaxed"
+          >
+            Looking for a spacious, fun, and stylish photo booth for your next event? Our Open Air Photo Booth Rental is Pakistan&apos;s most popular choice for weddings, corporate events, and family gatherings.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col sm:flex-row justify-center gap-4"
+          >
+            <Link href="/get-a-quote" className="w-full sm:w-auto">
+              <button className="w-full bg-brand-neon text-white font-bold text-base px-8 py-3 md:px-10 md:py-4 rounded-full hover:bg-brand-glow transition-all shadow-[0_0_30px_rgba(247,54,168,0.4)] group flex items-center justify-center">
+                Book Your Open Air Booth
+                <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+              </button>
             </Link>
-            <a
-              href="tel:+923260760786"
-              className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white px-7 py-3.5 rounded-full font-bold text-sm transition-all backdrop-blur-sm"
-            >
-              <Phone className="w-4 h-4" /> +92 326 0760786
+            <a href="tel:+923260760786" className="w-full sm:w-auto">
+              <button className="w-full bg-transparent border border-white/20 text-white font-bold text-base px-8 py-3 md:px-10 md:py-4 rounded-full hover:bg-white/10 transition-all flex items-center justify-center">
+                <Phone className="w-5 h-5 mr-2" /> +92 326 0760786
+              </button>
             </a>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
+
+        {/* Scroll indicator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 3.0, duration: 1.5 }}
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        >
+          <span className="text-xs uppercase tracking-widest text-foreground/40">Scroll</span>
+          <div className="w-[1px] h-12 bg-gradient-to-b from-foreground/40 to-transparent"></div>
+        </motion.div>
       </section>
 
       {/* ΓöÇΓöÇ ABOUT / CLASSIC FUN ΓöÇΓöÇ */}

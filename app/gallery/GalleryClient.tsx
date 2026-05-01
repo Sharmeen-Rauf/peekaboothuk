@@ -157,54 +157,71 @@ export default function GalleryClient() {
   return (
     <div className="bg-black text-white">
 
-      {/* ΓöÇΓöÇ HERO ΓöÇΓöÇ */}
-      <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
+      {/* ━━ HERO SECTION ━━ */}
+      <section className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
         <div className="absolute inset-0 z-0">
           <Image src="/booth-setup-4.jpg" alt="Photo Booth Gallery" fill priority sizes="100vw" className="object-cover opacity-35" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#050505] via-[#050505]/80 to-[#050505]" />
-          <motion.div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full pointer-events-none"
-            style={{ background: "radial-gradient(circle, rgba(247,54,168,0.12) 0%, transparent 70%)" }}
-            animate={{ scale: [1, 1.1, 1] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }} />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-background" />
         </div>
 
-        {/* Film grain */}
-        <div className="absolute inset-0 z-10 pointer-events-none opacity-[0.025]"
-          style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")", backgroundSize: "128px" }} />
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          className="container mx-auto px-6 relative z-10 text-center"
+        >
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.3 }}
+            className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-6 flex items-center justify-center gap-2"
+          >
+            <Star className="w-3 h-3" /> Real Events, Real Moments
+          </motion.p>
 
-        {/* Floating particles */}
-        {[...Array(8)].map((_, i) => (
-          <motion.div key={i} className="absolute rounded-full bg-brand-neon/20 pointer-events-none z-5"
-            style={{ width: Math.random() * 5 + 2, height: Math.random() * 5 + 2, left: `${10 + Math.random() * 80}%`, top: `${10 + Math.random() * 80}%` }}
-            animate={{ y: [0, -40, 0], opacity: [0, 1, 0] }}
-            transition={{ duration: 3 + Math.random() * 4, repeat: Infinity, delay: Math.random() * 3, ease: "easeInOut" }} />
-        ))}
-
-        <div className="container mx-auto px-6 max-w-3xl relative z-20 text-center pt-32 pb-20">
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3 }}>
-            <div className="inline-flex items-center gap-2 bg-brand-neon/10 border border-brand-neon/30 text-brand-neon text-xs font-bold tracking-[0.4em] uppercase px-5 py-2 rounded-full mb-6">
-              <Star className="w-3 h-3" /> Real Events, Real Moments
-            </div>
-          </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] mb-5">
-            Our Photo Booth Gallery - <br />
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1]"
+          >
+            Our Photo Booth Gallery <br className="hidden md:block" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Real Smiles Captured</span>
           </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.7 }}
-            className="text-base md:text-lg text-white/70 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
-            Scroll through hundreds of stunning photos and videos captured at our photo booth events across Pakistan. From grand wedding celebrations to intimate birthday parties, corporate events to Eid gatherings - every image tells a story.
+
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="text-base md:text-xl text-foreground/80 mb-10 max-w-3xl mx-auto font-light leading-relaxed"
+          >
+            Scroll through hundreds of stunning photos and videos captured at our photo booth events across Pakistan. Every image tells a story.
           </motion.p>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.9 }} className="flex flex-wrap gap-4 justify-center">
-            <Link href="/get-a-quote" className="inline-flex items-center gap-2 bg-brand-neon hover:bg-brand-glow text-white px-7 py-3.5 rounded-full font-bold text-sm transition-all shadow-[0_0_30px_rgba(247,54,168,0.5)] group">
-              Book Your Photo Booth Now <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col sm:flex-row justify-center gap-4"
+          >
+            <Link href="/get-a-quote" className="w-full sm:w-auto">
+              <button className="w-full bg-brand-neon text-white font-bold text-base px-8 py-3 md:px-10 md:py-4 rounded-full hover:bg-brand-glow transition-all shadow-[0_0_30px_rgba(247,54,168,0.4)] group flex items-center justify-center">
+                Book Your Photo Booth Now
+                <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+              </button>
             </Link>
           </motion.div>
-        </div>
+        </motion.div>
 
         {/* Scroll indicator */}
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2, duration: 1 }} className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20">
-          <span className="text-[10px] tracking-[0.4em] text-white/30 uppercase">Explore</span>
-          <motion.div className="w-px h-10 bg-gradient-to-b from-brand-neon/60 to-transparent" animate={{ scaleY: [0, 1, 0] }} transition={{ duration: 1.5, repeat: Infinity }} />
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 3.0, duration: 1.5 }}
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        >
+          <span className="text-xs uppercase tracking-widest text-foreground/40">Scroll</span>
+          <div className="w-[1px] h-12 bg-gradient-to-b from-foreground/40 to-transparent"></div>
         </motion.div>
       </section>
 
