@@ -25,7 +25,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       {pathname === "/" && <Loader />}
       <Navbar />
       <main className="flex-grow flex flex-col relative z-10">{children}</main>
-      {showWidgets[0] && <FloatingWidgets />}
+      {showWidgets && <FloatingWidgets />}
       <Footer />
     </>
   );
