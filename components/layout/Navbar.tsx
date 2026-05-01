@@ -41,7 +41,6 @@ const navLinks = [
   { name: "AI STUDIO", href: "/ai-studio", icon: true },
   { name: "EVENTS", href: "/events" },
   { name: "PRICING", href: "/pricing" },
-  { name: "CLIENT PORTAL", href: "/portal/dashboard", icon: false },
 ];
 
 export default function Navbar() {
