@@ -101,7 +101,7 @@ export default function IslamabadClient() {
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.4 }}
             className="text-base md:text-lg text-foreground/80 mb-10 max-w-4xl mx-auto font-light leading-relaxed"
           >
-            Islamabad&apos;s events are known for their elegance and sophistication — and Peek-A-Booth PK delivers photo booth experiences that match that standard perfectly. As one of Pakistan&apos;s most prestigious cities for corporate events, government functions, and high-end weddings, Islamabad deserves nothing less than the best.
+            Islamabad&apos;s events are known for their elegance and sophistication — and Peek-A-Booth PK delivers photo booth experiences that match that standard perfectly.
           </motion.p>
           
           <motion.div 

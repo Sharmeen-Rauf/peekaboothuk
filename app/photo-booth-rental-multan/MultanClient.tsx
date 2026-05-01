@@ -65,21 +65,21 @@ const multanTestimonials = [
 export default function MultanClient() {
   return (
     <div className="bg-[#050505] min-h-screen text-white selection:bg-brand-neon/30 pt-16">
-      
+
       {/* ━━ HERO SECTION ━━ */}
       <section className="relative h-[85vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <Image 
-            src="/multan.png" 
-            alt="Multan Skyline Photo Booth" 
-            fill 
+          <Image
+            src="/multan.png"
+            alt="Multan Skyline Photo Booth"
+            fill
             className="object-cover opacity-40 grayscale brightness-75"
             priority
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-background"></div>
         </div>
 
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
@@ -89,22 +89,22 @@ export default function MultanClient() {
             <span className="w-10 h-px bg-brand-neon" />
             <span className="text-brand-neon font-bold tracking-[0.3em] uppercase text-[10px]">Multan&apos;s #1 Photo Experience</span>
           </motion.div>
-          
-          <motion.h1 
+
+          <motion.h1
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.2 }}
             className="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-[1.1] max-w-6xl mx-auto"
           >
-            Photo Booth Rental in Multan — Premium Experiences in the City of Saints
+            Photo Booth Rental Multan – Premium Event Experiences
           </motion.h1>
-          
-          <motion.p 
+
+          <motion.p
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.4 }}
             className="text-base md:text-lg text-foreground/80 mb-10 max-w-4xl mx-auto font-light leading-relaxed"
           >
             Peek-A-Booth PK is proud to bring Pakistan&apos;s most premium photo booth rental services to Multan — the City of Saints. Known for its warm hospitality, rich culture, and vibrant celebrations, Multan deserves a photo booth company that matches its spirit.
           </motion.p>
-          
-          <motion.div 
+
+          <motion.div
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.6 }}
             className="flex flex-col sm:flex-row justify-center gap-4"
           >
@@ -127,36 +127,36 @@ export default function MultanClient() {
       <section className="py-12 md:py-16 relative overflow-hidden bg-white/[0.02] border-y border-white/5">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="flex flex-col lg:flex-row gap-16 items-center">
-             <div className="w-full lg:w-1/2">
-                <motion.h2 initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="text-3xl md:text-5xl font-black mb-8 leading-tight tracking-tight">
-                  Peek-A-Booth PK in Multan <br/><span className="text-brand-neon">— What We Offer</span>
-                </motion.h2>
-                <ul className="space-y-4">
-                  {[
-                    "Full range of premium photo booths available in Multan",
-                    "Serving all major areas: Cantt, Gulgasht Colony, Shah Rukn-e-Alam, New Multan & more",
-                    "Professional team with the same quality and service as our major city operations",
-                    "Customised setups for Multani weddings, corporate events, and celebrations",
-                    "Competitive pricing with flexible packages for every budget"
-                  ].map((point, i) => (
-                    <motion.li key={i} initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.1 }} className="flex items-start gap-3">
-                       <CheckCircle2 className="w-5 h-5 text-brand-neon shrink-0 mt-1" />
-                       <span className="text-white/80 font-medium">{point}</span>
-                    </motion.li>
-                  ))}
-                </ul>
-                <div className="mt-10">
-                   <Link href="/get-a-quote?city=multan" className="inline-flex items-center gap-3 bg-brand-neon text-white px-8 py-4 rounded-full font-bold text-sm hover:scale-105 transition-all">
-                      Get a Multan quote <ArrowRight className="w-5 h-5" />
-                   </Link>
-                </div>
-             </div>
-             <div className="w-full lg:w-1/2">
-                <div className="relative aspect-video rounded-[2rem] overflow-hidden border border-white/10 group">
-                   <Image src="/multan.png" alt="Why Multan chooses Peek-A-Booth" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
-                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                </div>
-             </div>
+            <div className="w-full lg:w-1/2">
+              <motion.h2 initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="text-3xl md:text-5xl font-black mb-8 leading-tight tracking-tight">
+                Peek-A-Booth PK in Multan <br /><span className="text-brand-neon">— What We Offer</span>
+              </motion.h2>
+              <ul className="space-y-4">
+                {[
+                  "Full range of premium photo booths available in Multan",
+                  "Serving all major areas: Cantt, Gulgasht Colony, Shah Rukn-e-Alam, New Multan & more",
+                  "Professional team with the same quality and service as our major city operations",
+                  "Customised setups for Multani weddings, corporate events, and celebrations",
+                  "Competitive pricing with flexible packages for every budget"
+                ].map((point, i) => (
+                  <motion.li key={i} initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.1 }} className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-brand-neon shrink-0 mt-1" />
+                    <span className="text-white/80 font-medium">{point}</span>
+                  </motion.li>
+                ))}
+              </ul>
+              <div className="mt-10">
+                <Link href="/get-a-quote?city=multan" className="inline-flex items-center gap-3 bg-brand-neon text-white px-8 py-4 rounded-full font-bold text-sm hover:scale-105 transition-all">
+                  Get a Multan quote <ArrowRight className="w-5 h-5" />
+                </Link>
+              </div>
+            </div>
+            <div className="w-full lg:w-1/2">
+              <div className="relative aspect-video rounded-[2rem] overflow-hidden border border-white/10 group">
+                <Image src="/multan.png" alt="Why Multan chooses Peek-A-Booth" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -166,23 +166,23 @@ export default function MultanClient() {
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
             {/* Visual Storytelling Grid */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               className="relative aspect-square lg:aspect-auto lg:h-[600px] rounded-[3rem] overflow-hidden group"
             >
-              <Image 
-                src="/karachi-moments.png" 
-                alt="Multan Photo Booth Moments" 
-                fill 
+              <Image
+                src="/karachi-moments.png"
+                alt="Multan Photo Booth Moments"
+                fill
                 className="object-cover transition-transform duration-1000 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
               <div className="absolute bottom-10 left-10 right-10">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="flex -space-x-3">
-                    {[1,2,3,4].map(i => (
+                    {[1, 2, 3, 4].map(i => (
                       <div key={i} className="w-10 h-10 rounded-full border-2 border-brand-neon overflow-hidden">
                         <Image src={`/booth-setup-${i}.jpg`} alt="User" width={40} height={40} className="object-cover" />
                       </div>
@@ -197,7 +197,7 @@ export default function MultanClient() {
             <div className="space-y-8">
               <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                 <h2 className="text-3xl md:text-5xl font-black mb-6 leading-tight tracking-tight">
-                  Photo booth rental <br/>
+                  Photo booth rental <br />
                   <span className="text-brand-neon">for Multan events</span>
                 </h2>
                 <ul className="space-y-4 mb-8">
@@ -208,11 +208,11 @@ export default function MultanClient() {
                     { title: "Party Photo Booth Multan", desc: "Eid, family gatherings, and private events" }
                   ].map((item, i) => (
                     <li key={i} className="flex items-center gap-3">
-                       <Zap className="w-5 h-5 text-brand-neon" />
-                       <div>
-                          <span className="font-bold text-white tracking-tight">{item.title}</span>
-                          <span className="text-white/40 text-sm ml-2">— {item.desc}</span>
-                       </div>
+                      <Zap className="w-5 h-5 text-brand-neon" />
+                      <div>
+                        <span className="font-bold text-white tracking-tight">{item.title}</span>
+                        <span className="text-white/40 text-sm ml-2">— {item.desc}</span>
+                      </div>
                     </li>
                   ))}
                 </ul>
@@ -237,7 +237,7 @@ export default function MultanClient() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {multanBooths.map((booth, i) => (
-              <motion.div 
+              <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
                 className="group relative bg-[#0a0a0a] border border-white/10 rounded-3xl overflow-hidden hover:border-brand-neon/30 transition-all flex flex-col h-full"
@@ -259,9 +259,9 @@ export default function MultanClient() {
             ))}
           </div>
           <div className="text-center mt-12">
-             <Link href="/photo-booths" className="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-8 py-4 rounded-full font-bold text-sm hover:bg-white/10 transition-all">
-                Explore all Multan booths <ArrowRight className="w-4 h-4" />
-             </Link>
+            <Link href="/photo-booths" className="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-8 py-4 rounded-full font-bold text-sm hover:bg-white/10 transition-all">
+              Explore all Multan booths <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>
@@ -275,17 +275,17 @@ export default function MultanClient() {
                 <div className="absolute inset-0 border border-brand-neon/10 rounded-full animate-pulse" />
                 <MapPin className="w-32 h-32 text-brand-neon opacity-20 absolute" />
                 <div className="relative z-10 text-center">
-                   <p className="text-white/40 font-bold uppercase tracking-widest text-sm">Multan coverage</p>
+                  <p className="text-white/40 font-bold uppercase tracking-widest text-sm">Multan coverage</p>
                 </div>
               </div>
             </div>
             <div className="w-full lg:w-1/2">
-              <h2 className="text-4xl font-black mb-8 leading-tight tracking-tight">Areas we cover <br/> in Multan</h2>
+              <h2 className="text-4xl font-black mb-8 leading-tight tracking-tight">Areas we cover <br /> in Multan</h2>
               <p className="text-white/60 mb-8">We provide photo booth rental services across all major areas of Multan, including:</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
-                  "Multan Cantt", "Gulgasht Colony", "Shah Rukn-e-Alam Colony", 
-                  "New Multan and Model Town", "Bosan Road and surrounding areas", 
+                  "Multan Cantt", "Gulgasht Colony", "Shah Rukn-e-Alam Colony",
+                  "New Multan and Model Town", "Bosan Road and surrounding areas",
                   "Chungi Amarsidhu and Vehari Road areas"
                 ].map(area => (
                   <div key={area} className="flex items-center gap-3 bg-white/5 p-4 rounded-2xl border border-white/5">
@@ -296,7 +296,7 @@ export default function MultanClient() {
               </div>
               <div className="mt-8">
                 <Link href="/get-a-quote?city=multan" className="inline-flex items-center gap-2 bg-brand-neon text-white px-8 py-4 rounded-full font-bold text-sm shadow-xl group">
-                    Check Multan availability <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  Check Multan availability <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
             </div>
@@ -311,9 +311,9 @@ export default function MultanClient() {
       <section className="py-12 md:py-16 bg-white/[0.02]">
         <div className="container mx-auto px-6 max-w-4xl">
           <div className="text-center mb-16">
-             <h2 className="text-3xl md:text-5xl font-black tracking-tight">Multan FAQ</h2>
+            <h2 className="text-3xl md:text-5xl font-black tracking-tight">Multan FAQ</h2>
           </div>
-          
+
           <div className="space-y-4">
             {faqsData.map((faq, i) => {
               const [isOpen, setIsOpen] = useState(i === 0);
@@ -338,9 +338,9 @@ export default function MultanClient() {
           </div>
 
           <div className="text-center mt-12">
-             <Link href="/get-a-quote?city=multan" className="inline-flex items-center gap-4 bg-brand-neon text-white px-10 py-5 rounded-full font-black text-sm tracking-widest group shadow-xl">
-                Book photo booth rental Multan <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-             </Link>
+            <Link href="/get-a-quote?city=multan" className="inline-flex items-center gap-4 bg-brand-neon text-white px-10 py-5 rounded-full font-black text-sm tracking-widest group shadow-xl">
+              Book photo booth rental Multan <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </Link>
           </div>
         </div>
       </section>
