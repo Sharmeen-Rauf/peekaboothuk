@@ -300,7 +300,7 @@ export default function PricingClient() {
                         : "bg-white/10 border border-white/20 text-white hover:bg-white/20"
                     }`}
                   >
-                    SELECT {selectedHours[plan.name]} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    BOOK NOW <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
               </motion.div>
@@ -446,16 +446,15 @@ export default function PricingClient() {
 
               <div className="grid grid-cols-2 gap-4">
                 {[
-                  { name: "Karachi", href: "/photo-booth-rental-karachi" },
-                  { name: "Lahore", href: "/lahore-photo-booth-rental" },
-                  { name: "Islamabad", href: "/islamabad-photo-booth-rental" },
-                  { name: "Multan", href: "/photo-booth-rental-multan" }
+                  { name: "Karachi", href: "/photo-booth-rental-karachi", img: "/karachi_cityscape_photo_booth_1777593495920.png" },
+                  { name: "Lahore", href: "/lahore-photo-booth-rental", img: "/lahore_cityscape_photo_booth_1777593523477.png" },
+                  { name: "Islamabad", href: "/islamabad-photo-booth-rental", img: "/islamabad_cityscape_photo_booth_1777593552039.png" },
+                  { name: "Multan", href: "/photo-booth-rental-multan", img: "/multan_cityscape_photo_booth_1777593576583.png" }
                 ].map((city) => (
-                  <Link key={city.name} href={city.href} className="flex flex-col p-6 bg-white/5 border border-white/10 rounded-3xl hover:border-brand-neon/40 transition-all group">
-                    <div className="w-8 h-8 rounded-full bg-brand-neon/20 text-brand-neon flex items-center justify-center mb-4 group-hover:bg-brand-neon group-hover:text-white transition-all">
-                      <Plus size={16} />
-                    </div>
-                    <span className="font-bold text-sm tracking-wide uppercase text-white/60 group-hover:text-white transition-colors">{city.name}</span>
+                  <Link key={city.name} href={city.href} className="relative flex flex-col p-6 bg-[#0d0d0d] border border-white/10 rounded-3xl hover:border-brand-neon/40 transition-all group overflow-hidden h-40 items-center justify-center text-center">
+                    <Image src={city.img} alt={city.name} fill className="object-cover opacity-20 group-hover:opacity-40 transition-opacity" />
+                    <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors" />
+                    <span className="relative z-10 font-bold text-xl tracking-wide uppercase text-white/90 group-hover:text-brand-neon group-hover:scale-110 transition-all duration-300">{city.name}</span>
                   </Link>
                 ))}
               </div>

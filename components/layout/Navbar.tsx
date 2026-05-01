@@ -34,9 +34,17 @@ const boothDropdown = [
   },
 ];
 
+const locationsDropdown = [
+  { name: "Karachi", href: "/photo-booth-rental-karachi" },
+  { name: "Lahore", href: "/lahore-photo-booth-rental" },
+  { name: "Islamabad", href: "/islamabad-photo-booth-rental" },
+  { name: "Multan", href: "/photo-booth-rental-multan" },
+];
+
 const navLinks = [
   { name: "HOME", href: "/" },
-  { name: "PHOTO BOOTHS", href: "/photo-booths", hasDropdown: true },
+  { name: "PHOTO BOOTHS", href: "/photo-booths", hasDropdown: true, dropdownItems: boothDropdown },
+  { name: "LOCATIONS", href: "/locations", hasDropdown: true, dropdownItems: locationsDropdown },
   { name: "AI STUDIO", href: "/ai-studio", icon: true },
   { name: "EVENTS", href: "/events" },
   { name: "PRICING", href: "/pricing" },
@@ -45,8 +53,8 @@ const navLinks = [
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const [isMobileBoothOpen, setIsMobileBoothOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [activeMobileSubmenu, setActiveMobileSubmenu] = useState<string | null>(null);
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -121,26 +129,26 @@ export default function Navbar() {
                   <div
                     key={link.name}
                     className="relative"
-                    onMouseEnter={() => setDropdownOpen(true)}
-                    onMouseLeave={() => setDropdownOpen(false)}
+                    onMouseEnter={() => setActiveDropdown(link.name)}
+                    onMouseLeave={() => setActiveDropdown(null)}
                   >
                     <Link href={link.href} className="text-[11px] xl:text-xs font-extrabold tracking-[0.2em] text-white/90 hover:text-brand-neon transition-colors flex items-center gap-1 group relative py-2">
                       {link.name}
-                      <ChevronDown size={14} className={`mt-0.5 transition-transform duration-300 ${dropdownOpen ? "rotate-180 text-brand-neon" : ""}`} />
-                      <span className={`absolute bottom-0 left-0 h-[2px] bg-brand-neon transition-all duration-300 ${dropdownOpen ? "w-full" : "w-0 group-hover:w-full"}`}></span>
+                      <ChevronDown size={14} className={`mt-0.5 transition-transform duration-300 ${activeDropdown === link.name ? "rotate-180 text-brand-neon" : ""}`} />
+                      <span className={`absolute bottom-0 left-0 h-[2px] bg-brand-neon transition-all duration-300 ${activeDropdown === link.name ? "w-full" : "w-0 group-hover:w-full"}`}></span>
                     </Link>
                     <AnimatePresence>
-                      {dropdownOpen && (
+                      {activeDropdown === link.name && (
                         <motion.div
                           initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }}
                           transition={{ duration: 0.18, ease: "easeOut" }}
                           className="absolute top-full left-0 mt-3 w-72 bg-[#0d0d0d] border border-white/10 rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.8)] overflow-hidden z-50 py-2"
                         >
-                          {boothDropdown.map((booth, i) => (
-                            <Link key={booth.name} href={booth.href} onClick={() => setDropdownOpen(false)}
-                              className={`flex items-center justify-between px-5 py-3.5 text-sm font-semibold text-white/70 hover:text-white hover:bg-white/5 transition-all group ${i !== boothDropdown.length - 1 ? "border-b border-white/5" : ""}`}
+                          {link.dropdownItems?.map((item, i) => (
+                            <Link key={item.name} href={item.href} onClick={() => setActiveDropdown(null)}
+                              className={`flex items-center justify-between px-5 py-3.5 text-sm font-semibold text-white/70 hover:text-white hover:bg-white/5 transition-all group ${i !== link.dropdownItems.length - 1 ? "border-b border-white/5" : ""}`}
                             >
-                              <span className="group-hover:text-brand-neon transition-colors tracking-wide">{booth.name}</span>
+                              <span className="group-hover:text-brand-neon transition-colors tracking-wide">{item.name}</span>
                               <ArrowRight className="w-3.5 h-3.5 text-white/20 group-hover:text-brand-neon group-hover:translate-x-0.5 transition-all" />
                             </Link>
                           ))}
@@ -148,7 +156,6 @@ export default function Navbar() {
                       )}
                     </AnimatePresence>
                   </div>
-
                 ) : (
                   <Link
                     key={link.name}
@@ -222,26 +229,28 @@ export default function Navbar() {
                     {link.name}
                   </Link>
                   <button
-                    onClick={() => setIsMobileBoothOpen(!isMobileBoothOpen)}
+                    onClick={() => setActiveMobileSubmenu(activeMobileSubmenu === link.name ? null : link.name)}
                     className="text-white/80 hover:text-brand-neon transition-colors"
-                    aria-label="Toggle photo booths submenu"
+                    aria-label={`Toggle ${link.name} submenu`}
                   >
-                    <ChevronDown size={20} className={`transition-transform duration-300 ${isMobileBoothOpen ? "rotate-180 text-brand-neon" : ""}`} />
+                    <ChevronDown size={20} className={`transition-transform duration-300 ${activeMobileSubmenu === link.name ? "rotate-180 text-brand-neon" : ""}`} />
                   </button>
                 </div>
                 <AnimatePresence>
-                  {isMobileBoothOpen && (
+                  {activeMobileSubmenu === link.name && (
                     <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
                       <div className="pb-4 pl-4 flex flex-col gap-1">
-                        {boothDropdown.map((booth) => (
-                          <Link key={booth.name} href={booth.href}
-                            onClick={() => { setIsMobileOpen(false); setIsMobileBoothOpen(false); }}
+                        {link.dropdownItems?.map((item) => (
+                          <Link key={item.name} href={item.href}
+                            onClick={() => { setIsMobileOpen(false); setActiveMobileSubmenu(null); }}
                             className="flex items-center gap-3 py-3 px-3 rounded-xl hover:bg-white/5 transition-colors group"
                           >
-                            <div className="relative w-10 h-10 rounded-lg overflow-hidden border border-white/10 shrink-0">
-                              <Image src={booth.image} alt={booth.name} fill sizes="40px" className="object-cover" />
-                            </div>
-                            <span className="text-white/70 group-hover:text-white font-semibold text-sm transition-colors">{booth.name}</span>
+                            {item.image && (
+                              <div className="relative w-10 h-10 rounded-lg overflow-hidden border border-white/10 shrink-0">
+                                <Image src={item.image} alt={item.name} fill sizes="40px" className="object-cover" />
+                              </div>
+                            )}
+                            <span className="text-white/70 group-hover:text-white font-semibold text-sm transition-colors">{item.name}</span>
                             <ArrowRight className="w-4 h-4 text-white/20 group-hover:text-brand-neon ml-auto transition-colors" />
                           </Link>
                         ))}
