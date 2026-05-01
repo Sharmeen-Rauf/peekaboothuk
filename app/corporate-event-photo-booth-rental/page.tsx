@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import BrandClient from "./BrandClient";
 
 export const metadata: Metadata = {
-  title: "Corporate Event Photo Booth Rental Pakistan | PeekABooth PK",
+  title: "Corporate Event Photo Booth Rental Pakistan",
   description: "Boost brand engagement with a corporate photo booth in Pakistan. Custom branded setups, 360 video booths & data capture for product launches.",
   alternates: {
     canonical: "https://peekaboothpk.com/corporate-event-photo-booth-rental",

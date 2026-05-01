@@ -3,7 +3,7 @@ import OpenAirMainClient from "./OpenAirMainClient";
 import { FAQSchema, BreadcrumbSchema } from "@/components/seo/Schema";
 
 export const metadata: Metadata = {
-  title: "Open Air Photo Booth Rental in Pakistan | Peek-A-Booth PK",
+  title: "Open Air Photo Booth Rental in Pakistan",
   description: "Rent an open air photo booth rental in Pakistan. Custom backdrops, instant prints & WhatsApp sharing. Available across all major cities. Book now!",
   alternates: {
     canonical: "https://peekaboothpk.com/open-air-photo-booth-rental",

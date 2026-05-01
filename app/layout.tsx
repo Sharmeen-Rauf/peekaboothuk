@@ -13,8 +13,8 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   metadataBase: new URL('https://peekaboothpk.com'),
   title: {
-    default: "Peekabooth PK | Premium Photo Booth Rentals",
-    template: "%s | Peekabooth PK"
+    default: "Pakistan's #1 Photo Booth Rental | Peek-A-Booth PK",
+    template: "%s | Peek-A-Booth PK"
   },
   description: "Elevate your events with our high-end, immersive photo booth experiences. Serving luxury weddings, corporate events, and exclusive parties in Pakistan (Karachi, Lahore, Islamabad, Multan).",
   keywords: ["photo booth rental pakistan", "360 photo booth", "vogue magazine booth", "wedding photo booth karachi", "corporate event photo booth lahore"],
