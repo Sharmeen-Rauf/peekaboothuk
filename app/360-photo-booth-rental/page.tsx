@@ -18,8 +18,8 @@ const faqs = [
 ];
 
 const breadcrumbs = [
-  { name: "Lahore", item: "https://peekaboothpk.com/photo-booth-rental-lahore" },
-  { name: "Islamabad", item: "https://peekaboothpk.com/photo-booth-rental-islamabad" },
+  { name: "Home", item: "https://peekaboothpk.com" },
+  { name: "Photo Booth Rentals", item: "https://peekaboothpk.com/events" },
   { name: "360 Video Booth", item: "https://peekaboothpk.com/360-photo-booth-rental" }
 ];
 

@@ -26,19 +26,31 @@ const backdrops = [
 ];
 
 const designTemplates = [
-  { id: "w1", name: "Purple Lights", category: "Birthday", bg: "bg-[#1a0b2e]", textColor: "text-white", border: "border-purple-500/30", overlay: "bg-gradient-to-b from-purple-900/40 to-transparent", font: "font-serif" },
-  { id: "w2", name: "Pink Flowers", category: "Wedding", bg: "bg-[#fdfbf7]", textColor: "text-gray-800", border: "border-pink-200", overlay: "bg-[url('https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=100&auto=format&fit=crop')] bg-repeat-x bg-top h-8", font: "font-serif" },
-  { id: "w3", name: "White & Sage", category: "Wedding", bg: "bg-[#f4f7f4]", textColor: "text-[#2d4a2d]", border: "border-sage-200", overlay: "bg-emerald-900/5", font: "font-serif" },
-  { id: "w5", name: "Pink Sparkles", category: "Birthday", bg: "bg-gradient-to-br from-pink-100 to-pink-200", textColor: "text-pink-900", border: "border-pink-300", overlay: "bg-[radial-gradient(circle,_rgba(255,255,255,0.8)_1px,_transparent_1px)] bg-[size:10px_10px]", font: "font-serif" },
-  { id: "w6", name: "Rustic Wood", category: "Parties", bg: "bg-[#3d2b1f]", textColor: "text-[#d7c4b7]", border: "border-[#5d4332]", overlay: "opacity-20 bg-[url('https://images.unsplash.com/photo-1513161455079-7dc1de15ef3e?q=80&w=100&auto=format&fit=crop')]", font: "font-mono" },
-  { id: "w7", name: "Red Roses", category: "Wedding", bg: "bg-[#0a0a2e]", textColor: "text-white", border: "border-red-900/50", overlay: "bg-gradient-to-t from-red-900/40 to-transparent", font: "font-serif" },
-  { id: "w8", name: "Green Leaves", category: "Wedding", bg: "bg-white", textColor: "text-emerald-900", border: "border-emerald-100", overlay: "bg-gradient-to-t from-emerald-50 to-transparent", font: "font-serif" },
-  { id: "w9", name: "Light Wood", category: "Parties", bg: "bg-[#f5e6d3]", textColor: "text-[#5d4332]", border: "border-[#d7c4b7]", overlay: "opacity-10 bg-[url('https://images.unsplash.com/photo-1513161455079-7dc1de15ef3e?q=80&w=100&auto=format&fit=crop')]", font: "font-serif" },
-  { id: "w10", name: "Red Carpet", category: "Corporate", bg: "bg-[#050505]", textColor: "text-gold-400", border: "border-yellow-600/30", overlay: "bg-gradient-to-t from-red-900/20 to-transparent", font: "font-sans" },
-  { id: "w12", name: "Blue Roses", category: "Wedding", bg: "bg-white", textColor: "text-blue-900", border: "border-blue-100", overlay: "bg-blue-50/50", font: "font-serif" },
-  { id: "w13", name: "Purple Florals", category: "Wedding", bg: "bg-[#faf5ff]", textColor: "text-purple-900", border: "border-purple-200", overlay: "bg-purple-100/30", font: "font-serif" },
-  { id: "w15g", name: "Gold Watercolor", category: "Luxury", bg: "bg-white", textColor: "text-[#8a6d3b]", border: "border-yellow-200", overlay: "bg-gradient-to-br from-yellow-100/40 via-transparent to-yellow-100/40", font: "font-serif" },
-  { id: "w15s", name: "Silver Watercolor", category: "Luxury", bg: "bg-white", textColor: "text-slate-700", border: "border-slate-200", overlay: "bg-gradient-to-br from-slate-100/40 via-transparent to-slate-100/40", font: "font-serif" },
+  // --- WEDDING ---
+  { id: "w1", name: "Blush Garden", category: "Wedding", bg: "bg-gradient-to-b from-[#fff5f5] via-[#fef2f2] to-[#fce7f3]", textColor: "text-rose-900", border: "border-rose-200", overlay: "bg-[radial-gradient(ellipse_at_top,_rgba(251,113,133,0.15)_0%,_transparent_60%)]", font: "font-serif", accent: "#fb7185" },
+  { id: "w2", name: "Royal Gold", category: "Wedding", bg: "bg-gradient-to-b from-[#1a1207] via-[#1f1a0e] to-[#0f0d07]", textColor: "text-amber-200", border: "border-amber-600/40", overlay: "bg-[repeating-linear-gradient(45deg,_transparent,_transparent_10px,_rgba(251,191,36,0.03)_10px,_rgba(251,191,36,0.03)_20px)]", font: "font-serif", accent: "#fbbf24" },
+  { id: "w3", name: "Sage Botanical", category: "Wedding", bg: "bg-gradient-to-b from-[#f0f5f0] via-[#e8f0e8] to-[#f4f7f4]", textColor: "text-emerald-900", border: "border-emerald-200", overlay: "bg-[radial-gradient(circle_at_bottom,_rgba(16,185,129,0.08)_0%,_transparent_70%)]", font: "font-serif", accent: "#059669" },
+  { id: "w4", name: "Ivory Lace", category: "Wedding", bg: "bg-[#fdfbf7]", textColor: "text-stone-700", border: "border-stone-200", overlay: "bg-[repeating-linear-gradient(90deg,_transparent,_transparent_8px,_rgba(168,162,158,0.05)_8px,_rgba(168,162,158,0.05)_9px),_repeating-linear-gradient(0deg,_transparent,_transparent_8px,_rgba(168,162,158,0.05)_8px,_rgba(168,162,158,0.05)_9px)]", font: "font-serif", accent: "#a8a29e" },
+  { id: "w5", name: "Dusty Rose", category: "Wedding", bg: "bg-gradient-to-b from-[#f5e6e0] to-[#eddcd2]", textColor: "text-[#5c3d2e]", border: "border-[#d4a69a]", overlay: "bg-[radial-gradient(ellipse_at_center,_rgba(212,166,154,0.15)_0%,_transparent_70%)]", font: "font-serif", accent: "#d4a69a" },
+  // --- BIRTHDAY ---
+  { id: "b1", name: "Neon Party", category: "Birthday", bg: "bg-gradient-to-b from-[#0f0025] via-[#1a0040] to-[#0a001a]", textColor: "text-fuchsia-300", border: "border-fuchsia-500/40", overlay: "bg-[radial-gradient(circle_at_top_right,_rgba(217,70,239,0.2)_0%,_transparent_50%),_radial-gradient(circle_at_bottom_left,_rgba(139,92,246,0.15)_0%,_transparent_50%)]", font: "font-sans", accent: "#d946ef" },
+  { id: "b2", name: "Rainbow Pop", category: "Birthday", bg: "bg-white", textColor: "text-violet-700", border: "border-violet-200", overlay: "bg-[linear-gradient(135deg,_rgba(239,68,68,0.06)_0%,_rgba(249,115,22,0.06)_15%,_rgba(234,179,8,0.06)_30%,_rgba(34,197,94,0.06)_45%,_rgba(59,130,246,0.06)_60%,_rgba(139,92,246,0.06)_75%,_rgba(236,72,153,0.06)_100%)]", font: "font-sans", accent: "#8b5cf6" },
+  { id: "b3", name: "Pink Sparkles", category: "Birthday", bg: "bg-gradient-to-br from-pink-100 via-pink-50 to-fuchsia-100", textColor: "text-pink-900", border: "border-pink-300", overlay: "bg-[radial-gradient(circle,_rgba(255,255,255,0.8)_1px,_transparent_1px)] bg-[size:12px_12px]", font: "font-serif", accent: "#ec4899" },
+  { id: "b4", name: "Confetti Burst", category: "Birthday", bg: "bg-gradient-to-b from-amber-50 to-orange-50", textColor: "text-orange-900", border: "border-orange-200", overlay: "bg-[radial-gradient(circle_at_20%_20%,_rgba(251,146,60,0.1)_0%,_transparent_30%),_radial-gradient(circle_at_80%_80%,_rgba(251,191,36,0.1)_0%,_transparent_30%)]", font: "font-sans", accent: "#f97316" },
+  // --- CORPORATE ---
+  { id: "c1", name: "Midnight Pro", category: "Corporate", bg: "bg-gradient-to-b from-[#0a0a0a] via-[#111111] to-[#050505]", textColor: "text-white", border: "border-white/20", overlay: "bg-[linear-gradient(135deg,_rgba(255,255,255,0.02)_25%,_transparent_25%,_transparent_50%,_rgba(255,255,255,0.02)_50%,_rgba(255,255,255,0.02)_75%,_transparent_75%)] bg-[size:20px_20px]", font: "font-sans", accent: "#ffffff" },
+  { id: "c2", name: "Red Carpet", category: "Corporate", bg: "bg-gradient-to-b from-[#1a0000] via-[#0d0000] to-[#050000]", textColor: "text-amber-300", border: "border-red-900/50", overlay: "bg-[linear-gradient(to_right,_transparent_0%,_rgba(153,27,27,0.1)_50%,_transparent_100%)]", font: "font-serif", accent: "#fbbf24" },
+  { id: "c3", name: "Steel Blue", category: "Corporate", bg: "bg-gradient-to-b from-[#0c1929] to-[#0a1628]", textColor: "text-sky-200", border: "border-sky-700/30", overlay: "bg-[repeating-linear-gradient(0deg,_transparent,_transparent_20px,_rgba(56,189,248,0.03)_20px,_rgba(56,189,248,0.03)_21px)]", font: "font-sans", accent: "#38bdf8" },
+  // --- LUXURY ---
+  { id: "l1", name: "Art Deco Gold", category: "Luxury", bg: "bg-gradient-to-b from-[#0d0b07] via-[#141008] to-[#0a0805]", textColor: "text-amber-200", border: "border-amber-700/30", overlay: "bg-[repeating-linear-gradient(45deg,_transparent,_transparent_15px,_rgba(217,169,79,0.04)_15px,_rgba(217,169,79,0.04)_16px),_repeating-linear-gradient(-45deg,_transparent,_transparent_15px,_rgba(217,169,79,0.04)_15px,_rgba(217,169,79,0.04)_16px)]", font: "font-serif", accent: "#d9a94f" },
+  { id: "l2", name: "Silver Frost", category: "Luxury", bg: "bg-gradient-to-b from-[#f8f9fa] via-[#e9ecef] to-[#f1f3f5]", textColor: "text-slate-600", border: "border-slate-300", overlay: "bg-[radial-gradient(ellipse_at_top,_rgba(148,163,184,0.1)_0%,_transparent_60%)]", font: "font-serif", accent: "#94a3b8" },
+  // --- FLORAL ---
+  { id: "f1", name: "Spring Bloom", category: "Floral", bg: "bg-gradient-to-b from-[#fefce8] via-[#fef9c3] to-[#fefce8]", textColor: "text-emerald-800", border: "border-yellow-200", overlay: "bg-[radial-gradient(circle_at_top_left,_rgba(34,197,94,0.08)_0%,_transparent_40%),_radial-gradient(circle_at_bottom_right,_rgba(250,204,21,0.08)_0%,_transparent_40%)]", font: "font-serif", accent: "#22c55e" },
+  { id: "f2", name: "Lavender Fields", category: "Floral", bg: "bg-gradient-to-b from-[#f5f0ff] via-[#ede5ff] to-[#f5f0ff]", textColor: "text-purple-900", border: "border-purple-200", overlay: "bg-[radial-gradient(circle_at_center,_rgba(168,85,247,0.06)_0%,_transparent_70%)]", font: "font-serif", accent: "#a855f7" },
+  { id: "f3", name: "Cherry Blossom", category: "Floral", bg: "bg-gradient-to-b from-[#fff0f3] via-[#ffe0e6] to-[#fff0f3]", textColor: "text-rose-800", border: "border-rose-200", overlay: "bg-[radial-gradient(ellipse_at_top_right,_rgba(244,63,94,0.08)_0%,_transparent_50%),_radial-gradient(ellipse_at_bottom_left,_rgba(244,63,94,0.05)_0%,_transparent_50%)]", font: "font-serif", accent: "#f43f5e" },
+  // --- PARTIES ---
+  { id: "p1", name: "Tropical Vibes", category: "Party", bg: "bg-gradient-to-b from-[#042f2e] via-[#064e3b] to-[#022c22]", textColor: "text-emerald-200", border: "border-emerald-500/30", overlay: "bg-[radial-gradient(circle_at_top,_rgba(16,185,129,0.15)_0%,_transparent_60%)]", font: "font-sans", accent: "#10b981" },
+  { id: "p2", name: "Rustic Charm", category: "Party", bg: "bg-gradient-to-b from-[#3d2b1f] via-[#2d1f15] to-[#1a120d]", textColor: "text-amber-200", border: "border-amber-800/40", overlay: "bg-[repeating-linear-gradient(0deg,_transparent,_transparent_4px,_rgba(120,80,40,0.05)_4px,_rgba(120,80,40,0.05)_5px)]", font: "font-mono", accent: "#d97706" },
 ];
 
 export default function StudioClient() {
@@ -288,14 +300,17 @@ export default function StudioClient() {
                   <div className="space-y-5">
                     <div>
                       <label className="text-xs font-bold uppercase tracking-wider text-white/50 block mb-3">Select Template Style</label>
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 max-h-[320px] overflow-y-auto pr-1 scrollbar-thin">
                         {designTemplates.map(t => (
                           <button 
                             key={t.id} 
                             onClick={() => setSelectedTemplate(t)} 
-                            className={`p-2 rounded-xl border-2 transition-all text-left flex flex-col gap-1 ${selectedTemplate.id === t.id ? "border-brand-neon bg-brand-neon/10" : "border-white/5 bg-white/5 hover:bg-white/10"}`}
+                            className={`p-2 rounded-xl border-2 transition-all text-left flex flex-col gap-1 ${selectedTemplate.id === t.id ? "border-brand-neon bg-brand-neon/10 scale-[1.02]" : "border-white/5 bg-white/5 hover:bg-white/10 hover:border-white/20"}`}
                           >
-                            <div className={`w-full h-8 rounded-md mb-1 ${t.bg}`} />
+                            <div className={`w-full h-8 rounded-md mb-1 relative overflow-hidden ${t.bg}`}>
+                              <div className={`absolute inset-0 ${t.overlay}`} />
+                              <div className="absolute bottom-0 left-0 right-0 h-1" style={{ backgroundColor: (t as any).accent || '#f736a8' }} />
+                            </div>
                             <span className="text-[10px] font-bold truncate">{t.name}</span>
                             <span className="text-[8px] opacity-40 uppercase tracking-tighter">{t.category}</span>
                           </button>
@@ -318,22 +333,52 @@ export default function StudioClient() {
                 <div className="bg-[#111] rounded-3xl p-8 flex items-center justify-center border border-white/5 min-h-[500px]">
                   <motion.div 
                     layout 
-                    className={`w-40 shadow-2xl p-2 pb-6 relative transition-all duration-500 overflow-hidden ${selectedTemplate.bg} ${selectedTemplate.textColor} ${selectedTemplate.border} border-2`}
+                    className={`w-44 shadow-2xl relative transition-all duration-500 overflow-hidden ${selectedTemplate.bg} ${selectedTemplate.textColor} ${selectedTemplate.border} border-2 rounded-sm`}
                   >
                     {/* Decorative Overlays */}
                     <div className={`absolute inset-0 pointer-events-none ${selectedTemplate.overlay}`} />
                     
-                    <div className="relative z-10">
-                      <div className="space-y-2 mb-4">
-                        <div className="aspect-[4/3] bg-gray-400/20 backdrop-blur-sm border border-white/10 flex items-center justify-center text-xs opacity-50">Photo 1</div>
-                        <div className="aspect-[4/3] bg-gray-400/20 backdrop-blur-sm border border-white/10 flex items-center justify-center text-xs opacity-50">Photo 2</div>
-                        <div className="aspect-[4/3] bg-gray-400/20 backdrop-blur-sm border border-white/10 flex items-center justify-center text-xs opacity-50">Photo 3</div>
+                    {/* Top decorative accent bar */}
+                    <div className="h-1.5 w-full" style={{ backgroundColor: (selectedTemplate as any).accent || '#f736a8' }} />
+                    
+                    <div className="relative z-10 p-2.5 pb-5">
+                      {/* Top ornament */}
+                      <div className="text-center mb-2">
+                        <div className="text-[7px] tracking-[4px] opacity-40 uppercase" style={{ color: (selectedTemplate as any).accent || '#f736a8' }}>✦ ✦ ✦</div>
                       </div>
-                      <div className={`text-center pt-2 ${selectedTemplate.font}`}>
+                      
+                      <div className="space-y-1.5 mb-3">
+                        <div className="aspect-[4/3] rounded-sm overflow-hidden relative" style={{ border: `1px solid ${(selectedTemplate as any).accent || '#f736a8'}30` }}>
+                          <div className="absolute inset-0 bg-gray-400/15 backdrop-blur-sm flex items-center justify-center text-[10px] opacity-40">Photo 1</div>
+                        </div>
+                        <div className="aspect-[4/3] rounded-sm overflow-hidden relative" style={{ border: `1px solid ${(selectedTemplate as any).accent || '#f736a8'}30` }}>
+                          <div className="absolute inset-0 bg-gray-400/15 backdrop-blur-sm flex items-center justify-center text-[10px] opacity-40">Photo 2</div>
+                        </div>
+                        <div className="aspect-[4/3] rounded-sm overflow-hidden relative" style={{ border: `1px solid ${(selectedTemplate as any).accent || '#f736a8'}30` }}>
+                          <div className="absolute inset-0 bg-gray-400/15 backdrop-blur-sm flex items-center justify-center text-[10px] opacity-40">Photo 3</div>
+                        </div>
+                      </div>
+                      
+                      {/* Decorative divider */}
+                      <div className="flex items-center gap-2 my-2 px-1">
+                        <div className="flex-1 h-px" style={{ backgroundColor: `${(selectedTemplate as any).accent || '#f736a8'}40` }} />
+                        <div className="text-[6px]" style={{ color: (selectedTemplate as any).accent || '#f736a8' }}>✦</div>
+                        <div className="flex-1 h-px" style={{ backgroundColor: `${(selectedTemplate as any).accent || '#f736a8'}40` }} />
+                      </div>
+                      
+                      <div className={`text-center ${selectedTemplate.font}`}>
                         <h4 className="text-sm font-bold leading-tight">{tmplText1}</h4>
-                        <p className="text-[8px] uppercase tracking-widest mt-1 opacity-70">{tmplText2}</p>
+                        <p className="text-[7px] uppercase tracking-[3px] mt-1 opacity-60">{tmplText2}</p>
+                      </div>
+                      
+                      {/* Bottom ornament */}
+                      <div className="text-center mt-2">
+                        <div className="text-[7px] tracking-[4px] opacity-30" style={{ color: (selectedTemplate as any).accent || '#f736a8' }}>✦ ✦ ✦</div>
                       </div>
                     </div>
+                    
+                    {/* Bottom decorative accent bar */}
+                    <div className="h-1.5 w-full" style={{ backgroundColor: (selectedTemplate as any).accent || '#f736a8' }} />
                   </motion.div>
                 </div>
               </motion.div>
