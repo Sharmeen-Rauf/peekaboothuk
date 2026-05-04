@@ -7,11 +7,14 @@ import Image from "next/image";
 import Link from "next/link";
 
 const images = [
-  { src: "/wedding-photo-booth-rental-usa.png", alt: "Wedding Photo Booth Rental USA" },
-  { src: "/gallery-1.png",                      alt: "Photo Booth Event 1" },
-  { src: "/corporate-gala.png",                 alt: "Corporate Gala Photo Booth" },
-  { src: "/gallery-2.png",                      alt: "Photo Booth Event 2" },
-  { src: "/premium-photobooth.png",             alt: "Premium Photo Booth Setup" },
+  { src: "/open-air-hero.jpg",                  alt: "Premium Open Air Photo Booth" },
+  { src: "/Magazine Box/vogue-magazine-photo-booth.jpg", alt: "Vogue Magazine Photo Booth" },
+  { src: "/Open Air/IMG_0643.JPG",              alt: "Party Fun with Props" },
+  { src: "/Magazine Box/vogue-models-picture.jpg", alt: "Magazine Style Shoot" },
+  { src: "/Open Air/IMG_0435.JPG",              alt: "Elegant Event Setup" },
+  { src: "/Magazine Box/vogue-magazine-models.jpg", alt: "Celebrity Experience" },
+  { src: "/Open Air/IMG_0654.JPG",              alt: "Group Photoshoot" },
+  { src: "/Magazine Box/vogue-magazine-photoshot.jpg", alt: "Fashion Cover Shoot" },
 ];
 
 export default function Gallery() {

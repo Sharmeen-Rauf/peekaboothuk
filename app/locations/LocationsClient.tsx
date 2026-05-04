@@ -167,69 +167,98 @@ export default function LocationsClient() {
         </div>
       </section>
 
-      {/* ━━ MAP SECTION ━━ */}
-      <section className="py-12 md:py-16 relative overflow-hidden">
+      <section className="py-24 relative overflow-hidden">
         <div className="container mx-auto px-6 max-w-7xl">
-          <div className="bg-[#0a0a0a] border border-white/10 rounded-[3rem] p-12 lg:p-20 flex flex-col lg:flex-row items-center gap-12 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-neon/5 blur-[120px] rounded-full pointer-events-none" />
+          <div className="flex flex-col lg:flex-row items-center gap-12 relative">
+            {/* Background Glows for the whole section */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-brand-neon/5 blur-[150px] rounded-full pointer-events-none" />
             
-            <div className="w-full lg:w-1/2 space-y-6 relative z-10">
-              <h2 className="text-3xl md:text-5xl font-black tracking-tight">Our Service <span className="text-brand-neon">Network</span></h2>
-              <p className="text-white/60 text-lg leading-relaxed">
-                We are strategically positioned to cover the major urban hubs of Pakistan. Our logistics team ensures that our premium booths arrive on time and in perfect condition, no matter where your celebration is located.
-              </p>
-              <div className="grid grid-cols-2 gap-4 pt-4">
-                {cities.map(c => (
-                  <div key={c.name} className="flex items-center gap-3">
-                    <div className="w-2 h-2 rounded-full bg-brand-neon" />
-                    <span className="font-bold text-sm tracking-wide">{c.name}</span>
-                  </div>
+            <div className="w-full lg:w-1/2 space-y-8 relative z-10">
+              <div className="space-y-4">
+                <h2 className="text-4xl md:text-6xl font-black tracking-tight leading-tight">
+                  Our Service <br />
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-neon via-brand-glow to-white">Network</span>
+                </h2>
+                <p className="text-white/50 text-xl leading-relaxed max-w-xl font-light">
+                  Strategically positioned across Pakistan's major urban hubs. Our premium logistics ensure every booth arrives in pristine condition.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-6 pt-6">
+                {cities.map((c, i) => (
+                  <motion.div 
+                    key={c.name}
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.1 }}
+                    className="flex items-center gap-4 group cursor-default"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-brand-neon/50 group-hover:bg-brand-neon/5 transition-all duration-300">
+                      <MapPin className="w-4 h-4 text-brand-neon" />
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="font-black text-sm tracking-widest uppercase text-white/90 group-hover:text-brand-neon transition-colors">{c.name}</span>
+                      <span className="text-[10px] text-white/40 font-bold uppercase tracking-widest">Active Station</span>
+                    </div>
+                  </motion.div>
                 ))}
               </div>
             </div>
 
-            <div className="w-full lg:w-1/2 flex justify-center pt-8 lg:pt-0">
-              <div className="relative w-full max-w-[500px] aspect-square flex items-center justify-center">
-                {/* Background Glow */}
-                <div className="absolute inset-0 bg-brand-neon/5 blur-[100px] rounded-full pointer-events-none" />
-                
-                {/* The Map Image with Filters to make it Pink on Black */}
-                <div className="relative w-full h-full flex items-center justify-center p-4">
-                  <Image 
-                    src="/Gemini_Generated_Image_xnzea2xnzea2xnze.png" 
-                    alt="Pakistan Service Map" 
-                    width={500}
-                    height={500}
-                    className="object-contain filter invert hue-rotate-180 brightness-110"
-                  />
-                  
-                  {/* Interactive City Markers */}
-                  {[
-                    { name: "Islamabad", top: "22%", left: "68%", delay: 0 },
-                    { name: "Lahore", top: "35%", left: "75%", delay: 0.5 },
-                    { name: "Multan", top: "45%", left: "55%", delay: 1 },
-                    { name: "Karachi", top: "82%", left: "32%", delay: 1.5 },
-                  ].map((city) => (
-                    <motion.div 
-                      key={city.name}
-                      className="absolute group/marker"
-                      style={{ top: city.top, left: city.left }}
-                    >
-                      {/* Animated Ping */}
-                      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-brand-neon rounded-full animate-ping" style={{ animationDelay: `${city.delay}s` }} />
-                      
-                      {/* Main Dot */}
-                      <div className="relative z-10 w-2.5 h-2.5 bg-white border-2 border-brand-neon rounded-full cursor-pointer shadow-[0_0_15px_rgba(247,54,168,0.8)]" />
-                      
-                      {/* Popup Label */}
-                      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-4 opacity-0 group-hover/marker:opacity-100 transition-all duration-300 pointer-events-none scale-90 group-hover/marker:scale-100">
-                        <div className="bg-black/90 backdrop-blur-md border border-brand-neon/40 px-4 py-2 rounded-xl shadow-2xl">
-                          <p className="text-white text-xs font-black tracking-widest uppercase whitespace-nowrap">{city.name}</p>
-                          <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[6px] border-t-brand-neon/40" />
+            <div className="w-full lg:w-1/2 flex justify-center relative">
+              <div className="relative w-full max-w-[600px] aspect-square flex items-center justify-center">
+                {/* The Map Image Styled to be Black with Neon Outline */}
+                <div className="relative w-full h-full flex items-center justify-center">
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 1 }}
+                    className="relative w-full h-full"
+                  >
+                    <Image 
+                      src="/Gemini_Generated_Image_xnzea2xnzea2xnze.png" 
+                      alt="Pakistan Service Map" 
+                      fill
+                      className="object-contain filter grayscale brightness-0 opacity-80"
+                      style={{ 
+                        filter: 'brightness(0) drop-shadow(0 0 1px #f736a8) drop-shadow(0 0 10px rgba(247,54,168,0.4))' 
+                      }}
+                    />
+                    
+                    {/* Interactive City Markers */}
+                    {[
+                      { name: "Islamabad", top: "22%", left: "68%", delay: 0 },
+                      { name: "Lahore", top: "35%", left: "75%", delay: 0.5 },
+                      { name: "Multan", top: "45%", left: "55%", delay: 1 },
+                      { name: "Karachi", top: "82%", left: "32%", delay: 1.5 },
+                    ].map((city) => (
+                      <motion.div 
+                        key={city.name}
+                        className="absolute group/marker z-20"
+                        style={{ top: city.top, left: city.left }}
+                        whileHover={{ scale: 1.2 }}
+                      >
+                        {/* Pulse Effect */}
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-brand-neon/20 rounded-full animate-ping" style={{ animationDelay: `${city.delay}s` }} />
+                        
+                        {/* Glowing Dot */}
+                        <div className="relative w-3 h-3 bg-white rounded-full shadow-[0_0_20px_#f736a8] border border-brand-neon" />
+                        
+                        {/* Stylish Tooltip */}
+                        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-4 opacity-0 group-hover/marker:opacity-100 transition-all duration-500 pointer-events-none translate-y-2 group-hover/marker:translate-y-0">
+                          <div className="bg-black/80 backdrop-blur-xl border border-white/10 p-3 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex items-center gap-3 border-l-brand-neon border-l-4 min-w-[140px]">
+                            <div className="w-8 h-8 rounded-lg bg-brand-neon/10 flex items-center justify-center text-brand-neon">
+                              <Sparkles className="w-4 h-4" />
+                            </div>
+                            <div className="flex flex-col">
+                              <p className="text-white text-[10px] font-black tracking-[0.2em] uppercase leading-none mb-1">{city.name}</p>
+                              <p className="text-brand-neon text-[8px] font-bold uppercase tracking-widest leading-none">Full Service Hub</p>
+                            </div>
+                          </div>
                         </div>
-                      </div>
-                    </motion.div>
-                  ))}
+                      </motion.div>
+                    ))}
+                  </motion.div>
                 </div>
               </div>
             </div>

@@ -143,8 +143,6 @@ const faqs = [
   { q: "How do we pay?", a: "We accept bank transfers, Easypaisa, JazzCash, and cash payments. A deposit is required to confirm your booking." }
 ];
 
-
-
 export default function PricingClient() {
   const [selectedHours, setSelectedHours] = useState<Record<string, string>>({
     "Digital Photo Booth": "2h",
@@ -157,9 +155,9 @@ export default function PricingClient() {
     <div className="bg-[#050505] min-h-screen text-white selection:bg-brand-neon/30 pt-16">
       
       {/* HERO SECTION */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
+      <section className="relative h-[80vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <Image src="/booth-setup-1.jpg" alt="Premium Photo Booth Setup" fill priority className="object-cover opacity-30" />
+          <Image src="/Open Air/IMG_1302.JPG" alt="Premium Photo Booth Setup" fill priority className="object-cover opacity-30" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-background" />
         </div>
 
@@ -211,8 +209,6 @@ export default function PricingClient() {
             </Link>
           </motion.div>
         </motion.div>
-
-
       </section>
 
       {/* Add id to the pricing section to allow smooth scroll */}
@@ -300,14 +296,52 @@ export default function PricingClient() {
         </div>
       </section>
 
-      {/* PREMIUM ADD-ONS REDESIGN */}
-      <section className="py-16 bg-[#080808] border-y border-white/5 relative overflow-hidden">
-        {/* Ambient background glows */}
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-neon/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-brand-glow/5 blur-[120px] rounded-full translate-y-1/2 -translate-x-1/2 pointer-events-none" />
+      {/* ━━ TEMPLATE GALLERY ━━ */}
+      <section className="py-24 bg-black overflow-hidden border-y border-white/5">
+        <div className="container mx-auto px-6 max-w-7xl">
+          <div className="text-center mb-16">
+            <p className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-4">Personalization</p>
+            <h2 className="text-4xl md:text-6xl font-black tracking-tight mb-6">Booth <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-brand-neon">Templates</span></h2>
+            <p className="text-white/40 max-w-2xl mx-auto text-lg font-light">Choose from our massive library of professional templates or have us design a custom one for your event.</p>
+          </div>
 
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            {[
+              { src: "/booth-template-orange.jpg", label: "Sunset Vibe" },
+              { src: "/booth-template-red.jpg", label: "Classic Red" },
+              { src: "/open-air-template-1.jpg", label: "Minimalist White" },
+              { src: "/open-air-template-2.jpg", label: "Elegant Script" },
+              { src: "/open-air-template-3.jpg", label: "Modern Clean" },
+              { src: "/magazine-templates-1.jpg", label: "Vogue Cover" },
+              { src: "/magazine-templates-2.jpg", label: "Wedding Edition" },
+              { src: "/Open Air/white-template-5.JPG", label: "Floral Chic" },
+              { src: "/Open Air/white-template-6.JPG", label: "Golden Night" },
+              { src: "/Open Air/white-template-7.JPG", label: "Royal Blue" },
+            ].map((temp, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.05 }}
+                className="group relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/5 bg-[#0a0a0a] hover:border-brand-neon/50 transition-all duration-500"
+              >
+                <Image src={temp.src} alt={temp.label} fill className="object-contain p-2 transition-transform duration-700 group-hover:scale-110" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="absolute bottom-4 left-4 right-4 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
+                  <p className="text-[10px] font-black tracking-widest uppercase text-brand-neon">{temp.label}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PREMIUM ADD-ONS */}
+      <section className="py-24 bg-[#080808] relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-neon/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
         <div className="container mx-auto px-6 max-w-7xl relative z-10">
-           <div className="text-center mb-10">
+           <div className="text-center mb-16">
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
@@ -323,75 +357,45 @@ export default function PricingClient() {
               >
                 Optional Add-Ons
               </motion.h2>
-              <p className="text-white/50 max-w-2xl mx-auto font-light text-lg leading-relaxed">
-                Elevate your photo booth experience with our curated selection of premium upgrades and professional services.
-              </p>
            </div>
 
-           {/* Featured Row */}
            <div className="mb-12">
-             <div className="flex items-center gap-4 mb-8">
-               <div className="w-12 h-12 rounded-2xl bg-brand-neon text-white flex items-center justify-center shadow-[0_0_20px_rgba(247,54,168,0.4)]">
-                 <Star className="w-6 h-6" />
-               </div>
-               <h3 className="text-2xl md:text-3xl font-black tracking-tight">Most <span className="text-brand-neon">Popular</span> Upgrades</h3>
-               <div className="h-px bg-gradient-to-r from-white/10 to-transparent flex-grow" />
-             </div>
-
              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
                {addonCategories.find(c => c.featured)?.items.map((item, idx) => (
                  <Link
                    key={item.id}
                    href={`/get-a-quote?addon=${item.id}`}
-                   className="group relative aspect-[4/5] rounded-[2.5rem] overflow-hidden cursor-pointer border-2 border-white/5 hover:border-brand-neon hover:ring-4 hover:ring-brand-neon/20 transition-all duration-500 block"
+                   className="group relative aspect-[4/5] rounded-[2.5rem] overflow-hidden cursor-pointer border-2 border-white/5 hover:border-brand-neon transition-all duration-500 block"
                  >
                    <Image src={item.image || ""} alt={item.name} fill className="object-cover transition-transform duration-700 group-hover:scale-110" />
                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-                   
-                   <div className="absolute inset-x-0 bottom-0 p-8 transform transition-transform duration-500 group-hover:translate-y-[-8px]">
-                     <div className="flex items-center justify-between mb-3">
-                       <span className="px-3 py-1 bg-brand-neon text-white text-[10px] font-black tracking-widest uppercase rounded-full shadow-lg">Featured</span>
-                       <div className="w-8 h-8 rounded-full flex items-center justify-center transition-all bg-white/10 text-white/40 group-hover:bg-brand-neon group-hover:text-white">
-                         <Plus className="w-5 h-5" />
-                       </div>
-                     </div>
+                   <div className="absolute inset-x-0 bottom-0 p-8">
                      <h4 className="text-xl font-bold text-white mb-1">{item.name}</h4>
-                     <p className="text-white/60 text-xs mb-4 line-clamp-1">{item.desc}</p>
-                     <div className="flex items-center gap-2">
-                       <span className="text-2xl font-black text-white">Rs {item.price}</span>
-                       <span className="text-[10px] font-bold text-white/30 uppercase tracking-widest">One-time</span>
-                     </div>
+                     <p className="text-white/60 text-xs mb-4">{item.desc}</p>
+                     <p className="text-2xl font-black text-white">Rs {item.price}</p>
                    </div>
                  </Link>
                ))}
              </div>
            </div>
 
-           {/* Secondary Categories */}
-           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-             {addonCategories.slice(1).map((category, catIdx) => (
-               <div key={category.title} className="space-y-8">
-                 <div className="flex items-center gap-4">
-                   <div className="w-10 h-10 rounded-xl bg-white/5 text-white/40 flex items-center justify-center border border-white/10">
-                     {category.icon}
-                   </div>
-                   <h3 className="text-xl font-bold tracking-tight text-white/90">{category.title}</h3>
-                   <div className="h-px bg-white/5 flex-grow" />
-                 </div>
-
+           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12">
+             {addonCategories.slice(1).map((category) => (
+               <div key={category.title} className="space-y-6">
+                 <h3 className="text-xl font-bold tracking-tight text-white/90 border-l-4 border-brand-neon pl-4">{category.title}</h3>
                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                   {category.items.map((item, itemIdx) => (
+                   {category.items.map((item) => (
                      <Link 
                        key={item.id}
                        href={`/get-a-quote?addon=${item.id}`}
-                       className="group flex items-center gap-5 p-5 rounded-2xl border bg-[#0d0d0d] border-white/5 hover:border-brand-neon hover:bg-brand-neon/10 transition-all duration-300 cursor-pointer"
+                       className="group flex items-center gap-5 p-5 rounded-2xl border bg-[#0d0d0d] border-white/5 hover:border-brand-neon hover:bg-brand-neon/5 transition-all duration-300 cursor-pointer"
                      >
-                       <div className="w-12 h-12 rounded-xl flex items-center justify-center transition-all bg-white/5 text-white/40 group-hover:bg-brand-neon group-hover:text-white">
-                         {item.icon || <Plus className="w-6 h-6" />}
+                       <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-white/5 text-white/40 group-hover:bg-brand-neon group-hover:text-white">
+                         {item.icon || <Plus className="w-5 h-5" />}
                        </div>
-                       <div className="flex-grow">
-                         <h4 className="text-sm font-bold text-white mb-0.5">{item.name}</h4>
-                         <p className="text-brand-neon/80 text-xs font-black">Rs {item.price}</p>
+                       <div>
+                         <h4 className="text-sm font-bold text-white">{item.name}</h4>
+                         <p className="text-brand-neon text-xs font-black">Rs {item.price}</p>
                        </div>
                      </Link>
                    ))}
@@ -399,32 +403,20 @@ export default function PricingClient() {
                </div>
              ))}
            </div>
-
-           <div className="mt-16 text-center">
-              <Link 
-                href="/get-a-quote" 
-                className="inline-flex items-center gap-4 px-12 py-6 bg-white text-black hover:bg-brand-neon hover:text-white rounded-full font-black text-base tracking-[0.2em] uppercase transition-all duration-500 shadow-[0_20px_60px_rgba(0,0,0,0.6)] hover:shadow-[0_20px_60px_rgba(247,54,168,0.4)] group"
-              >
-                Reserve Your Date Now <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
-              </Link>
-           </div>
         </div>
       </section>
 
       {/* LOCATIONS */}
-      <section className="py-12 bg-black">
+      <section className="py-24 bg-black">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="bg-gradient-to-b from-[#0d0d0d] to-black border border-white/10 rounded-[3rem] p-8 md:p-16 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-neon/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2" />
-            
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
               <div>
-                <h2 className="text-3xl md:text-5xl font-extrabold mb-6">Service Areas</h2>
+                <h2 className="text-3xl md:text-5xl font-extrabold mb-6 text-white">Service Areas</h2>
                 <p className="text-white/60 mb-10 leading-relaxed text-lg font-light">
                   Our premium photo booth rentals are available across all major cities in Pakistan. We provide a full-service experience including delivery, setup, and a professional attendant.
                 </p>
-
-                <Link href="/contact-us" className="inline-flex items-center gap-3 px-8 py-4 bg-brand-neon text-white rounded-full font-bold text-sm tracking-widest uppercase hover:bg-brand-glow transition-all shadow-[0_10px_30px_rgba(247,54,168,0.3)]">
+                <Link href="/contact-us" className="inline-flex items-center gap-3 px-8 py-4 bg-brand-neon text-white rounded-full font-bold text-sm tracking-widest uppercase hover:bg-brand-glow transition-all">
                    Contact For Your City <ArrowRight size={16} />
                 </Link>
               </div>
@@ -439,7 +431,7 @@ export default function PricingClient() {
                   <Link key={city.name} href={city.href} className="relative flex flex-col p-6 bg-[#0d0d0d] border border-white/10 rounded-3xl hover:border-brand-neon/40 transition-all group overflow-hidden h-40 items-center justify-center text-center">
                     <Image src={city.img} alt={city.name} fill className="object-cover opacity-20 group-hover:opacity-40 transition-opacity" />
                     <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors" />
-                    <span className="relative z-10 font-bold text-xl tracking-wide uppercase text-white/90 group-hover:text-brand-neon group-hover:scale-110 transition-all duration-300">{city.name}</span>
+                    <span className="relative z-10 font-bold text-xl tracking-wide uppercase text-white/90 group-hover:text-brand-neon transition-all duration-300">{city.name}</span>
                   </Link>
                 ))}
               </div>
@@ -448,37 +440,13 @@ export default function PricingClient() {
         </div>
       </section>
 
-      {/* WHY CHOOSE US */}
-      <section className="py-12 bg-black border-t border-white/5 relative overflow-hidden">
-        <div className="container mx-auto px-6 max-w-6xl relative z-10">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight">Best Value in Pakistan</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-            {[
-              { t: "Premium Gear", d: "Professional setup at every price point" },
-              { t: "Custom Branded", d: "Personalisation included in all packages" },
-              { t: "No Hidden Fees", d: "Fully transparent upfront pricing" },
-              { t: "Flexible Plans", d: "Packages to fit any budget" },
-              { t: "100% Satisfaction", d: "Trusted by hundreds of clients" }
-            ].map((item, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.1 }} className="bg-[#0a0a0a] border border-white/10 p-8 rounded-3xl text-center">
-                <h3 className="text-sm font-extrabold mb-2 text-brand-neon uppercase tracking-wider">{item.t}</h3>
-                <p className="text-white/50 text-xs leading-relaxed">{item.d}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* FAQ */}
-      <section className="py-12 bg-black border-t border-white/5">
+      <section className="py-24 bg-black border-t border-white/5">
         <div className="container mx-auto px-6 max-w-4xl">
-          <div className="text-center mb-10">
+          <div className="text-center mb-16">
             <p className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Support</p>
-            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">Pricing FAQs</h2>
+            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight">Pricing FAQs</h2>
           </div>
-
           <div className="space-y-4">
             {faqs.map((faq, i) => (
               <FaqItem key={i} faq={faq} defaultOpen={i === 0} />
@@ -487,12 +455,8 @@ export default function PricingClient() {
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
       <Testimonials />
-
-      {/* CONTACT */}
       <Contact />
-
     </div>
   );
 }

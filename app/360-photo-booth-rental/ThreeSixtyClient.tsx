@@ -41,7 +41,7 @@ function Scene1Hero() {
       {/* Background */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/photo-booth-rental-360-cover.png"
+          src="/Open Air/IMG_0615.JPG"
           alt="360 Photo Booth Rental Pakistan"
           fill
           priority
@@ -428,10 +428,10 @@ function Scene6CTA() {
 
 // ΓöÇΓöÇ VIDEO SHOWCASE ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
 const videos = [
-  "/360-photo-booth-rental-edison-nj.mp4",
-  "/360-photo-booth-rental-los-angeles.mp4",
-  "/360-photo-booth-rental-houston-sugar-land-tx.mp4",
-  "/360-photo-booth-rental-neward-de.mp4",
+  "/Open Air/photo-booth-video.mp4",
+  "/Open Air/couple-digital.mp4",
+  "/Open Air/photo-booth-party-video.MOV",
+  "/Open Air/photo-booth-video-2.MOV",
 ];
 
 function SceneVideos() {

@@ -53,16 +53,16 @@ const boothOptions = [
 ];
 
 const galleryImages = [
-  "/booth-setup-5.jpg", // Desi wedding hands/mehndi
-  "/booth-setup-6.jpg", // Couple
-  "/booth-setup-7.jpg", // Wedding setup
-  "/booth-setup-8.jpg", // Portrait
-  "/booth-setup-9.jpg", // Details
-  "/booth-setup-10.jpg", // Celebration
-  "/booth-setup-11.jpg", // Stage decor
-  "/booth-setup-12.jpg", // Bridal jewelry
-  "/booth-setup-13.jpg", // Mehndi
-  "/booth-setup-14.jpg"  // More details
+  "/Open Air/IMG_0411.JPG",
+  "/Magazine Box/vogue-magazine-models.jpg",
+  "/Open Air/IMG_0512.JPG",
+  "/Magazine Box/vogue-magazine-photoshot.jpg",
+  "/Open Air/IMG_0654.JPG",
+  "/Magazine Box/vogue-models-picture.jpg",
+  "/Open Air/IMG_0435.JPG",
+  "/Magazine Box/vogue-magazine-photo-booth.jpg",
+  "/Open Air/IMG_0643.JPG",
+  "/Magazine Box/vogue-magazine-picture.jpg"
 ];
 
 const caseStudies = [
@@ -107,7 +107,7 @@ export default function WeddingsClient() {
       {/* HERO SECTION */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
         <div className="absolute inset-0 z-0">
-          <Image src="/wedding-photo-booth-rental-usa.png" alt="Desi Wedding Hands Mehndi" fill priority sizes="100vw" className="object-cover opacity-30" />
+          <Image src="/Open Air/IMG_0585.JPG" alt="Desi Wedding Celebration" fill priority sizes="100vw" className="object-cover opacity-30" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-background" />
         </div>
 
@@ -171,7 +171,7 @@ export default function WeddingsClient() {
         <div className="container mx-auto px-6 max-w-7xl relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <motion.div initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="relative h-[400px] md:h-[600px] w-full rounded-[2rem] overflow-hidden border border-white/10 shadow-[0_0_50px_rgba(247,54,168,0.1)]">
-              <Image src="/booth-setup-22.jpg" alt="Desi Wedding Reception" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+              <Image src="/Open Air/IMG_0643.JPG" alt="Desi Wedding Reception" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
               <div className="absolute inset-0 bg-brand-neon/10 mix-blend-overlay" />
               <div className="absolute bottom-6 left-6 right-6 p-6 bg-black/60 backdrop-blur-xl border border-white/10 rounded-2xl">
                 <p className="text-white/90 text-sm font-medium">"A one-of-a-kind interactive experience for cocktail hours and receptions."</p>
@@ -214,7 +214,7 @@ export default function WeddingsClient() {
               </Link>
             </motion.div>
             <motion.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.2 }} className="order-1 lg:order-2 relative h-[350px] w-full rounded-[2rem] overflow-hidden border border-white/10">
-              <Image src="/booth-setup-4.jpg" alt="Hollywood Style Photo Booth" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+              <Image src="/Open Air/IMG_0435.JPG" alt="Hollywood Style Photo Booth" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
             </motion.div>
           </div>
 
@@ -253,7 +253,7 @@ export default function WeddingsClient() {
             >
               <div className="relative aspect-[4/5] rounded-[3rem] overflow-hidden border border-white/10 group">
                 <Image 
-                  src="/booth-setup-10.jpg" 
+                  src="/Open Air/IMG_0615.JPG" 
                   alt="Premium Glamour Booth Effect" 
                   fill 
                   className="object-cover transition-transform duration-1000 group-hover:scale-105"

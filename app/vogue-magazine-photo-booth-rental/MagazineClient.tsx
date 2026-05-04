@@ -28,17 +28,17 @@ const cities = [
 ];
 
 const galleryImages = [
-  { src: "/booth-setup-18.jpg",       alt: "Magazine Booth Karachi" },
-  { src: "/booth-setup-19.jpg",        alt: "Magazine Photo Box Lahore" },
-  { src: "/booth-setup-20.jpg",         alt: "Magazine Photo Box Islamabad" },
-  { src: "/booth-setup-21.jpg",   alt: "Magazine Photo Box Multan" },
+  { src: "/Magazine Box/vogue-magazine-photo-booth.jpg",       alt: "Magazine Booth Karachi" },
+  { src: "/Magazine Box/vogue-models-picture.jpg",        alt: "Magazine Photo Box Lahore" },
+  { src: "/Magazine Box/vogue-magazine-models.jpg",         alt: "Magazine Photo Box Islamabad" },
+  { src: "/Magazine Box/vogue-magazine-photoshot.jpg",   alt: "Magazine Photo Box Multan" },
 ];
 
 const galleryVideos = [
-  "/2-20230924-200635.mp4",
-  "/2-20230924-203326.mp4",
-  "/18-20231212-205121.mp4",
-  "/5-20240426-215944.mp4",
+  "/Magazine Box/vogue-magazine-group-photo.mp4",
+  "/Magazine Box/vogue-photo-booth video.mp4",
+  "/Magazine Box/vogue-video.mp4",
+  "/Magazine Box/vogue-magazine-phots.mp4",
 ];
 
 const faqs = [
@@ -59,7 +59,7 @@ export default function MagazineClient() {
       {/* HERO */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
         <div className="absolute inset-0 z-0">
-          <Image src="/magazine-booth.png" alt="Vogue Magazine Photo Booth Rental" fill priority sizes="100vw" className="object-cover opacity-40" />
+          <Image src="/magazine-booth-hero.jpg" alt="Vogue Magazine Photo Booth Rental" fill priority sizes="100vw" className="object-cover opacity-40" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-background" />
         </div>
 
@@ -154,7 +154,7 @@ export default function MagazineClient() {
               </div>
             </motion.div>
             <motion.div initial={{ opacity:0,x:30 }} whileInView={{ opacity:1,x:0 }} viewport={{ once:true }} transition={{ duration:0.8,delay:0.15 }} className="relative aspect-[4/3.8] rounded-[2.5rem] overflow-hidden">
-              <Image src="/booth-setup-23.jpg" alt="Vogue Magazine Photo Booth Experience" fill sizes="(max-width:768px) 100vw, 50vw" className="object-cover" />
+              <Image src="/Magazine Box/vogue-magazine-photo-booth.jpg" alt="Vogue Magazine Photo Booth Experience" fill sizes="(max-width:768px) 100vw, 50vw" className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
               <div className="absolute -bottom-4 -right-4 md:-right-6 bg-brand-neon px-5 py-4 rounded-2xl shadow-[0_0_30px_rgba(247,54,168,0.5)]">
                 <p className="text-white text-2xl font-extrabold leading-none">500+</p>
@@ -264,7 +264,7 @@ export default function MagazineClient() {
               </div>
             </motion.div>
             <motion.div initial={{ opacity:0,x:30 }} whileInView={{ opacity:1,x:0 }} viewport={{ once:true }} transition={{ duration:0.8,delay:0.15 }} className="relative aspect-[4/5] rounded-[2.5rem] overflow-hidden">
-              <Image src="/booth-setup-1.jpg" alt="Reserve Vogue Magazine Photo Booth" fill sizes="(max-width:768px) 100vw, 50vw" className="object-cover" />
+              <Image src="/Magazine Box/vogue-magazine-picture.jpg" alt="Reserve Vogue Magazine Photo Booth" fill sizes="(max-width:768px) 100vw, 50vw" className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
             </motion.div>
           </div>

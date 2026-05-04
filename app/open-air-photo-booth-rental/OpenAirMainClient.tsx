@@ -52,10 +52,10 @@ const pricingPlans = [
 ];
 
 const highlights = [
-  "/booth-setup-12.jpg",
-  "/booth-setup-13.jpg",
-  "/booth-setup-14.jpg",
-  "/booth-setup-15.jpg",
+  "/Open Air/IMG_0643.JPG",
+  "/Open Air/IMG_0645.JPG",
+  "/Open Air/IMG_0654.JPG",
+  "/Open Air/IMG_0656.JPG",
 ];
 
 export default function OpenAirMainClient() {
@@ -71,7 +71,7 @@ export default function OpenAirMainClient() {
       <section ref={ref} className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/premium-photobooth.png"
+            src="/open-air-hero.jpg"
             alt="Open Air Photo Booth Rental With Prints"
             fill
             priority
@@ -144,7 +144,7 @@ export default function OpenAirMainClient() {
             <div className="relative">
               <div className="relative aspect-[4/3.8] rounded-[2.5rem] overflow-hidden">
                 <Image
-                  src="/booth-setup-17.jpg"
+                  src="/Open Air/IMG_0435.JPG"
                   alt="Open Air Photo Booth"
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
