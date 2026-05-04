@@ -143,7 +143,7 @@ const faqs = [
   { q: "How do we pay?", a: "We accept bank transfers, Easypaisa, JazzCash, and cash payments. A deposit is required to confirm your booking." }
 ];
 
-/* MAIN COMPONENT */
+
 
 export default function PricingClient() {
   const [selectedHours, setSelectedHours] = useState<{ [key: string]: string }>({
