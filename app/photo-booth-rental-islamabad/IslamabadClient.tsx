@@ -280,17 +280,29 @@ export default function IslamabadClient() {
       {/* ━━ AREAS COVERED ━━ */}
       <section className="py-12 md:py-16 bg-[#080808] border-y border-white/5">
         <div className="container mx-auto px-6 max-w-7xl">
-          <div className="flex flex-col lg:flex-row gap-20 items-center">
+          <div className="flex flex-col lg:flex-row-reverse gap-16 items-center">
+            {/* Map Side (Right) */}
             <div className="w-full lg:w-1/2">
-              <div className="relative aspect-square max-w-[500px] mx-auto bg-brand-neon/5 rounded-full flex items-center justify-center border border-white/5 p-12 overflow-hidden">
-                <div className="absolute inset-0 border border-brand-neon/10 rounded-full animate-pulse" />
+              <div className="relative aspect-square max-w-[500px] mx-auto bg-brand-neon/5 rounded-full flex items-center justify-center border border-white/5 p-12 overflow-hidden group">
+                {/* Background Map with higher visibility */}
+                <Image src="/Gemini_Generated_Image_xnzea2xnzea2xnze.png" alt="Islamabad Area Coverage Map" fill className="object-contain opacity-20 group-hover:opacity-40 transition-opacity duration-700" />
+                
+                {/* Glowing effects */}
+                <div className="absolute inset-0 border border-brand-neon/20 rounded-full animate-pulse" />
+                <div className="absolute inset-20 border border-brand-neon/10 rounded-full animate-[ping_3s_linear_infinite]" />
+                
                 <div className="relative z-10 text-center">
-                   <p className="text-white/40 font-bold uppercase tracking-widest text-sm">Islamabad coverage</p>
+                   <div className="w-16 h-16 bg-brand-neon rounded-full flex items-center justify-center mx-auto mb-4 shadow-[0_0_30px_rgba(247,54,168,0.5)]">
+                     <MapPin className="w-8 h-8 text-white" />
+                   </div>
+                   <p className="text-white font-black uppercase tracking-[0.2em] text-lg">Islamabad<br/><span className="text-brand-neon">Coverage</span></p>
                 </div>
               </div>
             </div>
+
+            {/* Text Side (Left) */}
             <div className="w-full lg:w-1/2">
-              <h2 className="text-4xl font-black mb-8 leading-tight">Areas we cover in Islamabad & Rawalpindi</h2>
+              <h2 className="text-4xl md:text-5xl font-black mb-8 leading-tight tracking-tight">Areas we cover in <span className="text-brand-neon">Islamabad & Rawalpindi</span></h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
                   "F-6, F-7, F-8, F-10, F-11 — Islamabad", "E-7, E-11 — Islamabad", 
@@ -298,14 +310,14 @@ export default function IslamabadClient() {
                   "Bahria Town Islamabad", "Bahria Town Rawalpindi", 
                   "DHA Rawalpindi", "Saddar, Westridge, and Rawalpindi areas"
                 ].map(area => (
-                  <div key={area} className="flex items-center gap-3 bg-white/5 p-4 rounded-2xl border border-white/5">
+                  <div key={area} className="flex items-center gap-3 bg-white/5 p-4 rounded-2xl border border-white/5 hover:border-brand-neon/30 transition-all duration-300">
                     <Zap className="w-4 h-4 text-brand-neon" />
-                    <span className="font-medium text-white/90">{area}</span>
+                    <span className="font-medium text-white/90 text-sm">{area}</span>
                   </div>
                 ))}
               </div>
               <div className="mt-10">
-                 <Link href="/get-a-quote?city=islamabad" className="inline-flex items-center gap-2 bg-brand-neon text-white px-8 py-4 rounded-full font-bold text-sm shadow-xl group">
+                 <Link href="/get-a-quote?city=islamabad" className="inline-flex items-center gap-3 bg-brand-neon text-white px-8 py-4 rounded-full font-bold text-sm shadow-xl group hover:scale-105 transition-all">
                     Check Islamabad availability <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                  </Link>
               </div>
