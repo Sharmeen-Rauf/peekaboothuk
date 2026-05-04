@@ -9,7 +9,7 @@ import BrandLogos from "@/components/sections/BrandLogos";
 import Testimonials, { TestimonialItem } from "@/components/sections/Testimonials";
 import { ArrowRight, Play, Check, ShieldCheck, MapPin, Award, Star, Quote, Plus, Minus, Camera, Video, MonitorSmartphone } from "lucide-react";
 
-/* ΓöÇΓöÇΓöÇ DATA ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
+/* ------------------------------ DATA ----------------------------------------------------------------------- */
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -58,8 +58,8 @@ const collectionOptions = [
 
 const reasons = [
   { icon: MonitorSmartphone, title: "Fully Customizable Selfie Booths", desc: "Our photo booths are fully customizable to align with your brand identity." },
-  { icon: MapPin, title: "Multi-Event & Location Coverage", desc: "Whether you have multiple events in a day or a single event spanning multiple locations, we—ve got you covered." },
-  { icon: ShieldCheck, title: "Insured & Secured", desc: "Our Selfie Booths come with a ΓÇ£No OopsΓÇ¥ guarantee. If there—s a mishap, we—ve got it covered 100%." },
+  { icon: MapPin, title: "Multi-Event & Location Coverage", desc: "Whether you have multiple events in a day or a single event spanning multiple locations, we've got you covered." },
+  { icon: ShieldCheck, title: "Insured & Secured", desc: "Our Selfie Booths come with a \"No Oops\" guarantee. If there's a mishap, we've got it covered 100%." },
   { icon: Award, title: "7+ years of experience", desc: "We partner with leading brands to guarantee the highest quality of services." }
 ];
 
@@ -96,7 +96,7 @@ const galleryImages = [
   "/booth-setup-15.jpg"
 ];
 
-/* ΓöÇΓöÇΓöÇ MAIN COMPONENT ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
+/* ------------------------------ MAIN COMPONENT ------------------------------------------------------------ */
 
 export default function CorporateClient() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
