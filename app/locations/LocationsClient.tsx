@@ -219,9 +219,9 @@ export default function LocationsClient() {
                       src="/Gemini_Generated_Image_xnzea2xnzea2xnze.png" 
                       alt="Pakistan Service Map" 
                       fill
-                      className="object-contain filter grayscale brightness-0 opacity-80"
+                      className="object-contain opacity-70 group-hover:opacity-90 transition-opacity duration-700"
                       style={{ 
-                        filter: 'brightness(0) drop-shadow(0 0 1px #f736a8) drop-shadow(0 0 10px rgba(247,54,168,0.4))' 
+                        filter: 'drop-shadow(0 0 20px rgba(247,54,168,0.3)) hue-rotate(-10deg) brightness(1.2)' 
                       }}
                     />
                     

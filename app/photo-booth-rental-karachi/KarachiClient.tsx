@@ -84,12 +84,12 @@ export default function KarachiClient() {
             src="/karachi.png" 
             alt="Karachi Skyline Photo Booth" 
             fill 
-            className="object-cover opacity-40 grayscale brightness-75"
+            className="object-cover opacity-30 grayscale brightness-[0.6]"
             priority
             quality={90}
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-background"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/60 to-background"></div>
         </div>
 
         <motion.div 
@@ -312,17 +312,13 @@ export default function KarachiClient() {
             <div className="w-full lg:w-1/2">
               <div className="relative aspect-square max-w-[500px] mx-auto bg-brand-neon/5 rounded-full flex items-center justify-center border border-white/5 p-12 overflow-hidden group">
                 {/* Background Map with higher visibility */}
-                <Image src="/map-karachi.png" alt="Karachi Area Coverage Map" fill className="object-contain opacity-20 group-hover:opacity-40 transition-opacity duration-700" />
+                <Image src="/map-karachi.png" alt="Karachi Area Coverage Map" fill className="object-contain opacity-10 brightness-[0.5] group-hover:opacity-20 transition-opacity duration-700" />
                 
                 {/* Glowing effects */}
-                <div className="absolute inset-0 border border-brand-neon/20 rounded-full animate-pulse" />
-                <div className="absolute inset-20 border border-brand-neon/10 rounded-full animate-[ping_3s_linear_infinite]" />
+                <div className="absolute inset-0 border border-brand-neon/10 rounded-full animate-pulse" />
                 
                 <div className="relative z-10 text-center">
-                   <div className="w-16 h-16 bg-brand-neon rounded-full flex items-center justify-center mx-auto mb-4 shadow-[0_0_30px_rgba(247,54,168,0.5)]">
-                     <MapPin className="w-8 h-8 text-white" />
-                   </div>
-                   <p className="text-white font-black uppercase tracking-[0.2em] text-lg">Karachi<br/><span className="text-brand-neon">Coverage</span></p>
+                   {/* Centered element removed as requested */}
                 </div>
               </div>
             </div>

@@ -82,7 +82,7 @@ export default function ContactClient() {
               </div>
               <h3 className="text-lg font-bold mb-2">WhatsApp</h3>
               <p className="text-white/50 text-sm mb-4">Monday to Sunday, 9am - 9pm</p>
-              <a href="https://wa.me/923260760786" target="_blank" rel="noreferrer" className="text-brand-neon font-bold text-sm hover:text-brand-glow transition-colors">Chat Directly ΓåÆ</a>
+              <a href="https://wa.me/923260760786" target="_blank" rel="noreferrer" className="text-brand-neon font-bold text-sm hover:text-brand-glow transition-colors">Chat Directly →</a>
             </motion.div>
 
             {/* Email */}
@@ -92,7 +92,7 @@ export default function ContactClient() {
               </div>
               <h3 className="text-lg font-bold mb-2">Email</h3>
               <p className="text-white/50 text-sm mb-4">info@peekaboothpk.com</p>
-              <a href="mailto:info@peekaboothpk.com" className="text-brand-neon font-bold text-sm hover:text-brand-glow transition-colors">Send Email ΓåÆ</a>
+              <a href="mailto:info@peekaboothpk.com" className="text-brand-neon font-bold text-sm hover:text-brand-glow transition-colors">Send Email →</a>
             </motion.div>
 
             {/* Service Areas */}
