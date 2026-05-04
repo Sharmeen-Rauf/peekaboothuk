@@ -8,21 +8,21 @@ import Image from "next/image";
 const initialTestimonials = [
   {
     id: 1,
-    name: "Olivia James",
-    avatar: "https://i.pravatar.cc/150?u=olivia",
-    text: "The Glam Booth was an absolute hit at our wedding! The black and white filter made everyone look flawless, and our guests haven't stopped talking about it.",
+    name: "Fatima R., Karachi",
+    avatar: "https://i.pravatar.cc/150?u=fatima",
+    text: "We had Peek-A-Booth's 360 booth at our baraat night and it was the highlight of the evening. Every guest was lining up for their turn. Absolutely professional team!",
   },
   {
     id: 2,
-    name: "Daniel Lee",
-    avatar: "https://i.pravatar.cc/150?u=daniel",
-    text: "Peekabooth elevated our annual corporate gala. The 360 booth was the centerpiece of the night, and their team was professional and energetic.",
+    name: "Ahmed Z., Marketing Manager, Lahore",
+    avatar: "https://i.pravatar.cc/150?u=ahmed",
+    text: "We used Peek-A-Booth PK for our annual brand launch and the branded photo booth was incredible. Guests were sharing photos all night. Highly recommend!",
   },
   {
     id: 3,
-    name: "Emily Tran",
-    avatar: "https://i.pravatar.cc/150?u=emily",
-    text: "I hired them for my 30th birthday and it was the best decision. The custom props matched my theme perfectly and the attendant was so much fun!",
+    name: "Sara M., Islamabad",
+    avatar: "https://i.pravatar.cc/150?u=sara",
+    text: "The Vogue Magazine booth at my daughter's birthday was a dream. Every child wanted to be on the cover! The team was so patient and professional.",
   },
 ];
 
@@ -60,9 +60,9 @@ export default function Testimonials({ testimonialsData = initialTestimonials }:
         
         {/* Header Section */}
         <div className="flex flex-col items-center justify-center text-center mb-16">
-          <span className="text-brand-neon font-bold tracking-wide mb-4 text-sm md:text-base">Our Testimonials</span>
+          <span className="text-brand-neon font-bold tracking-wide mb-4 text-sm md:text-base">What Our Clients Are Saying</span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6 tracking-tight">
-            Our success, echoed <br /> by <span className="text-foreground/50">our Clients</span>
+            Rated 5 Stars by <br /><span className="text-foreground/50">hundreds of happy clients across Pakistan.</span>
           </h2>
         </div>
 
