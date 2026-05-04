@@ -49,30 +49,6 @@ const boothOptions = [
     image: "/booth-setup-19.jpg",
     icon: MonitorSmartphone,
     link: "/digital-photo-booth-rental"
-  },
-  {
-    title: "MIRROR PHOTO BOOTH",
-    desc: "Interactive full-length touch mirror that adds a touch of magic to any party.",
-    features: ["Full-length mirror shots", "Interactive touch screen", "Instant high-quality prints", "Animations & Emojis"],
-    image: "/booth-setup-1.jpg",
-    icon: Sparkles,
-    link: "/vogue-magazine-photo-booth-rental"
-  },
-  {
-    title: "GLAM PHOTO BOOTH",
-    desc: "Kardashian-style skin smoothing filter for flawless party portraits.",
-    features: ["Beauty filter effect", "B&W or Color options", "Elegant & minimal setup", "High-end portrait quality"],
-    image: "/booth-setup-2.jpg",
-    icon: Star,
-    link: "/open-air-photo-booth-rental"
-  },
-  {
-    title: "AI STUDIO BOOTH",
-    desc: "AI-powered backgrounds and transformations for a futuristic party experience.",
-    features: ["AI background removal", "Custom AI themes", "Instant digital delivery", "Cutting-edge technology"],
-    image: "/booth-setup-4.jpg",
-    icon: Sparkles,
-    link: "/ai-studio"
   }
 ];
 
@@ -169,11 +145,7 @@ export default function PartyClient() {
                 <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
               </button>
             </Link>
-            <Link href="#video" className="w-full sm:w-auto">
-              <button className="w-full bg-transparent border border-white/20 text-white font-bold text-base px-8 py-3 md:px-10 md:py-4 rounded-full hover:bg-white/10 transition-all flex items-center justify-center group">
-                <Play className="w-5 h-5 mr-2 text-brand-neon group-hover:scale-110 transition-transform" /> Watch a Video
-              </button>
-            </Link>
+
           </motion.div>
         </motion.div>
 
@@ -297,30 +269,33 @@ export default function PartyClient() {
         </div>
       </section>
 
-      {/* ━━ HIGHLIGHTS GALLERY ━━ */}
-      <section className="py-12 md:py-16 bg-black border-t border-white/5 overflow-hidden">
-        <div className="container mx-auto px-6 max-w-7xl">
-          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-16">
-            <motion.p variants={fadeUp} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Portfolio</motion.p>
-            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold tracking-tight">View Latest Events Highlights</motion.h2>
-          </motion.div>
+      {/* ━━ FILM STRIP GALLERY ━━ */}
+      <section className="py-20 bg-black overflow-hidden border-t border-white/5">
+        <div className="container mx-auto px-6 mb-12 flex items-end justify-between">
+          <div className="space-y-4">
+            <p className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase">Visual Journey</p>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tight text-white">Party <span className="text-brand-neon">Vibes</span></h2>
+          </div>
+        </div>
+
+        <div className="relative flex overflow-x-hidden group">
+          <div className="flex animate-marquee whitespace-nowrap py-4">
+            {[...galleryImages, ...galleryImages].map((src, i) => (
+              <div key={i} className="mx-4 w-72 md:w-96 aspect-[4/3] relative rounded-2xl overflow-hidden border border-white/10 group-hover:border-brand-neon/40 transition-colors shadow-2xl">
+                <Image src={src} alt={`Party ${i}`} fill className="object-cover grayscale hover:grayscale-0 transition-all duration-700 scale-110 hover:scale-100" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+              </div>
+            ))}
+          </div>
           
-          {/* Bento-style gallery for visual interest */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-            {galleryImages.map((src, i) => {
-              // Create dynamic spanning for a bento feel
-              let spanClass = "col-span-1 row-span-1";
-              if (i === 0) spanClass = "col-span-2 row-span-2";
-              if (i === 4) spanClass = "col-span-2 row-span-2";
-              
-              return (
-                <motion.div key={i} initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.05 }} className={`relative rounded-2xl overflow-hidden group cursor-pointer aspect-square ${spanClass}`}>
-                  <Image src={src} alt={`Event Highlight ${i+1}`} fill sizes="(max-width:768px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-brand-neon/20 mix-blend-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <div className="absolute inset-0 border border-white/0 group-hover:border-brand-neon/40 rounded-2xl transition-colors duration-300" />
-                </motion.div>
-              );
-            })}
+          {/* Duplicate track for seamless loop */}
+          <div className="absolute top-0 flex animate-marquee2 whitespace-nowrap py-4">
+            {[...galleryImages, ...galleryImages].map((src, i) => (
+              <div key={i} className="mx-4 w-72 md:w-96 aspect-[4/3] relative rounded-2xl overflow-hidden border border-white/10 group-hover:border-brand-neon/40 transition-colors shadow-2xl">
+                <Image src={src} alt={`Party ${i}`} fill className="object-cover grayscale hover:grayscale-0 transition-all duration-700 scale-110 hover:scale-100" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -334,7 +309,7 @@ export default function PartyClient() {
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-brand-neon/10 blur-[120px] rounded-full pointer-events-none" />
 
         <div className="container mx-auto px-6 max-w-6xl relative z-10">
-          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-16">
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
             <motion.p variants={fadeUp} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Case Studies</motion.p>
             <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">Explore all kinds of our events</motion.h2>
           </motion.div>
@@ -360,7 +335,7 @@ export default function PartyClient() {
       {/* ━━ FAQ ━━ */}
       <section className="py-12 md:py-16 bg-black border-t border-white/5">
         <div className="container mx-auto px-6 max-w-4xl">
-          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-16">
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
             <motion.p variants={fadeUp} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Support</motion.p>
             <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold tracking-tight">Frequently Asked Questions</motion.h2>
           </motion.div>

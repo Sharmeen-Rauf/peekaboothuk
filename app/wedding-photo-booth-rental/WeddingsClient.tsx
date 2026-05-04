@@ -49,14 +49,6 @@ const boothOptions = [
     image: "/booth-setup-3.jpg",
     icon: MonitorSmartphone,
     link: "/digital-photo-booth-rental"
-  },
-  {
-    title: "MIRROR PHOTO BOOTH",
-    desc: "An interactive, full-length touch mirror that captures stunning wedding portraits.",
-    features: ["Interactive touch screen", "Full-length mirror shots", "Instant high-quality prints", "Animations & emojis"],
-    image: "/booth-setup-1.jpg",
-    icon: Sparkles,
-    link: "/vogue-magazine-photo-booth-rental"
   }
 ];
 
@@ -165,11 +157,7 @@ export default function WeddingsClient() {
                 <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
               </button>
             </Link>
-            <Link href="#video" className="w-full sm:w-auto">
-              <button className="w-full bg-transparent border border-white/20 text-white font-bold text-base px-8 py-3 md:px-10 md:py-4 rounded-full hover:bg-white/10 transition-all flex items-center justify-center group">
-                <Play className="w-5 h-5 mr-2 text-brand-neon group-hover:scale-110 transition-transform" /> Watch a Video
-              </button>
-            </Link>
+
           </motion.div>
         </motion.div>
 
@@ -242,47 +230,97 @@ export default function WeddingsClient() {
               <p className="text-white/70 text-base md:text-lg leading-relaxed mb-8">
                 Design a template that fits with your wedding—s style. Choose from our pre-set templates, or create something entirely new. Either way, you—ll be able to create an instant print that guests will love from their experience with your photo booth!
               </p>
-              <Link href="/get-a-quote" className="inline-flex items-center gap-2 bg-[#111] hover:bg-[#222] border border-white/10 text-white px-8 py-4 rounded-full font-bold text-sm transition-all group">
-                Get a Quote <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
+                  {/* ━━ PREMIUM GLAMOUR BOOTH SECTION ━━ */}
+      <section className="py-16 md:py-20 bg-black relative overflow-hidden border-t border-white/5">
+        {/* Decorative Background Elements */}
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-neon/5 blur-[120px] rounded-full pointer-events-none translate-x-1/2 -translate-y-1/2" />
+        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-brand-glow/5 blur-[120px] rounded-full pointer-events-none -translate-x-1/2 translate-y-1/2" />
+        
+        <div className="container mx-auto px-6 max-w-7xl relative z-10">
+          <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+            {/* Left: Interactive Visual Side */}
+            <motion.div 
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+              className="w-full lg:w-1/2 relative"
+            >
+              <div className="relative aspect-[4/5] rounded-[3rem] overflow-hidden border border-white/10 group">
+                <Image 
+                  src="/booth-setup-10.jpg" 
+                  alt="Premium Glamour Booth Effect" 
+                  fill 
+                  className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80" />
+                
+                {/* Floating Badge */}
+                <div className="absolute top-8 right-8 bg-white/10 backdrop-blur-md border border-white/20 px-6 py-3 rounded-full flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-brand-neon" />
+                  <span className="text-white text-xs font-bold tracking-widest uppercase">Skin Smoothing Filter</span>
+                </div>
+              </div>
+              
+              {/* Overlapping small image/element */}
+              <div className="absolute -bottom-10 -right-10 w-48 h-48 rounded-[2rem] overflow-hidden border-4 border-black shadow-2xl hidden md:block">
+                <Image src="/booth-setup-8.jpg" alt="Glam Result" fill className="object-cover" />
+              </div>
+            </motion.div>
+
+            {/* Right: Content Side */}
+            <motion.div 
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+              className="w-full lg:w-1/2 space-y-10"
+            >
+              <div className="space-y-6">
+                <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-brand-neon/10 border border-brand-neon/20 text-brand-neon text-[10px] font-black tracking-[0.4em] uppercase">
+                  <Heart className="w-3 h-3 fill-brand-neon" /> 2025 Wedding Favorite
+                </div>
+                
+                <h2 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tight text-white leading-tight">
+                  Experience the <br/>
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Ultimate Glamour</span>
+                </h2>
+                
+                <p className="text-white/50 text-base md:text-xl leading-relaxed font-light">
+                  Step into the spotlight with our signature Glamour Booth experience. Our sophisticated, skin-smoothing beauty filter ensures every guest looks and feels like a star. 
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <h4 className="text-white font-bold text-lg">Radiant Portraits</h4>
+                  <p className="text-white/40 text-sm">Professional airbrushed quality that enhances natural beauty instantly.</p>
+                </div>
+                <div className="space-y-2">
+                  <h4 className="text-white font-bold text-lg">Classic Aesthetics</h4>
+                  <p className="text-white/40 text-sm">Choose between timeless Black & White or vibrant, high-contrast Color.</p>
+                </div>
+              </div>
+
+              <div className="pt-6">
+                <Link href="/get-a-quote" className="inline-flex items-center gap-4 bg-white text-black px-10 py-5 rounded-full font-black text-sm tracking-widest uppercase hover:bg-brand-neon hover:text-white transition-all shadow-[0_0_40px_rgba(255,255,255,0.1)] hover:shadow-[0_0_40px_rgba(247,54,168,0.4)] group">
+                  Book the Glamour Booth <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
+                </Link>
+              </div>
             </motion.div>
           </div>
-
-        </div>
-      </section>
-
-      {/* ΓöÇΓöÇ GLAM BOOTH HIGHLIGHT ΓöÇΓöÇ */}
-      <section className="py-12 md:py-16 bg-[#050505] relative overflow-hidden border-t border-white/5">
-        <div className="absolute inset-0 z-0">
-          <Image src="/booth-setup-2.jpg" alt="Glam Booth" fill sizes="100vw" className="object-cover opacity-10 blur-sm" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#050505] via-[#050505]/90 to-[#050505]" />
-        </div>
-        
-        <div className="container mx-auto px-6 max-w-5xl relative z-10 text-center">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="bg-black/50 backdrop-blur-xl border border-white/10 rounded-[3rem] p-10 md:p-16 shadow-[0_0_50px_rgba(247,54,168,0.1)]">
-            <span className="inline-flex items-center justify-center bg-white text-black px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-6">2025 Bride's Choice!</span>
-            <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6">
-              Kardashian Style <br/><span className="text-brand-neon">Photo Booth</span>
-            </h2>
-            <p className="text-white/70 text-base md:text-lg leading-relaxed mb-10 max-w-3xl mx-auto">
-              Introducing the one-of-a-kind ΓÇÿKardashian-style— photo booth, featuring a skin-smoothing effect available in B&W or Color. Indulge in our luxurious skin smooth filter, designed to reduce fine lines and wrinkles while enhancing your skin—s overall appearance. Experience a soft, airbrushed quality that ensures stunning photos from every angle.
-            </p>
-            <Link href="/get-a-quote" className="inline-flex items-center gap-2 bg-brand-neon hover:bg-brand-glow text-white px-10 py-5 rounded-full font-bold text-sm uppercase tracking-widest transition-all shadow-[0_0_30px_rgba(247,54,168,0.5)] group">
-              Explore Glam Booth <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </motion.div>
         </div>
       </section>
 
       {/* ΓöÇΓöÇ BOOTH OPTIONS ΓöÇΓöÇ */}
       <section className="py-12 md:py-16 bg-black border-t border-white/5">
         <div className="container mx-auto px-6 max-w-7xl">
-          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-16">
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
             <motion.p variants={fadeUp} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Our Services</motion.p>
             <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-extrabold tracking-tight">Choose your Photo Booth Experience</motion.h2>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
             {boothOptions.map((booth, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: i * 0.1 }} className="group rounded-[2rem] bg-[#0a0a0a] border border-white/10 hover:border-brand-neon/40 transition-all overflow-hidden flex flex-col shadow-[0_0_0_rgba(247,54,168,0)] hover:shadow-[0_0_30px_rgba(247,54,168,0.15)] h-full">
                 <div className="relative h-52 w-full overflow-hidden">
@@ -313,29 +351,33 @@ export default function WeddingsClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ HIGHLIGHTS GALLERY ΓöÇΓöÇ */}
-      <section className="py-12 md:py-16 bg-[#050505] border-t border-white/5 overflow-hidden">
-        <div className="container mx-auto px-6 max-w-7xl">
-          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-16">
-            <motion.p variants={fadeUp} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Portfolio</motion.p>
-            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold tracking-tight">View Latest Events Highlights</motion.h2>
-          </motion.div>
+      {/* ━━ FILM STRIP GALLERY ━━ */}
+      <section className="py-20 bg-black overflow-hidden border-t border-white/5">
+        <div className="container mx-auto px-6 mb-12 flex items-end justify-between">
+          <div className="space-y-4">
+            <p className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase">Visual Journey</p>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tight text-white">Wedding <span className="text-brand-neon">Memories</span></h2>
+          </div>
+        </div>
+
+        <div className="relative flex overflow-x-hidden group">
+          <div className="flex animate-marquee whitespace-nowrap py-4">
+            {[...galleryImages, ...galleryImages].map((src, i) => (
+              <div key={i} className="mx-4 w-72 md:w-96 aspect-[4/3] relative rounded-2xl overflow-hidden border border-white/10 group-hover:border-brand-neon/40 transition-colors shadow-2xl">
+                <Image src={src} alt={`Wedding ${i}`} fill className="object-cover grayscale hover:grayscale-0 transition-all duration-700 scale-110 hover:scale-100" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+              </div>
+            ))}
+          </div>
           
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4">
-            {galleryImages.map((src, i) => {
-              let spanClass = "col-span-1 row-span-1";
-              if (i === 0) spanClass = "col-span-2 row-span-2";
-              if (i === 4) spanClass = "col-span-2 row-span-1";
-              if (i === 7) spanClass = "col-span-2 row-span-2";
-              
-              return (
-                <motion.div key={i} initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.05 }} className={`relative rounded-2xl overflow-hidden group cursor-pointer aspect-square ${spanClass}`}>
-                  <Image src={src} alt={`Wedding Highlight ${i+1}`} fill sizes="(max-width:768px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-brand-neon/20 mix-blend-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <div className="absolute inset-0 border border-white/0 group-hover:border-brand-neon/40 rounded-2xl transition-colors duration-300" />
-                </motion.div>
-              );
-            })}
+          {/* Duplicate track for seamless loop */}
+          <div className="absolute top-0 flex animate-marquee2 whitespace-nowrap py-4">
+            {[...galleryImages, ...galleryImages].map((src, i) => (
+              <div key={i} className="mx-4 w-72 md:w-96 aspect-[4/3] relative rounded-2xl overflow-hidden border border-white/10 group-hover:border-brand-neon/40 transition-colors shadow-2xl">
+                <Image src={src} alt={`Wedding ${i}`} fill className="object-cover grayscale hover:grayscale-0 transition-all duration-700 scale-110 hover:scale-100" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -348,7 +390,7 @@ export default function WeddingsClient() {
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-brand-neon/10 blur-[120px] rounded-full pointer-events-none" />
 
         <div className="container mx-auto px-6 max-w-6xl relative z-10">
-          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-16">
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
             <motion.p variants={fadeUp} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Case Studies</motion.p>
             <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">Explore our last weddings</motion.h2>
           </motion.div>
@@ -374,7 +416,7 @@ export default function WeddingsClient() {
       {/* ΓöÇΓöÇ FAQ ΓöÇΓöÇ */}
       <section className="py-12 md:py-16 bg-black border-t border-white/5">
         <div className="container mx-auto px-6 max-w-4xl">
-          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-16">
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
             <motion.p variants={fadeUp} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Support</motion.p>
             <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-extrabold tracking-tight">Frequently Asked Questions</motion.h2>
           </motion.div>

@@ -348,7 +348,7 @@ function Scene5Pricing() {
                 </div>
               )}
               <p className="text-white/40 text-xs font-bold tracking-widest uppercase mb-3">{plan.hours} Rental</p>
-              <p className={`text-5xl font-black mb-8 ${plan.popular ? "text-brand-neon" : "text-white"}`}>{plan.price}</p>
+              <p className={`text-4xl font-black mb-8 ${plan.popular ? "text-brand-neon" : "text-white"}`}>{plan.price}</p>
               <ul className="space-y-3 mb-8">
                 {plan.features.map((f) => (
                   <li key={f} className="flex items-center gap-3">

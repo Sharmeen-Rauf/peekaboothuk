@@ -210,7 +210,7 @@ export default function OpenAirMainClient() {
                 )}
                 <p className="text-white/50 text-sm font-semibold tracking-widest uppercase mb-2">{plan.hours} Rental</p>
                 <div className="flex items-end gap-1 mb-8">
-                  <span className={`text-5xl font-extrabold ${plan.popular ? "text-brand-neon" : "text-white"}`}>{plan.price}</span>
+                  <span className={`text-4xl font-extrabold ${plan.popular ? "text-brand-neon" : "text-white"}`}>{plan.price}</span>
                 </div>
                 <ul className="space-y-3 mb-8">
                   {plan.features.map((f) => (

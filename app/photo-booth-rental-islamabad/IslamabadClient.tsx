@@ -94,9 +94,9 @@ export default function IslamabadClient() {
           
           <motion.h1 
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.2 }}
-            className="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-[1.1] max-w-6xl mx-auto"
+            className="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-[1.1] max-w-6xl mx-auto text-white"
           >
-            Photo Booth Rental in Islamabad for Premium Experiences
+            Photo Booth Rental in <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Islamabad</span> for Premium Experiences
           </motion.h1>
           
           <motion.p 
@@ -284,7 +284,6 @@ export default function IslamabadClient() {
             <div className="w-full lg:w-1/2">
               <div className="relative aspect-square max-w-[500px] mx-auto bg-brand-neon/5 rounded-full flex items-center justify-center border border-white/5 p-12 overflow-hidden">
                 <div className="absolute inset-0 border border-brand-neon/10 rounded-full animate-pulse" />
-                <MapPin className="w-32 h-32 text-brand-neon opacity-20 absolute" />
                 <div className="relative z-10 text-center">
                    <p className="text-white/40 font-bold uppercase tracking-widest text-sm">Islamabad coverage</p>
                 </div>

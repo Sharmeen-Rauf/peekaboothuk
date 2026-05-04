@@ -206,21 +206,45 @@ export default function LocationsClient() {
       </section>
 
       {/* ━━ EXPANDING SECTION ━━ */}
-      <section className="py-12 md:py-16 relative overflow-hidden">
-        <div className="container mx-auto px-6 max-w-4xl text-center relative z-10">
-          <div className="bg-gradient-to-b from-white/[0.05] to-transparent border border-white/10 rounded-[3rem] p-12 md:p-20 relative overflow-hidden">
-             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-1 bg-gradient-to-r from-transparent via-brand-neon to-transparent" />
-             
-             <h2 className="text-3xl md:text-4xl font-extrabold mb-6">Don't See Your City?</h2>
-             <p className="text-white/60 text-lg mb-10 max-w-xl mx-auto leading-relaxed">
-               We're always expanding! If your city isn't listed above, we may still be able to travel for your event. Contact us with your event details and we'll do our best to accommodate you.
-             </p>
-             <Link 
-               href="/contact-us" 
-               className="inline-flex items-center gap-3 px-8 py-4 bg-white text-black rounded-full font-bold text-sm tracking-widest uppercase hover:bg-brand-neon hover:text-white transition-all shadow-xl"
-             >
-               Check Availability <ArrowRight className="w-4 h-4" />
-             </Link>
+      <section className="py-24 relative overflow-hidden">
+        <div className="container mx-auto px-6 max-w-5xl relative z-10">
+          <div className="relative group">
+            {/* Background Glows */}
+            <div className="absolute -top-20 -left-20 w-64 h-64 bg-brand-neon/10 blur-[100px] rounded-full group-hover:bg-brand-neon/20 transition-all duration-700" />
+            <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-brand-glow/10 blur-[100px] rounded-full group-hover:bg-brand-glow/20 transition-all duration-700" />
+            
+            <div className="relative bg-[#0a0a0a]/40 backdrop-blur-xl border border-white/5 rounded-[4rem] p-12 md:p-24 overflow-hidden text-center">
+               <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-neon to-transparent opacity-50" />
+               
+               <motion.div
+                 initial={{ opacity: 0, scale: 0.9 }}
+                 whileInView={{ opacity: 1, scale: 1 }}
+                 viewport={{ once: true }}
+                 className="space-y-8"
+               >
+                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-brand-neon text-[10px] font-bold tracking-[0.3em] uppercase mb-4">
+                   <Sparkles className="w-3 h-3" /> Nationwide Expansion
+                 </div>
+                 
+                 <h2 className="text-4xl md:text-6xl font-black tracking-tight text-white leading-tight">
+                   Don&apos;t See Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-neon to-brand-glow">City?</span>
+                 </h2>
+                 
+                 <p className="text-white/40 text-base md:text-xl max-w-2xl mx-auto leading-relaxed font-light">
+                   We are constantly growing our network across Pakistan. If your location isn&apos;t listed, our premium team can often travel to accommodate your special event.
+                 </p>
+                 
+                 <div className="pt-8">
+                   <Link 
+                     href="/contact-us" 
+                     className="text-white/40 hover:text-brand-neon transition-all duration-300 font-bold tracking-widest uppercase text-xs flex items-center justify-center gap-3 group/link"
+                   >
+                     Get in touch for custom travel arrangements 
+                     <ArrowRight className="w-4 h-4 group-hover/link:translate-x-2 transition-transform" />
+                   </Link>
+                 </div>
+               </motion.div>
+            </div>
           </div>
         </div>
       </section>

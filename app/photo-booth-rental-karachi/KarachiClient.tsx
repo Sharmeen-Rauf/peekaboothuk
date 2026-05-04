@@ -94,9 +94,9 @@ export default function KarachiClient() {
           
           <motion.h1 
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.2 }}
-            className="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-[1.1] max-w-4xl mx-auto"
+            className="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-[1.1] max-w-4xl mx-auto text-white"
           >
-            Photo Booth Rental in Karachi
+            Photo Booth Rental in <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Karachi</span>
           </motion.h1>
           
           <motion.p 
@@ -276,16 +276,15 @@ export default function KarachiClient() {
           <div className="flex flex-col lg:flex-row gap-20 items-center">
             <div className="w-full lg:w-1/2">
               <div className="relative aspect-square max-w-[500px] mx-auto bg-brand-neon/5 rounded-full flex items-center justify-center border border-white/5 p-12 overflow-hidden">
-                <Image src="/map-karachi.png" alt="Karachi Area Coverage Map" fill className="object-contain opacity-20" />
+                <Image src="/map-karachi.png" alt="Karachi Area Coverage Map" fill className="object-contain opacity-5" />
                 <div className="absolute inset-0 border border-brand-neon/10 rounded-full animate-pulse" />
-                <MapPin className="w-32 h-32 text-brand-neon opacity-20 absolute" />
                 <div className="relative z-10 text-center">
                    <p className="text-white/40 font-bold uppercase tracking-widest text-sm">Karachi coverage</p>
                 </div>
               </div>
             </div>
             <div className="w-full lg:w-1/2">
-              <h2 className="text-4xl font-black mb-8 leading-tight tracking-tight">Areas we cover <br/> in Karachi</h2>
+              <h2 className="text-4xl font-black mb-8 leading-tight tracking-tight">Areas we cover in Karachi</h2>
               <p className="text-white/60 mb-8">We provide photo booth rental services across all major areas of Karachi, including:</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
@@ -360,14 +359,7 @@ export default function KarachiClient() {
         <Contact />
       </section>
 
-      {/* ━━ FOOTER SEO TEXT ━━ */}
-      <section className="py-12 border-t border-white/5 bg-black/50">
-        <div className="container mx-auto px-6 max-w-5xl text-center">
-           <p className="text-white/20 text-[10px] md:text-xs leading-relaxed tracking-[0.1em] font-medium">
-              Peek-A-Booth PK is Karachi&apos;s leading photo booth rental company. We offer premium open air photo booth, 360 photo booth, Vogue magazine photo booth, and digital photo booth rental services for weddings, birthdays, corporate events, and parties across all areas of Karachi. Book your Karachi photo booth rental today and make your next event truly unforgettable!
-           </p>
-        </div>
-      </section>
+
 
     </div>
   );

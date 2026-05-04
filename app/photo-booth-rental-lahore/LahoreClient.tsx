@@ -94,9 +94,9 @@ export default function LahoreClient() {
           
           <motion.h1 
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.2 }}
-            className="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-[1.1] max-w-4xl mx-auto"
+            className="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-[1.1] max-w-4xl mx-auto text-white"
           >
-            Photo Booth Rental Lahore for Unforgettable Events
+            Photo Booth Rental <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Lahore</span> for Unforgettable Events
           </motion.h1>
           
           <motion.p 
@@ -276,16 +276,15 @@ export default function LahoreClient() {
           <div className="flex flex-col lg:flex-row gap-20 items-center">
             <div className="w-full lg:w-1/2">
               <div className="relative aspect-square max-w-[500px] mx-auto bg-brand-neon/5 rounded-full flex items-center justify-center border border-white/5 p-12 overflow-hidden">
-                <Image src="/Gemini_Generated_Image_fe9tbife9tbife9t (3).png" alt="Lahore Area Coverage Map" fill className="object-contain opacity-20" />
+                <Image src="/Gemini_Generated_Image_fe9tbife9tbife9t (3).png" alt="Lahore Area Coverage Map" fill className="object-contain opacity-5" />
                 <div className="absolute inset-0 border border-brand-neon/10 rounded-full animate-pulse" />
-                <MapPin className="w-32 h-32 text-brand-neon opacity-20 absolute" />
                 <div className="relative z-10 text-center">
                    <p className="text-white/40 font-bold uppercase tracking-widest text-sm">Lahore coverage</p>
                 </div>
               </div>
             </div>
             <div className="w-full lg:w-1/2">
-              <h2 className="text-4xl font-black mb-8 leading-tight tracking-tight">Areas we cover <br/> in Lahore</h2>
+              <h2 className="text-4xl font-black mb-8 leading-tight tracking-tight">Areas we cover in Lahore</h2>
               <p className="text-white/60 mb-8">We provide photo booth rental services across all major areas of Lahore, including:</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
@@ -360,14 +359,7 @@ export default function LahoreClient() {
         <Contact />
       </section>
 
-      {/* ━━ FOOTER SEO TEXT ━━ */}
-      <section className="py-12 border-t border-white/5 bg-black/50">
-        <div className="container mx-auto px-6 max-w-5xl text-center">
-           <p className="text-white/20 text-[10px] md:text-xs leading-relaxed tracking-[0.1em] font-medium">
-              Peek-A-Booth PK offers premium photo booth rental services in Lahore. Our open air, 360, Vogue magazine, and digital photo booths are available for weddings, birthdays, corporate events, and parties across all areas of Lahore. Book your Lahore photo booth rental today!
-           </p>
-        </div>
-      </section>
+
 
     </div>
   );

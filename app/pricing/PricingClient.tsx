@@ -302,12 +302,13 @@ export default function PricingClient() {
 
       {/* ━━━ PREMIUM ADD-ONS REDESIGN ━━━ */}
       <section className="py-12 bg-[#080808] border-y border-white/5 relative overflow-hidden">
+      <section className="py-16 bg-[#080808] border-y border-white/5 relative overflow-hidden">
         {/* Ambient background glows */}
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-neon/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-brand-glow/5 blur-[120px] rounded-full translate-y-1/2 -translate-x-1/2 pointer-events-none" />
 
         <div className="container mx-auto px-6 max-w-7xl relative z-10">
-           <div className="text-center mb-12">
+           <div className="text-center mb-10">
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
@@ -330,7 +331,7 @@ export default function PricingClient() {
 
            {/* Featured Row */}
            <div className="mb-12">
-             <div className="flex items-center gap-4 mb-10">
+             <div className="flex items-center gap-4 mb-8">
                <div className="w-12 h-12 rounded-2xl bg-brand-neon text-white flex items-center justify-center shadow-[0_0_20px_rgba(247,54,168,0.4)]">
                  <Star className="w-6 h-6" />
                </div>
@@ -423,13 +424,7 @@ export default function PricingClient() {
                 <p className="text-white/60 mb-10 leading-relaxed text-lg font-light">
                   Our premium photo booth rentals are available across all major cities in Pakistan. We provide a full-service experience including delivery, setup, and a professional attendant.
                 </p>
-                <div className="flex flex-wrap gap-3 mb-10">
-                   {["Karachi", "Lahore", "Islamabad", "Multan", "Faisalabad", "Sialkot"].map(city => (
-                     <span key={city} className="px-5 py-2.5 bg-white/5 border border-white/10 rounded-full text-[11px] font-bold tracking-widest text-white/80 uppercase">
-                       {city}
-                     </span>
-                   ))}
-                </div>
+
                 <Link href="/contact-us" className="inline-flex items-center gap-3 px-8 py-4 bg-brand-neon text-white rounded-full font-bold text-sm tracking-widest uppercase hover:bg-brand-glow transition-all shadow-[0_10px_30px_rgba(247,54,168,0.3)]">
                    Contact For Your City <ArrowRight size={16} />
                 </Link>
@@ -457,7 +452,7 @@ export default function PricingClient() {
       {/* ━━━ WHY CHOOSE US ━━━ */}
       <section className="py-12 bg-black border-t border-white/5 relative overflow-hidden">
         <div className="container mx-auto px-6 max-w-6xl relative z-10">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight">Best Value in Pakistan</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -480,7 +475,7 @@ export default function PricingClient() {
       {/* ━━━ FAQ ━━━ */}
       <section className="py-12 bg-black border-t border-white/5">
         <div className="container mx-auto px-6 max-w-4xl">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <p className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Support</p>
             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">Pricing FAQs</h2>
           </div>

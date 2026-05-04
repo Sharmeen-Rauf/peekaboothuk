@@ -127,12 +127,7 @@ export default function Testimonials({ testimonialsData = initialTestimonials }:
           </div>
         </div>
 
-        {/* Bottom CTA */}
-        <div className="flex justify-center">
-          <button className="inline-flex items-center gap-2 bg-card hover:bg-surface border border-border px-6 py-3 rounded-full text-foreground text-sm font-medium transition-colors group">
-            See more testimonials <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-          </button>
-        </div>
+
 
       </div>
     </section>
