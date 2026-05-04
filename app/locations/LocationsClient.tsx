@@ -266,47 +266,60 @@ export default function LocationsClient() {
         </div>
       </section>
 
-      {/* ━━ EXPANDING SECTION ━━ */}
-      <section className="py-24 relative overflow-hidden">
+      {/* ━━ EXPANDING NATIONWIDE ━━ */}
+      <section className="py-32 relative overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <Image src="/Open Air/IMG_0643.JPG" alt="Event Expansion" fill className="object-cover opacity-10 grayscale" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent" />
+        </div>
+
         <div className="container mx-auto px-6 max-w-5xl relative z-10">
-          <div className="relative group">
-            {/* Background Glows */}
-            <div className="absolute -top-20 -left-20 w-64 h-64 bg-brand-neon/10 blur-[100px] rounded-full group-hover:bg-brand-neon/20 transition-all duration-700" />
-            <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-brand-glow/10 blur-[100px] rounded-full group-hover:bg-brand-glow/20 transition-all duration-700" />
-            
-            <div className="relative bg-[#0a0a0a]/40 backdrop-blur-xl border border-white/5 rounded-[4rem] p-12 md:p-24 overflow-hidden text-center">
-               <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-neon to-transparent opacity-50" />
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="relative"
+          >
+            {/* Decorative Corner Accents */}
+            <div className="absolute -top-10 -left-10 w-20 h-20 border-t-2 border-l-2 border-brand-neon/30 rounded-tl-[3rem]" />
+            <div className="absolute -bottom-10 -right-10 w-20 h-20 border-b-2 border-r-2 border-brand-neon/30 rounded-br-[3rem]" />
+
+            <div className="relative bg-white/[0.03] backdrop-blur-3xl border border-white/10 rounded-[4rem] p-16 md:p-28 overflow-hidden text-center shadow-[0_40px_100px_rgba(0,0,0,0.5)]">
+               {/* Internal Glow */}
+               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[400px] bg-brand-neon/5 blur-[100px] rounded-full pointer-events-none" />
                
                <motion.div
                  initial={{ opacity: 0, scale: 0.9 }}
                  whileInView={{ opacity: 1, scale: 1 }}
-                 viewport={{ once: true }}
-                 className="space-y-8"
+                 transition={{ duration: 0.8 }}
+                 className="space-y-10"
                >
-                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-brand-neon text-[10px] font-bold tracking-[0.3em] uppercase mb-4">
-                   <Sparkles className="w-3 h-3" /> Nationwide Expansion
+                 <div className="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-brand-neon/10 border border-brand-neon/20 text-brand-neon text-xs font-black tracking-[0.4em] uppercase shadow-[0_0_20px_rgba(247,54,168,0.1)]">
+                   <Sparkles className="w-4 h-4" /> Nationwide Travel
                  </div>
                  
-                 <h2 className="text-4xl md:text-6xl font-black tracking-tight text-white leading-tight">
-                   Don&apos;t See Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-neon to-brand-glow">City?</span>
+                 <h2 className="text-5xl md:text-8xl font-black tracking-tight text-white leading-[0.9]">
+                   Don&apos;t See <br/>
+                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Your City?</span>
                  </h2>
                  
-                 <p className="text-white/40 text-base md:text-xl max-w-2xl mx-auto leading-relaxed font-light">
-                   We are constantly growing our network across Pakistan. If your location isn&apos;t listed, our premium team can often travel to accommodate your special event.
+                 <p className="text-white/50 text-lg md:text-2xl max-w-2xl mx-auto leading-relaxed font-light">
+                   Our premium service knows no boundaries. We are constantly expanding across Pakistan, and our team is ready to travel for high-end events in any city.
                  </p>
                  
-                 <div className="pt-8">
-                   <Link 
-                     href="/contact-us" 
-                     className="text-white/40 hover:text-brand-neon transition-all duration-300 font-bold tracking-widest uppercase text-xs flex items-center justify-center gap-3 group/link"
-                   >
-                     Get in touch for custom travel arrangements 
-                     <ArrowRight className="w-4 h-4 group-hover/link:translate-x-2 transition-transform" />
-                   </Link>
+                 <div className="pt-10 flex flex-col sm:flex-row items-center justify-center gap-6">
+                    <Link href="/contact-us" className="group relative px-12 py-6 bg-white text-black hover:bg-brand-neon hover:text-white rounded-full font-black text-sm tracking-[0.2em] uppercase transition-all duration-500 shadow-[0_20px_60px_rgba(0,0,0,0.4)] hover:shadow-[0_20px_60px_rgba(247,54,168,0.3)]">
+                      Request Travel Quote
+                      <div className="absolute inset-0 rounded-full border-2 border-white scale-100 group-hover:scale-110 opacity-100 group-hover:opacity-0 transition-all duration-500" />
+                    </Link>
+                    
+                    <Link href="tel:+923260760786" className="text-white/40 hover:text-white transition-all font-bold tracking-widest uppercase text-[10px] flex items-center gap-3 group">
+                       Call Dispatch <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform text-brand-neon" />
+                    </Link>
                  </div>
                </motion.div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
     </div>
