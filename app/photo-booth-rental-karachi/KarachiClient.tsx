@@ -62,6 +62,17 @@ const karachiTestimonials = [
   }
 ];
 
+const galleryImages = [
+  "/booth-setup-1.jpg",
+  "/booth-setup-2.jpg",
+  "/booth-setup-3.jpg",
+  "/booth-setup-4.jpg",
+  "/booth-setup-5.jpg",
+  "/booth-setup-6.jpg",
+  "/booth-setup-15.jpg",
+  "/booth-setup-16.jpg",
+];
+
 export default function KarachiClient() {
   return (
     <div className="bg-[#050505] min-h-screen text-white selection:bg-brand-neon/30 pt-16">
@@ -169,21 +180,44 @@ export default function KarachiClient() {
       <section id="moments" className="py-12 md:py-16 relative overflow-hidden">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-            {/* Visual Storytelling Grid */}
+            {/* Visual Storytelling Reel (Left) */}
             <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="relative aspect-square lg:aspect-auto lg:h-[600px] rounded-[3rem] overflow-hidden group"
+              className="relative aspect-square lg:aspect-auto lg:h-[600px] rounded-[3rem] overflow-hidden group border border-white/10 bg-[#0a0a0a]"
             >
-              <Image 
-                src="/karachi-moments.png" 
-                alt="Karachi Photo Booth Moments" 
-                fill 
-                className="object-cover transition-transform duration-1000 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-              <div className="absolute bottom-10 left-10 right-10">
+              <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+              
+              <div className="relative h-full flex overflow-hidden">
+                <div className="flex animate-marquee whitespace-nowrap h-full py-4">
+                  {[...galleryImages, ...galleryImages].map((src, i) => (
+                    <div key={i} className="relative h-full aspect-[3/4] mx-2 overflow-hidden rounded-2xl border border-white/5">
+                      <Image 
+                        src={src} 
+                        alt={`Moment ${i}`} 
+                        fill 
+                        className="object-cover transition-transform duration-700 hover:scale-110" 
+                      />
+                    </div>
+                  ))}
+                </div>
+                {/* Duplicate track for seamless loop */}
+                <div className="absolute top-0 flex animate-marquee2 whitespace-nowrap h-full py-4">
+                  {[...galleryImages, ...galleryImages].map((src, i) => (
+                    <div key={i} className="relative h-full aspect-[3/4] mx-2 overflow-hidden rounded-2xl border border-white/5">
+                      <Image 
+                        src={src} 
+                        alt={`Moment ${i}`} 
+                        fill 
+                        className="object-cover transition-transform duration-700 hover:scale-110" 
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="absolute bottom-10 left-10 right-10 z-30">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="flex -space-x-3">
                     {[1,2,3,4].map(i => (
