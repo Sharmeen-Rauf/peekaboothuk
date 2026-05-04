@@ -188,17 +188,49 @@ export default function LocationsClient() {
               </div>
             </div>
 
-            <div className="w-full lg:w-1/2 flex justify-center">
-              <div className="relative w-full max-w-[500px] aspect-square bg-white/[0.02] border border-white/5 rounded-full flex items-center justify-center">
-                <div className="absolute inset-10 border border-white/5 rounded-full animate-[spin_20s_linear_infinite]" />
-                <div className="absolute inset-24 border border-brand-neon/10 rounded-full animate-[spin_15s_linear_infinite_reverse]" />
-                <MapPin className="w-16 h-16 text-brand-neon filter drop-shadow-[0_0_15px_rgba(247,54,168,0.5)]" />
+            <div className="w-full lg:w-1/2 flex justify-center pt-8 lg:pt-0">
+              <div className="relative w-full max-w-[500px] aspect-square flex items-center justify-center">
+                {/* Background Glow */}
+                <div className="absolute inset-0 bg-brand-neon/5 blur-[100px] rounded-full pointer-events-none" />
                 
-                {/* City Markers */}
-                <div className="absolute top-[30%] left-[45%] w-3 h-3 bg-brand-neon rounded-full animate-ping" /> {/* Islamabad */}
-                <div className="absolute top-[45%] left-[55%] w-3 h-3 bg-brand-neon rounded-full animate-ping [animation-delay:0.5s]" /> {/* Lahore */}
-                <div className="absolute top-[60%] left-[35%] w-3 h-3 bg-brand-neon rounded-full animate-ping [animation-delay:1s]" /> {/* Multan */}
-                <div className="absolute bottom-[20%] left-[25%] w-3 h-3 bg-brand-neon rounded-full animate-ping [animation-delay:1.5s]" /> {/* Karachi */}
+                {/* The Map Image with Filters to make it Pink on Black */}
+                <div className="relative w-full h-full flex items-center justify-center p-4">
+                  <Image 
+                    src="/Gemini_Generated_Image_xnzea2xnzea2xnze.png" 
+                    alt="Pakistan Service Map" 
+                    width={500}
+                    height={500}
+                    className="object-contain filter invert hue-rotate-180 brightness-110"
+                  />
+                  
+                  {/* Interactive City Markers */}
+                  {[
+                    { name: "Islamabad", top: "22%", left: "68%", delay: 0 },
+                    { name: "Lahore", top: "35%", left: "75%", delay: 0.5 },
+                    { name: "Multan", top: "45%", left: "55%", delay: 1 },
+                    { name: "Karachi", top: "82%", left: "32%", delay: 1.5 },
+                  ].map((city) => (
+                    <motion.div 
+                      key={city.name}
+                      className="absolute group/marker"
+                      style={{ top: city.top, left: city.left }}
+                    >
+                      {/* Animated Ping */}
+                      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-brand-neon rounded-full animate-ping" style={{ animationDelay: `${city.delay}s` }} />
+                      
+                      {/* Main Dot */}
+                      <div className="relative z-10 w-2.5 h-2.5 bg-white border-2 border-brand-neon rounded-full cursor-pointer shadow-[0_0_15px_rgba(247,54,168,0.8)]" />
+                      
+                      {/* Popup Label */}
+                      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-4 opacity-0 group-hover/marker:opacity-100 transition-all duration-300 pointer-events-none scale-90 group-hover/marker:scale-100">
+                        <div className="bg-black/90 backdrop-blur-md border border-brand-neon/40 px-4 py-2 rounded-xl shadow-2xl">
+                          <p className="text-white text-xs font-black tracking-widest uppercase whitespace-nowrap">{city.name}</p>
+                          <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[6px] border-t-brand-neon/40" />
+                        </div>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
