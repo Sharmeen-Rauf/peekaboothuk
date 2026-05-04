@@ -146,7 +146,7 @@ const faqs = [
 
 
 export default function PricingClient() {
-  const [selectedHours, setSelectedHours] = useState<{ [key: string]: string }>({
+  const [selectedHours, setSelectedHours] = useState({
     "Digital Photo Booth": "2h",
     "Open Air Photo Booth": "2h",
     "360 Video Booth": "2h",
@@ -301,7 +301,6 @@ export default function PricingClient() {
       </section>
 
       {/* PREMIUM ADD-ONS REDESIGN */}
-      <section className="py-12 bg-[#080808] border-y border-white/5 relative overflow-hidden">
       <section className="py-16 bg-[#080808] border-y border-white/5 relative overflow-hidden">
         {/* Ambient background glows */}
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-neon/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
@@ -481,26 +480,9 @@ export default function PricingClient() {
           </div>
 
           <div className="space-y-4">
-            {faqs.map((faq, i) => {
-              const [open, setOpen] = useState(i === 0);
-              return (
-                <div key={i} className={`rounded-2xl border transition-all duration-300 overflow-hidden ${open ? "border-brand-neon/40 bg-brand-neon/5" : "border-white/10 bg-[#0a0a0a] hover:border-white/20"}`}>
-                  <button onClick={() => setOpen(!open)} className="w-full flex items-center justify-between px-6 py-5 text-left group">
-                    <span className={`font-semibold text-sm md:text-base transition-colors ${open ? "text-brand-neon" : "text-white group-hover:text-brand-neon"}`}>{faq.q}</span>
-                    <div className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center ml-4 transition-all ${open ? "bg-brand-neon text-white" : "bg-white/10 text-white/60"}`}>
-                      {open ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-                    </div>
-                  </button>
-                  <AnimatePresence>
-                    {open && (
-                      <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden">
-                        <p className="px-6 pb-6 text-white/60 text-sm leading-relaxed border-t border-white/5 pt-4">{faq.a}</p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
+            {faqs.map((faq, i) => (
+              <FaqItem key={i} faq={faq} defaultOpen={i === 0} />
+            ))}
           </div>
         </div>
       </section>
@@ -511,6 +493,27 @@ export default function PricingClient() {
       {/* CONTACT */}
       <Contact />
 
+    </div>
+  );
+}
+
+function FaqItem({ faq, defaultOpen }: { faq: any; defaultOpen: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
+  return (
+    <div className={`rounded-2xl border transition-all duration-300 overflow-hidden ${open ? "border-brand-neon/40 bg-brand-neon/5" : "border-white/10 bg-[#0a0a0a] hover:border-white/20"}`}>
+      <button onClick={() => setOpen(!open)} className="w-full flex items-center justify-between px-6 py-5 text-left group">
+        <span className={`font-semibold text-sm md:text-base transition-colors ${open ? "text-brand-neon" : "text-white group-hover:text-brand-neon"}`}>{faq.q}</span>
+        <div className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center ml-4 transition-all ${open ? "bg-brand-neon text-white" : "bg-white/10 text-white/60"}`}>
+          {open ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+        </div>
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden">
+            <p className="px-6 pb-6 text-white/60 text-sm leading-relaxed border-t border-white/5 pt-4">{faq.a}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
