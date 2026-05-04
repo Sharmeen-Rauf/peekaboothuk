@@ -21,6 +21,8 @@ const Gallery = dynamic(() => import("@/components/sections/Gallery"));
 const Testimonials = dynamic(() => import("@/components/sections/Testimonials"));
 const Contact = dynamic(() => import("@/components/sections/Contact"));
 
+const LiveCameraPreview = dynamic(() => import("@/components/ui/LiveCameraPreview"));
+
 export default function Home() {
   return (
     <>
@@ -29,6 +31,7 @@ export default function Home() {
       <BrandLogos />
       <WhyChooseUs />
       <Services />
+      <LiveCameraPreview />
       <AvailabilityChecker />
       <Events />
       <Gallery />

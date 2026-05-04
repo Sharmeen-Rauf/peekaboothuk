@@ -62,21 +62,43 @@ export default function Stats() {
           {/* Top Subtle Highlight */}
           <div className="absolute top-0 left-[20%] right-[20%] h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
           
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 text-center">
+          <motion.div 
+            variants={{
+              hidden: { opacity: 0, y: 20 },
+              show: {
+                opacity: 1,
+                y: 0,
+                transition: {
+                  staggerChildren: 0.1,
+                  duration: 0.8,
+                  ease: [0.16, 1, 0.3, 1]
+                }
+              }
+            }}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 text-center"
+          >
             {stats.map((stat, i) => (
-              <div
+              <motion.div
                 key={i}
-                className="flex flex-col items-center justify-center"
+                variants={{
+                  hidden: { opacity: 0, y: 20 },
+                  show: { opacity: 1, y: 0 }
+                }}
+                className="flex flex-col items-center justify-center group cursor-none"
+                data-cursor="DATA"
               >
-                <div className="text-3xl md:text-4xl font-bold mb-2 text-foreground">
+                <div className="text-3xl md:text-5xl font-black mb-2 text-white group-hover:text-brand-neon transition-colors duration-500">
                   {stat.prefix}<Counter from={0} to={stat.value} />{stat.suffix}
                 </div>
-                <div className="text-foreground/70 font-medium text-xs md:text-sm tracking-wide">
+                <div className="text-white/40 font-black text-[10px] tracking-[0.3em] uppercase group-hover:text-white transition-colors duration-500">
                   {stat.label}
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>

@@ -41,11 +41,26 @@ export default function AvailabilityChecker() {
               </p>
             </div>
             
-            {/* Right Side: Inputs */}
-            <div className="w-full lg:w-2/3 flex flex-col sm:flex-row gap-4 items-center justify-end">
+            {/* Right Side: Inputs with stagger */}
+            <motion.div 
+              variants={{
+                hidden: { opacity: 0 },
+                show: {
+                  opacity: 1,
+                  transition: { staggerChildren: 0.1 }
+                }
+              }}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true }}
+              className="w-full lg:w-2/3 flex flex-col sm:flex-row gap-4 items-center justify-end"
+            >
               
               {/* Date Input */}
-              <div className="relative w-full sm:w-auto flex-1 max-w-[260px]">
+              <motion.div 
+                variants={{ hidden: { opacity: 0, x: 20 }, show: { opacity: 1, x: 0 } }}
+                className="relative w-full sm:w-auto flex-1 max-w-[260px]"
+              >
                 <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none text-foreground/40">
                   <Calendar size={18} />
                 </div>
@@ -55,10 +70,13 @@ export default function AvailabilityChecker() {
                   onChange={(e) => setDate(e.target.value)}
                   className="w-full bg-surface border border-white/[0.06] hover:border-foreground/20 rounded-2xl py-4 pl-12 pr-4 text-foreground/80 placeholder-foreground/40 focus:outline-none focus:border-brand-neon/50 focus:ring-1 focus:ring-brand-neon/50 transition-all dark:[color-scheme:dark] light:[color-scheme:light] text-sm font-medium"
                 />
-              </div>
+              </motion.div>
               
               {/* Location Input */}
-              <div className="relative w-full sm:w-auto flex-1 max-w-[260px]">
+              <motion.div 
+                variants={{ hidden: { opacity: 0, x: 20 }, show: { opacity: 1, x: 0 } }}
+                className="relative w-full sm:w-auto flex-1 max-w-[260px]"
+              >
                 <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none text-foreground/40">
                   <MapPin size={18} />
                 </div>
@@ -69,16 +87,21 @@ export default function AvailabilityChecker() {
                   onChange={(e) => setLocation(e.target.value)}
                   className="w-full bg-surface border border-white/[0.06] hover:border-foreground/20 rounded-2xl py-4 pl-12 pr-4 text-foreground/80 placeholder-foreground/40 focus:outline-none focus:border-brand-neon/50 focus:ring-1 focus:ring-brand-neon/50 transition-all text-sm font-medium"
                 />
-              </div>
+              </motion.div>
               
-              {/* Button */}
-              <button 
-                onClick={handleCheck}
-                className="w-full sm:w-auto bg-brand-neon text-white font-bold text-sm px-8 py-4 rounded-full flex items-center justify-center whitespace-nowrap hover:bg-brand-glow transition-all shadow-[0_0_30px_rgba(247,54,168,0.4)] hover:shadow-[0_0_40px_rgba(247,54,168,0.6)] group"
-              >
-                Check Now <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-              </button>
-            </div>
+              {/* Button with Magnetic */}
+              <motion.div variants={{ hidden: { opacity: 0, x: 20 }, show: { opacity: 1, x: 0 } }}>
+                <Magnetic>
+                  <button 
+                    onClick={handleCheck}
+                    className="w-full sm:w-auto bg-brand-neon text-white font-black text-[10px] tracking-widest uppercase px-10 py-5 rounded-full flex items-center justify-center whitespace-nowrap hover:bg-brand-glow transition-all shadow-[0_20px_40px_rgba(247,54,168,0.3)] hover:shadow-[0_20px_50px_rgba(247,54,168,0.5)] group cursor-none"
+                    data-cursor="GO"
+                  >
+                    Check Now <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                  </button>
+                </Magnetic>
+              </motion.div>
+            </motion.div>
 
           </div>
         </motion.div>

@@ -60,6 +60,9 @@ export const metadata: Metadata = {
 
 import Script from "next/script";
 
+import SmoothScroll from "@/components/ui/SmoothScroll";
+import CustomCursor from "@/components/ui/CustomCursor";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -69,6 +72,7 @@ export default function RootLayout({
     <ClerkProvider>
       <html lang="en" className="scroll-smooth">
         <head>
+          {/* ... head content ... */}
           <link
             rel="preload"
             href="/photo-booth-rental-herro.png"
@@ -92,7 +96,10 @@ export default function RootLayout({
           <LocalBusinessSchema />
         </head>
         <body className={`${inter.className} antialiased min-h-screen flex flex-col selection:bg-brand-neon/30 selection:text-white`}>
-          <SiteShell>{children}</SiteShell>
+          <SmoothScroll>
+            <CustomCursor />
+            <SiteShell>{children}</SiteShell>
+          </SmoothScroll>
         </body>
       </html>
     </ClerkProvider>
