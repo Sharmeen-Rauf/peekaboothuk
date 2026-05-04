@@ -146,7 +146,7 @@ const faqs = [
 
 
 export default function PricingClient() {
-  const [selectedHours, setSelectedHours] = useState({
+  const [selectedHours, setSelectedHours] = useState<Record<string, string>>({
     "Digital Photo Booth": "2h",
     "Open Air Photo Booth": "2h",
     "360 Video Booth": "2h",
