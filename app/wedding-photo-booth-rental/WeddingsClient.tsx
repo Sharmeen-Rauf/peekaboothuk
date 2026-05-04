@@ -194,7 +194,7 @@ export default function WeddingsClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ HOLLYWOOD MOMENT & CUSTOMIZE ΓöÇΓöÇ */}
+      {/* HOLLYWOOD MOMENT & CUSTOMIZE */}
       <section className="py-12 md:py-16 bg-black relative overflow-hidden border-t border-white/5">
         <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brand-neon/5 blur-[150px] rounded-full pointer-events-none" />
 
@@ -230,7 +230,12 @@ export default function WeddingsClient() {
               <p className="text-white/70 text-base md:text-lg leading-relaxed mb-8">
                 Design a template that fits with your wedding—s style. Choose from our pre-set templates, or create something entirely new. Either way, you—ll be able to create an instant print that guests will love from their experience with your photo booth!
               </p>
-                  {/* PREMIUM GLAMOUR BOOTH SECTION */}
+              </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* PREMIUM GLAMOUR BOOTH SECTION */}
       <section className="py-16 md:py-20 bg-black relative overflow-hidden border-t border-white/5">
         {/* Decorative Background Elements */}
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-neon/5 blur-[120px] rounded-full pointer-events-none translate-x-1/2 -translate-y-1/2" />
@@ -382,10 +387,10 @@ export default function WeddingsClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ TESTIMONIALS ΓöÇΓöÇ */}
+      {/* TESTIMONIALS */}
       <Testimonials testimonialsData={customTestimonials} />
 
-      {/* ΓöÇΓöÇ EXPLORE WEDDINGS ΓöÇΓöÇ */}
+      {/* EXPLORE WEDDINGS */}
       <section className="py-12 md:py-16 bg-[#050505] border-t border-white/5 relative overflow-hidden">
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-brand-neon/10 blur-[120px] rounded-full pointer-events-none" />
 

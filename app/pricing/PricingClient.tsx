@@ -29,7 +29,7 @@ interface AddonCategory {
   items: AddonItem[];
 }
 
-/* ━━━ DATA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+/* DATA */
 
 const addonCategories: AddonCategory[] = [
   {
@@ -218,7 +218,7 @@ export default function PricingClient() {
       {/* Add id to the pricing section to allow smooth scroll */}
       <div id="packages" />
 
-      {/* ━━━ PRICING CARDS ━━━ */}
+      {/* PRICING CARDS */}
       <section className="relative z-10 pb-12 pt-6">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-[1400px] mx-auto items-stretch">
@@ -300,7 +300,7 @@ export default function PricingClient() {
         </div>
       </section>
 
-      {/* ━━━ PREMIUM ADD-ONS REDESIGN ━━━ */}
+      {/* PREMIUM ADD-ONS REDESIGN */}
       <section className="py-12 bg-[#080808] border-y border-white/5 relative overflow-hidden">
       <section className="py-16 bg-[#080808] border-y border-white/5 relative overflow-hidden">
         {/* Ambient background glows */}
@@ -412,7 +412,7 @@ export default function PricingClient() {
         </div>
       </section>
 
-      {/* ━━━ LOCATIONS ━━━ */}
+      {/* LOCATIONS */}
       <section className="py-12 bg-black">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="bg-gradient-to-b from-[#0d0d0d] to-black border border-white/10 rounded-[3rem] p-8 md:p-16 relative overflow-hidden">
@@ -449,7 +449,7 @@ export default function PricingClient() {
         </div>
       </section>
 
-      {/* ━━━ WHY CHOOSE US ━━━ */}
+      {/* WHY CHOOSE US */}
       <section className="py-12 bg-black border-t border-white/5 relative overflow-hidden">
         <div className="container mx-auto px-6 max-w-6xl relative z-10">
           <div className="text-center mb-10">
@@ -472,7 +472,7 @@ export default function PricingClient() {
         </div>
       </section>
 
-      {/* ━━━ FAQ ━━━ */}
+      {/* FAQ */}
       <section className="py-12 bg-black border-t border-white/5">
         <div className="container mx-auto px-6 max-w-4xl">
           <div className="text-center mb-10">
@@ -505,10 +505,10 @@ export default function PricingClient() {
         </div>
       </section>
 
-      {/* ━━━ TESTIMONIALS ━━━ */}
+      {/* TESTIMONIALS */}
       <Testimonials />
 
-      {/* ━━━ CONTACT ━━━ */}
+      {/* CONTACT */}
       <Contact />
 
     </div>
