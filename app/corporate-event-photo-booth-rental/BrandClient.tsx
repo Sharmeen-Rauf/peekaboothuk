@@ -75,6 +75,12 @@ const customTestimonials: TestimonialItem[] = [
     name: "Corporate Events Manager",
     avatar: "https://i.pravatar.cc/150?u=manager",
     text: "The open air photo booth at our annual client dinner in Islamabad was beautifully branded and perfectly managed. Our clients loved it and it really elevated the event experience."
+  },
+  {
+    id: 3,
+    name: "Zainab S., HR Lead, Lahore",
+    avatar: "https://i.pravatar.cc/150?u=hr",
+    text: "We hired Peek-A-Booth for our annual employee gala in Lahore. The digital booth with custom GIFs was a massive hit. The team was extremely professional and handled the large crowd with ease. Highly recommended!"
   }
 ];
 
