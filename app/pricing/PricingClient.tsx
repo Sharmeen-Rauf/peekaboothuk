@@ -143,20 +143,20 @@ const faqs = [
   { q: "How do we pay?", a: "We accept bank transfers, Easypaisa, JazzCash, and cash payments. A deposit is required to confirm your booking." }
 ];
 
-/* ━━━ MAIN COMPONENT ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+/* MAIN COMPONENT */
 
 export default function PricingClient() {
   const [selectedHours, setSelectedHours] = useState<{ [key: string]: string }>({
     "Digital Photo Booth": "2h",
     "Open Air Photo Booth": "2h",
-    "360° Video Booth": "2h",
+    "360 Video Booth": "2h",
     "Vogue Magazine Box": "2h"
   });
 
   return (
     <div className="bg-[#050505] min-h-screen text-white selection:bg-brand-neon/30 pt-16">
       
-      {/* ━━ HERO SECTION ━━ */}
+      {/* HERO SECTION */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
         <div className="absolute inset-0 z-0">
           <Image src="/booth-setup-1.jpg" alt="Premium Photo Booth Setup" fill priority className="object-cover opacity-30" />
@@ -322,7 +322,7 @@ export default function PricingClient() {
                 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                 className="text-4xl md:text-6xl font-black tracking-tight mb-6"
               >
-                Optional <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-neon to-brand-glow">Add-Ons</span>
+                Optional Add-Ons
               </motion.h2>
               <p className="text-white/50 max-w-2xl mx-auto font-light text-lg leading-relaxed">
                 Elevate your photo booth experience with our curated selection of premium upgrades and professional services.
@@ -420,7 +420,7 @@ export default function PricingClient() {
             
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
               <div>
-                <h2 className="text-3xl md:text-5xl font-extrabold mb-6">Service <span className="text-brand-neon">Areas</span></h2>
+                <h2 className="text-3xl md:text-5xl font-extrabold mb-6">Service Areas</h2>
                 <p className="text-white/60 mb-10 leading-relaxed text-lg font-light">
                   Our premium photo booth rentals are available across all major cities in Pakistan. We provide a full-service experience including delivery, setup, and a professional attendant.
                 </p>

@@ -8,7 +8,7 @@ import Contact from "@/components/sections/Contact";
 import Testimonials, { TestimonialItem } from "@/components/sections/Testimonials";
 import { ArrowRight, Play, Check, Sparkles, Heart, Video, MonitorSmartphone, Camera, Plus, Minus } from "lucide-react";
 
-/* ΓöÇΓöÇΓöÇ DATA ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
+/* DATA */
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -96,7 +96,7 @@ const faqs = [
   { q: "Do you travel for destination weddings?", a: "Yes! We travel across Pakistan and can arrange coverage for events in cities beyond our standard service areas. Contact us for travel arrangements." }
 ];
 
-/* ΓöÇΓöÇΓöÇ MAIN COMPONENT ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
+/* MAIN COMPONENT */
 
 export default function WeddingsClient() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -104,7 +104,7 @@ export default function WeddingsClient() {
   return (
     <div className="bg-black text-white selection:bg-brand-neon/30">
       
-      {/* ━━ HERO SECTION ━━ */}
+      {/* HERO SECTION */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
         <div className="absolute inset-0 z-0">
           <Image src="/wedding-photo-booth-rental-usa.png" alt="Desi Wedding Hands Mehndi" fill priority sizes="100vw" className="object-cover opacity-30" />
@@ -164,7 +164,7 @@ export default function WeddingsClient() {
 
       </section>
 
-      {/* ΓöÇΓöÇ CREATE MEMORIES ΓöÇΓöÇ */}
+      {/* CASE STUDIES */}
       <section className="py-12 md:py-16 bg-[#050505] relative overflow-hidden border-t border-white/5">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-neon/10 blur-[150px] rounded-full pointer-events-none" />
         
@@ -230,7 +230,7 @@ export default function WeddingsClient() {
               <p className="text-white/70 text-base md:text-lg leading-relaxed mb-8">
                 Design a template that fits with your wedding—s style. Choose from our pre-set templates, or create something entirely new. Either way, you—ll be able to create an instant print that guests will love from their experience with your photo booth!
               </p>
-                  {/* ━━ PREMIUM GLAMOUR BOOTH SECTION ━━ */}
+                  {/* PREMIUM GLAMOUR BOOTH SECTION */}
       <section className="py-16 md:py-20 bg-black relative overflow-hidden border-t border-white/5">
         {/* Decorative Background Elements */}
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-neon/5 blur-[120px] rounded-full pointer-events-none translate-x-1/2 -translate-y-1/2" />
@@ -312,7 +312,7 @@ export default function WeddingsClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ BOOTH OPTIONS ΓöÇΓöÇ */}
+      {/* BOOTH OPTIONS */}
       <section className="py-12 md:py-16 bg-black border-t border-white/5">
         <div className="container mx-auto px-6 max-w-7xl">
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
@@ -351,7 +351,7 @@ export default function WeddingsClient() {
         </div>
       </section>
 
-      {/* ━━ FILM STRIP GALLERY ━━ */}
+      {/* FILM STRIP GALLERY */}
       <section className="py-20 bg-black overflow-hidden border-t border-white/5">
         <div className="container mx-auto px-6 mb-12 flex items-end justify-between">
           <div className="space-y-4">
@@ -413,7 +413,7 @@ export default function WeddingsClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ FAQ ΓöÇΓöÇ */}
+      {/* FAQ */}
       <section className="py-12 md:py-16 bg-black border-t border-white/5">
         <div className="container mx-auto px-6 max-w-4xl">
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
