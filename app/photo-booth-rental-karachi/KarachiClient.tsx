@@ -310,16 +310,17 @@ export default function KarachiClient() {
           <div className="flex flex-col lg:flex-row-reverse gap-16 items-center">
             {/* Map Side (Right) */}
             <div className="w-full lg:w-1/2">
-              <div className="relative aspect-square max-w-[500px] mx-auto bg-brand-neon/5 rounded-full flex items-center justify-center border border-white/5 p-12 overflow-hidden group">
+              <div className="relative aspect-square max-w-[600px] mx-auto overflow-hidden group">
                 {/* Background Map with higher visibility */}
-                <Image src="/map-karachi.png" alt="Karachi Area Coverage Map" fill className="object-contain opacity-10 brightness-[0.5] group-hover:opacity-20 transition-opacity duration-700" />
+                <Image 
+                  src="/map-karachi.png" 
+                  alt="Karachi Area Coverage Map" 
+                  fill 
+                  className="object-contain opacity-40 brightness-[0.8] grayscale hover:grayscale-0 transition-all duration-700" 
+                />
                 
-                {/* Glowing effects */}
-                <div className="absolute inset-0 border border-brand-neon/10 rounded-full animate-pulse" />
-                
-                <div className="relative z-10 text-center">
-                   {/* Centered element removed as requested */}
-                </div>
+                {/* Subtle glow behind image */}
+                <div className="absolute inset-0 bg-brand-neon/5 blur-[100px] rounded-full opacity-30 pointer-events-none" />
               </div>
             </div>
 

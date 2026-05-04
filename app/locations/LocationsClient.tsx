@@ -221,7 +221,8 @@ export default function LocationsClient() {
                       fill
                       className="object-contain opacity-70 group-hover:opacity-90 transition-opacity duration-700"
                       style={{ 
-                        filter: 'drop-shadow(0 0 20px rgba(247,54,168,0.3)) hue-rotate(-10deg) brightness(1.2)' 
+                        filter: 'invert(1) hue-rotate(170deg) brightness(1.2) drop-shadow(0 0 20px rgba(247,54,168,0.3))',
+                        mixBlendMode: 'screen'
                       }}
                     />
                     
