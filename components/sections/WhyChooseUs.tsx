@@ -74,7 +74,7 @@ export default function WhyChooseUs() {
               <div className="absolute inset-0 bg-brand-neon/20 opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-10 pointer-events-none mix-blend-overlay"></div>
               
               <Image 
-                src="/premium-photobooth.png" 
+                src="/Magazine Box/vogue-magazine-white-photo.jpg" 
                 alt="Premium Photo Booth Experience" 
                 fill
                 className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
