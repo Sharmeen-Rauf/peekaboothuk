@@ -17,7 +17,7 @@ export default function Footer() {
                 Peek-A-Booth
               </p>
               <p className="text-sm text-foreground/55 leading-relaxed">
-                Premium photo booth setups for weddings, corporate events, birthdays, and private parties.
+                Peek A Booth PK offers premium photo booth rental setups for weddings, corporate events, birthdays, and private parties.
               </p>
             </div>
 

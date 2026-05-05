@@ -101,7 +101,7 @@ export default function Contact({ hideHeader = false }: ContactProps) {
                     <div className="w-10 h-10 rounded-full border border-border flex items-center justify-center bg-foreground/5 shrink-0 group-hover:border-brand-neon/50 transition-colors">
                       <MapPin className="w-4 h-4 text-foreground group-hover:text-brand-neon transition-colors" />
                     </div>
-                    <span className="text-foreground font-medium text-sm md:text-base tracking-wide">Karachi, Lahore, Islamabad, Multan</span>
+                    <span className="text-foreground font-medium text-sm md:text-base tracking-wide">P.E.C.H.S Block 2 Block 6 PECHS, Karachi, 75050, Pakistan</span>
                   </div>
                 </div>
               </div>
