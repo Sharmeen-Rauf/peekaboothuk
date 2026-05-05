@@ -24,7 +24,7 @@ const services = [
   {
     title: "Vogue Magazine Photo Booth",
     description: "Make your guests feel like they're on a magazine cover. Life-sized, custom magazine covers — a show-stopping addition to any event.",
-    image: "/magazine-booth.png",
+    image: "/Magazine Box/vogue-magazine-photo-booth.jpg",
     features: ["Life-sized Custom Box", "Personalized Headings", "Red Carpet Experience", "High-Resolution Prints"],
     href: "/vogue-magazine-photo-booth-rental"
   },
