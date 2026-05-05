@@ -12,25 +12,25 @@ const lahoreBooths = [
   {
     title: "Open Air Photo Booth Lahore",
     desc: "Perfect for Lahore's grand wedding receptions and corporate dinners. Fully customised with your event theme and delivering beautiful instant prints for hundreds of guests.",
-    img: "/booth-setup-2.jpg",
+    img: "/Open Air/IMG_0643.JPG",
     slug: "open-air-photo-booth-rental"
   },
   {
     title: "360 Photo Booth Lahore",
     desc: "The most exciting photo booth experience in Lahore! Slow-motion 360 videos that your guests will share on Instagram and TikTok immediately. Hugely popular at Lahore's baraat celebrations and brand events.",
-    img: "/booth-setup-3.jpg",
+    img: "/photo-booth-rental-360-cover.png",
     slug: "360-photo-booth-rental"
   },
   {
     title: "Vogue Magazine Photo Booth Lahore",
     desc: "Lahore's most glamorous photo experience! Custom life-sized magazine covers for mehndi nights, birthday bashes, and luxury events. The perfect addition to any high-end Lahori celebration.",
-    img: "/booth-setup-4.jpg",
+    img: "/Magazine Box/vogue-magazine-photo-booth.jpg",
     slug: "vogue-magazine-photo-booth-rental"
   },
   {
     title: "Digital Photo Booth Lahore",
     desc: "Sleek, modern, and perfectly suited to Lahore's corporate events and university functions. GIFs, boomerangs, and instant WhatsApp sharing.",
-    img: "/booth-setup-1.jpg",
+    img: "/Gemini_Generated_Image_4rwqjh4rwqjh4rwq.png",
     slug: "digital-photo-booth-rental"
   }
 ];
@@ -45,19 +45,19 @@ const lahoreTestimonials = [
   {
     id: 1,
     name: "Alina & Hamza",
-    avatar: "/booth-setup-4.jpg",
+    avatar: "/avatar_lahore_1_1778004802002.png",
     text: "Every couple in Lahore needs Peek-A-Booth PK's 360 booth at their baraat. The slow-mo videos were the highlight of our night. Guests are still talking about it!",
   },
   {
     id: 2,
     name: "Ahmad R.",
-    avatar: "/booth-setup-5.jpg",
+    avatar: "/avatar_lahore_2_1778004846113.png",
     text: "The branded open air photo booth at our Lahore product launch was incredibly professional. Peek-A-Booth PK's team was outstanding. Highly recommend!",
   },
   {
     id: 3,
     name: "Zainab S.",
-    avatar: "/booth-setup-6.jpg",
+    avatar: "/avatar_lahore_3_1778004888744.png",
     text: "Best photo booth service in Lahore. The props were high quality and the attendant was very helpful during the whole event in Gulberg.",
   }
 ];
@@ -316,7 +316,7 @@ export default function LahoreClient() {
                   src="/Gemini_Generated_Image_fe9tbife9tbife9t (3).png" 
                   alt="Lahore Area Coverage Map" 
                   fill 
-                  className="object-contain opacity-40 brightness-[0.8] grayscale hover:grayscale-0 transition-all duration-700" 
+                  className="object-contain opacity-20 brightness-[0.5] grayscale hover:grayscale-0 transition-all duration-700" 
                 />
                 
                 {/* Subtle glow behind image */}

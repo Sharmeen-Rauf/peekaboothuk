@@ -45,19 +45,19 @@ const karachiTestimonials = [
   {
     id: 1,
     name: "Sarah K.",
-    avatar: "/booth-setup-1.jpg",
+    avatar: "/avatar_karachi_1_1778004593306.png",
     text: "The 360 booth was the highlight of our wedding at DHA Golf Club! Everyone loved the instant videos. Highly recommended!",
   },
   {
     id: 2,
     name: "Faisal M.",
-    avatar: "/booth-setup-2.jpg",
+    avatar: "/avatar_karachi_2_1778004631521.png",
     text: "Peek-A-Booth PK delivered an amazing experience for our corporate launch at Pearl Continental. Very professional team.",
   },
   {
     id: 3,
     name: "Ayesha R.",
-    avatar: "/booth-setup-3.jpg",
+    avatar: "/avatar_karachi_3_1778004668937.png",
     text: "Loved the Vogue magazine booth for my birthday at Clifton. It was so unique and the pictures came out amazing!",
   }
 ];
@@ -316,7 +316,7 @@ export default function KarachiClient() {
                   src="/map-karachi.png" 
                   alt="Karachi Area Coverage Map" 
                   fill 
-                  className="object-contain opacity-40 brightness-[0.8] grayscale hover:grayscale-0 transition-all duration-700" 
+                  className="object-contain opacity-20 brightness-[0.5] grayscale hover:grayscale-0 transition-all duration-700" 
                 />
                 
                 {/* Subtle glow behind image */}
