@@ -22,28 +22,28 @@ const collectionOptions = [
   {
     title: "Photo Booth Rental With Prints",
     desc: "Our open-air booth delivers unlimited prints, branded templates, premium backdrops, and pro lighting to create memorable moments at any corporate event.",
-    image: "/booth-setup-18.jpg",
+    image: "/Open Air/IMG_0643.JPG",
     icon: Camera,
     link: "/open-air-photo-booth-rental"
   },
   {
     title: "360 Booth Rental With Videos",
     desc: "Capture slow-motion videos with branded overlays, music integration, and instant sharing to deliver a high-energy experience your guests will love.",
-    image: "/booth-setup-19.jpg",
+    image: "/photo-booth-rental-360-cover.png",
     icon: Video,
     link: "/360-photo-booth-rental"
   },
   {
     title: "Digital Photo Booth With GIF's",
     desc: "Create branded GIFs, boomerangs, and still shots with instant sharing to keep guests engaged and your brand visible long after the event ends.",
-    image: "/booth-setup-20.jpg",
+    image: "/Gemini_Generated_Image_4rwqjh4rwqjh4rwq.png",
     icon: MonitorSmartphone,
     link: "/digital-photo-booth-rental"
   },
   {
     title: "Magazine Photo Booth Box",
     desc: "Guests pose inside a life-sized magazine cover for high-impact branded event photos that create buzz, fun, and lasting memories at corporate events.",
-    image: "/booth-setup-21.jpg",
+    image: "/Magazine Box/vogue-magazine-photo-booth.jpg",
     icon: Star,
     link: "/vogue-magazine-photo-booth-box"
   }

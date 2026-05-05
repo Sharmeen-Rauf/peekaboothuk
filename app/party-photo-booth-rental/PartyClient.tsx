@@ -22,7 +22,7 @@ const boothOptions = [
     title: "OPEN AIR BOOTH",
     desc: "Classic birthday fun — perfect for large guest lists with custom themed backdrops.",
     features: ["Custom birthday backdrops", "Personalised print design", "Fun props & accessories", "Professional DSLR setup"],
-    image: "/booth-setup-18.jpg",
+    image: "/Open Air/IMG_0643.JPG",
     icon: Camera,
     link: "/open-air-photo-booth-rental"
   },
@@ -30,7 +30,7 @@ const boothOptions = [
     title: "360 PHOTO BOOTH",
     desc: "High-energy entertainment creating stunning slow-motion videos for Instagram & TikTok.",
     features: ["Slow-motion video capture", "Custom birthday overlays", "Instant WhatsApp sharing", "Perfect for milestone bashes"],
-    image: "/booth-setup-20.jpg",
+    image: "/photo-booth-rental-360-cover.png",
     icon: Video,
     link: "/360-photo-booth-rental"
   },
@@ -38,7 +38,7 @@ const boothOptions = [
     title: "VOGUE MAGAZINE BOOTH",
     desc: "Make the birthday person a cover star with personalised magazine cover photos.",
     features: ["Life-sized magazine box", "Custom birthday cover design", "High-quality instant prints", "Glamorous selfie experience"],
-    image: "/booth-setup-13.jpg",
+    image: "/Magazine Box/vogue-magazine-photo-booth.jpg",
     icon: Sparkles,
     link: "/vogue-magazine-photo-booth-rental"
   },
@@ -46,7 +46,7 @@ const boothOptions = [
     title: "DIGITAL PHOTO BOOTH",
     desc: "Modern selfie fun with boomerangs and GIFs sent directly to guests' phones.",
     features: ["GIFs & Boomerangs", "Instant WhatsApp sharing", "Custom birthday frames", "Simple & universally loved"],
-    image: "/booth-setup-19.jpg",
+    image: "/Gemini_Generated_Image_4rwqjh4rwqjh4rwq.png",
     icon: MonitorSmartphone,
     link: "/digital-photo-booth-rental"
   }
@@ -54,9 +54,9 @@ const boothOptions = [
 
 const reasons = [
   { icon: Star, title: "On-site, Rockstar Attendants", desc: "We go through a pretty extensive process of vetting & training our attendants." },
-  { icon: Truck, title: "Free Delivery, Setup & Breakdown", desc: "We roll in an hour early, set up the magic, and once the party—s over, we pack up without a trace." },
-  { icon: ShieldCheck, title: "Insured & Secured", desc: "Our Selfie Booths come with a ΓÇ£No OopsΓÇ¥ guarantee. If there—s a mishap, we—ve got it covered 100%." },
-  { icon: ImageIcon, title: "Options Galore!", desc: "From snazzy prints to funky Boomerangs and GIFs, we—ve got all the tools to keep the fun rolling." }
+  { icon: Truck, title: "Free Delivery, Setup & Breakdown", desc: "We roll in an hour early, set up the magic, and once the party's over, we pack up without a trace." },
+  { icon: ShieldCheck, title: "Insured & Secured", desc: "Our Selfie Booths come with a \"No Oops\" guarantee. If there's a mishap, we've got it covered 100%." },
+  { icon: ImageIcon, title: "Options Galore!", desc: "From snazzy prints to funky Boomerangs and GIFs, we've got all the tools to keep the fun rolling." }
 ];
 
 const galleryImages = [
