@@ -33,10 +33,10 @@ const videos = [
 ];
 
 const gallery = [
-  { src: "/gallery-1.png", alt: "Digital Photo Booth Event 1" },
-  { src: "/gallery-2.png", alt: "Digital Photo Booth Event 2" },
-  { src: "/gallery-3.png", alt: "Digital Photo Booth Event 3" },
-  { src: "/premium-photobooth.png", alt: "Premium Digital Booth" },
+  { src: "/Open Air/IMG_0643.JPG", alt: "Digital Photo Booth Event 1" },
+  { src: "/Open Air/IMG_0654.JPG", alt: "Digital Photo Booth Event 2" },
+  { src: "/Open Air/IMG_1302.JPG", alt: "Digital Photo Booth Event 3" },
+  { src: "/Open Air/IMG_1182.JPG", alt: "Premium Digital Booth" },
 ];
 
 const faqs = [

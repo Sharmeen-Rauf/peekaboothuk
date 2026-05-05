@@ -31,7 +31,7 @@ const services = [
   {
     title: "Digital Photo Booth",
     description: "Sleek, modern, and incredibly fun. GIFs, boomerangs, and instant digital sharing — perfect for birthdays and corporate activations.",
-    image: "/booth-setup-15.jpg",
+    image: "/Gemini_Generated_Image_4rwqjh4rwqjh4rwq.png",
     features: ["GIFs & Boomerangs", "Instant Digital Filters", "SMS & Email Delivery", "Modern Portable Setup"],
     href: "/digital-photo-booth-rental"
   },

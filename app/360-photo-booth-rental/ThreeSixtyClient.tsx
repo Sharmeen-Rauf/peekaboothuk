@@ -41,7 +41,7 @@ function Scene1Hero() {
       {/* Background */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/Open Air/IMG_0615.JPG"
+          src="/photo-booth-rental-360-cover.png"
           alt="360 Photo Booth Rental Pakistan"
           fill
           priority
