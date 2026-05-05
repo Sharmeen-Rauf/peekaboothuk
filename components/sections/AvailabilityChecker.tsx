@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Calendar, MapPin, ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
+import Magnetic from "@/components/ui/Magnetic";
 
 export default function AvailabilityChecker() {
   const router = useRouter();

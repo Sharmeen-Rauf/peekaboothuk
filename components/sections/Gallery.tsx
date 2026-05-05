@@ -5,6 +5,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Instagram, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import Magnetic from "@/components/ui/Magnetic";
 
 const images = [
   { src: "/open-air-hero.jpg",                  alt: "Premium Open Air Photo Booth" },
