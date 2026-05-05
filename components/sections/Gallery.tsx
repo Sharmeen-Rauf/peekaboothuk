@@ -8,7 +8,7 @@ import Link from "next/link";
 
 const images = [
   { src: "/open-air-hero.jpg",                  alt: "Premium Open Air Photo Booth" },
-  { src: "/Magazine Box/vogue-magazine-photo-booth.jpg", alt: "Vogue Magazine Photo Booth" },
+  { src: "/Magazine Box/vogue-magazine-picture.jpg", alt: "Vogue Magazine Photo Booth" },
   { src: "/Open Air/IMG_0643.JPG",              alt: "Party Fun with Props" },
   { src: "/Magazine Box/vogue-models-picture.jpg", alt: "Magazine Style Shoot" },
   { src: "/Open Air/IMG_0435.JPG",              alt: "Elegant Event Setup" },
