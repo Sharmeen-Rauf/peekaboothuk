@@ -25,6 +25,15 @@ const nextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      {
+        source: '/contact-peek-a-booth-photo-booth-rental',
+        destination: '/contact-us',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
