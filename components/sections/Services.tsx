@@ -39,10 +39,6 @@ const services = [
   },
 ];
 
-import { useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
-import Magnetic from "@/components/ui/Magnetic";
-
 export default function Services() {
   return (
     <section id="services" className="py-12 md:py-32 relative overflow-hidden bg-black">

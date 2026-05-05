@@ -18,8 +18,6 @@ const images = [
   { src: "/Magazine Box/vogue-magazine-photoshot.jpg", alt: "Fashion Cover Shoot" },
 ];
 
-import Magnetic from "@/components/ui/Magnetic";
-
 export default function Gallery() {
   return (
     <section id="gallery" className="py-12 md:py-16 relative overflow-hidden">
