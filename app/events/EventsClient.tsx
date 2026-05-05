@@ -23,7 +23,7 @@ const eventTypes = [
     subtitle: "Say 'I Do' to Selfie Booth Memories",
     desc: "Rent the original selfie booth or Glam Booth for your wedding! With elegant backdrops, beautiful print designs, and high-quality photos, it adds extra fun for your guests.",
     link: "/wedding-photo-booth-rental",
-    image: "/booth-setup-22.jpg",
+    image: "/wedding_booth_style_1778006455940.png",
     icon: Heart,
     features: ["Kardashian Glam Booth", "Custom Wedding Templates", "Guestbook Prints"]
   },
@@ -33,7 +33,7 @@ const eventTypes = [
     subtitle: "Snap. Print. Share.",
     desc: "Our state-of-the-art photo booths are the life of every party! Create joyful memories with customizable photo frames, unlimited prints, and instant sharing options.",
     link: "/party-photo-booth-rental",
-    image: "/booth-setup-23.jpg",
+    image: "/private-party.png",
     icon: PartyPopper,
     features: ["Digital Selfie Station", "Boomerangs & GIFs", "Fun Props & Neon Signs"]
   },
@@ -43,7 +43,7 @@ const eventTypes = [
     subtitle: "Enhance Brand Engagement",
     desc: "Elevate your brand activations with our original booth, digital selfie station, or 360 video booth. Each option offers customizable branding features to showcase your brand.",
     link: "/corporate-event-photo-booth-rental",
-    image: "/booth-setup-1.jpg",
+    image: "/corporate_booth_style_1778006516119.png",
     icon: Building2,
     features: ["Data Capture & Analytics", "Custom Branded Booth Wraps", "Lead Generation"]
   },
@@ -53,7 +53,7 @@ const eventTypes = [
     subtitle: "Celebrate in Style",
     desc: "Whether it's a Sweet 16, a 30th bash, or a milestone anniversary, our booths capture the fun and excitement of your special day with custom themes and unlimited prints.",
     link: "/birthday-photo-booth-rental",
-    image: "/booth-setup-2.jpg",
+    image: "/Open Air/IMG_0436.JPG",
     icon: Cake,
     features: ["Themed Props", "Custom Birthday Overlays", "360 Video Booth"]
   }

@@ -22,7 +22,7 @@ const boothOptions = [
     title: "360 PHOTO BOOTH",
     desc: "The most sought-after addition to Pakistani weddings — cinematic slow-motion videos.",
     features: ["Slow-motion video capture", "Custom wedding overlays", "Instant WhatsApp sharing", "Dedicated on-site director"],
-    image: "/booth-setup-4.jpg",
+    image: "/photo-booth-rental-360-cover.png",
     icon: Video,
     link: "/360-photo-booth-rental"
   },
@@ -30,7 +30,7 @@ const boothOptions = [
     title: "VOGUE MAGAZINE BOOTH",
     desc: "Create full-length magazine cover photos — the dream addition to any mehndi night.",
     features: ["Life-sized magazine box", "Custom bridal cover design", "High-quality instant prints", "Instagram-worthy experience"],
-    image: "/booth-setup-13.jpg",
+    image: "/Magazine Box/vogue-magazine-photo-booth.jpg",
     icon: Sparkles,
     link: "/vogue-magazine-photo-booth-rental"
   },
@@ -38,7 +38,7 @@ const boothOptions = [
     title: "OPEN AIR BOOTH",
     desc: "A timeless choice for walima celebrations — spacious enough for large family groups.",
     features: ["Custom wedding backdrops", "Personalised wedding monogram", "Unlimited instant prints", "Professional DSLR setup"],
-    image: "/booth-setup-2.jpg",
+    image: "/Open Air/IMG_0643.JPG",
     icon: Camera,
     link: "/open-air-photo-booth-rental"
   },
@@ -46,7 +46,7 @@ const boothOptions = [
     title: "DIGITAL PHOTO BOOTH",
     desc: "A sleek, modern, and print-free digital experience delivered directly to phones.",
     features: ["GIFs, boomerangs & photos", "Instant WhatsApp delivery", "Custom digital overlays", "Modern & sleek setup"],
-    image: "/booth-setup-3.jpg",
+    image: "/Gemini_Generated_Image_4rwqjh4rwqjh4rwq.png",
     icon: MonitorSmartphone,
     link: "/digital-photo-booth-rental"
   }
@@ -253,7 +253,7 @@ export default function WeddingsClient() {
             >
               <div className="relative aspect-[4/5] rounded-[3rem] overflow-hidden border border-white/10 group">
                 <Image 
-                  src="/Open Air/IMG_0615.JPG" 
+                  src="/bridal_glamour_skin_smoothing_1778006928325.png" 
                   alt="Premium Glamour Booth Effect" 
                   fill 
                   className="object-cover transition-transform duration-1000 group-hover:scale-105"
@@ -325,7 +325,7 @@ export default function WeddingsClient() {
             <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-extrabold tracking-tight">Choose your Photo Booth Experience</motion.h2>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
             {boothOptions.map((booth, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: i * 0.1 }} className="group rounded-[2rem] bg-[#0a0a0a] border border-white/10 hover:border-brand-neon/40 transition-all overflow-hidden flex flex-col shadow-[0_0_0_rgba(247,54,168,0)] hover:shadow-[0_0_30px_rgba(247,54,168,0.15)] h-full">
                 <div className="relative h-52 w-full overflow-hidden">
