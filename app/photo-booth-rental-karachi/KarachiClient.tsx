@@ -12,25 +12,25 @@ const karachiBooths = [
   {
     title: "Open Air Photo Booth Rental Karachi",
     desc: "Our most popular choice for Karachi weddings and corporate events. Spacious, elegant, and completely customisable — the open air photo booth delivers beautiful group photos and instant prints for all your guests.",
-    img: "/booth-setup-2.jpg",
+    img: "/Open Air/IMG_0643.JPG",
     slug: "open-air-photo-booth-rental"
   },
   {
     title: "360 Photo Booth Rental Karachi",
     desc: "The most exciting photo booth experience in Karachi. Perfect for baraat nights, brand activations, and VIP corporate events. Slow-motion 360 videos shared instantly via WhatsApp.",
-    img: "/booth-setup-3.jpg",
+    img: "/photo-booth-rental-360-cover.png",
     slug: "360-photo-booth-rental"
   },
   {
     title: "Vogue Magazine Photo Booth Rental Karachi",
     desc: "Make your Karachi mehndi night or birthday bash unforgettable with our glamorous Vogue Magazine booth. Life-sized magazine covers — the most unique and Instagram-worthy experience available in Karachi.",
-    img: "/booth-setup-4.jpg",
+    img: "/Magazine Box/vogue-magazine-photo-booth.jpg",
     slug: "vogue-magazine-photo-booth-rental"
   },
   {
     title: "Digital Photo Booth Rental Karachi",
     desc: "Modern, sleek, and instantly shareable. Perfect for Karachi corporate events, university functions, and parties. GIFs, boomerangs, and instant WhatsApp delivery.",
-    img: "/booth-setup-1.jpg",
+    img: "/Gemini_Generated_Image_4rwqjh4rwqjh4rwq.png",
     slug: "digital-photo-booth-rental"
   }
 ];
