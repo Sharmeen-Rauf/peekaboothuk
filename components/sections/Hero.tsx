@@ -1,12 +1,12 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
+import { Button } from "@/components/ui/Button";
+import { ArrowRight } from "lucide-react";
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import TextReveal from "@/components/ui/TextReveal";
-import Magnetic from "@/components/ui/Magnetic";
+import { useState, useEffect } from "react";
 
 export default function Hero() {
   const ref = useRef(null);
@@ -24,49 +24,55 @@ export default function Hero() {
     offset: ["start start", "end start"],
   });
 
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "70%"]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.2]);
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
+  const opacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
 
   return (
     <section ref={ref} className="relative h-[90vh] md:h-screen flex items-center justify-center overflow-hidden pt-20">
       {/* Animated Background */}
       <div className="absolute inset-0 z-0">
         {/* Background Image */}
-        <motion.div style={{ y, scale }} className="absolute inset-0 z-0">
+        <div className="absolute inset-0 z-0">
           <Image 
             src="/photo-booth-rental-herro.png" 
             alt="Wedding Photo Booth"
             fill
             priority
             fetchPriority="high"
-            quality={80}
+            quality={60}
             sizes="(max-width: 768px) 100vw, 100vw"
-            className="object-cover opacity-40 grayscale-[0.2]"
+            className="object-cover opacity-40"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-black"></div>
-        </motion.div>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-background"></div>
+        </div>
+
+        {/* Pulse effects disabled on mobile */}
+        {!isMobile && (
+          <>
+            <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-neon/20 rounded-full blur-[120px] mix-blend-screen animate-pulse-slow"></div>
+            <div className="absolute bottom-1/4 right-1/4 w-[30rem] h-[30rem] bg-blue-500/20 rounded-full blur-[150px] mix-blend-screen animate-pulse-slow" style={{ animationDelay: "2s" }}></div>
+          </>
+        )}
         
-        {/* Anti-gravity floating elements */}
+        {/* Anti-gravity floating elements - Disabled on mobile for performance */}
         <div className="hidden md:block">
-          {[...Array(8)].map((_, i) => (
+          {[...Array(6)].map((_, i) => (
             <motion.div
               key={i}
-              className="absolute rounded-full bg-brand-neon/10 backdrop-blur-sm border border-white/5"
+              className="absolute rounded-full glass border border-white/10"
               style={{
-                width: Math.random() * 80 + 40,
-                height: Math.random() * 80 + 40,
+                width: Math.random() * 60 + 20,
+                height: Math.random() * 60 + 20,
                 left: `${Math.random() * 100}%`,
                 top: `${Math.random() * 100}%`,
               }}
               animate={{
-                y: [0, -50, 0],
-                x: [0, Math.random() * 40 - 20, 0],
+                y: [0, -30, 0],
+                x: [0, Math.random() * 20 - 10, 0],
                 rotate: [0, 180, 360],
-                scale: [1, 1.1, 1],
               }}
               transition={{
-                duration: Math.random() * 15 + 15,
+                duration: Math.random() * 10 + 10,
                 repeat: Infinity,
                 ease: "linear",
               }}
@@ -76,51 +82,49 @@ export default function Hero() {
       </div>
 
       <motion.div 
-        style={!isMobile ? { opacity } : {}}
+        style={!isMobile ? { y, opacity } : {}}
         className="container mx-auto px-6 relative z-10 text-center"
       >
-        <div className="flex flex-col items-center justify-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1 }}
-              className="px-6 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-8 inline-flex items-center gap-2"
-            >
-               <span className="w-2 h-2 rounded-full bg-brand-neon animate-pulse"></span>
-               <span className="text-[10px] font-black uppercase tracking-[0.4em] text-white/80">Available in Karachi • Lahore • Islamabad</span>
-            </motion.div>
-
-            <h1 className="text-5xl md:text-8xl lg:text-[10rem] font-black tracking-tighter mb-8 leading-[0.85] uppercase text-white cursor-none" data-cursor="PEEK">
-              <TextReveal text="Elevate Your" className="justify-center" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-neon via-brand-glow to-brand-neon animate-shimmer bg-[length:200%_auto]">Events</span>
-            </h1>
-            
-            <motion.p
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.5 }}
-              className="text-lg md:text-2xl text-white/60 mb-12 max-w-2xl mx-auto font-light leading-relaxed tracking-wide"
-            >
-              Turn Your Event Into an Unforgettable Experience — From Shaadi Nights to Corporate Galas, We Deliver Perfection.
-            </motion.p>
-            
-            <div className="flex flex-col sm:flex-row justify-center gap-8 items-center">
-              <Magnetic>
-                <Link href="/get-a-quote">
-                  <button className="relative px-12 py-6 bg-white text-black hover:bg-brand-neon hover:text-white rounded-full font-black text-sm tracking-[0.2em] uppercase transition-all duration-500 shadow-[0_20px_60px_rgba(0,0,0,0.4)] hover:shadow-[0_20px_60px_rgba(247,54,168,0.3)] group cursor-none" data-cursor="BOOK">
-                    Start Your Experience
-                    <ArrowRight className="inline-block w-5 h-5 ml-2 group-hover:translate-x-2 transition-transform" />
-                  </button>
-                </Link>
-              </Magnetic>
-
-              <Magnetic>
-                <Link href="/pricing" className="text-white/40 hover:text-white transition-all font-bold tracking-widest uppercase text-xs cursor-none" data-cursor="VIEW">
-                   Explore Packages
-                </Link>
-              </Magnetic>
-            </div>
-        </div>
+        <motion.h1
+          initial={isMobile ? { opacity: 0 } : { opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+          className="text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1]"
+        >
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">
+            Pakistan's #1
+          </span>{" "}
+          Photo Booth <br className="hidden md:block" />
+          Rental Company
+        </motion.h1>
+        
+        <motion.p
+          initial={isMobile ? { opacity: 0 } : { opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
+          className="text-base md:text-xl text-foreground/80 mb-10 max-w-3xl mx-auto font-light leading-relaxed"
+        >
+          Turn Your Event Into an Unforgettable Experience — From Shaadi Nights to Corporate Galas, We Deliver the Perfect Photo Booth for Every Occasion.
+        </motion.p>
+        
+        <motion.div
+          initial={isMobile ? { opacity: 0 } : { opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
+          className="flex flex-col sm:flex-row justify-center gap-4"
+        >
+          <Link href="/get-a-quote" className="w-full sm:w-auto">
+            <Button size="md" variant="primary" className="w-full text-base group px-8 py-3 md:px-10 md:py-4">
+              Book Your Photo Booth Now
+              <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+            </Button>
+          </Link>
+          <Link href="/pricing" className="w-full sm:w-auto">
+            <Button size="md" variant="outline" className="w-full text-base px-8 py-3 md:px-10 md:py-4 border-white/20 text-white hover:bg-white/10">
+              View Our Packages
+            </Button>
+          </Link>
+        </motion.div>
       </motion.div>
     </section>
   );

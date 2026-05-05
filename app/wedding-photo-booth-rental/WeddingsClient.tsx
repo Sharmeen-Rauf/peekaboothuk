@@ -369,7 +369,7 @@ export default function WeddingsClient() {
           <div className="flex animate-marquee whitespace-nowrap py-4">
             {[...galleryImages, ...galleryImages].map((src, i) => (
               <div key={i} className="mx-4 w-72 md:w-96 aspect-[4/3] relative rounded-2xl overflow-hidden border border-white/10 group-hover:border-brand-neon/40 transition-colors shadow-2xl">
-                <Image src={src} alt={`Wedding ${i}`} fill className="object-cover transition-all duration-700 scale-110 hover:scale-100" />
+                <Image src={src} alt={`Wedding ${i}`} fill className="object-cover grayscale hover:grayscale-0 transition-all duration-700 scale-110 hover:scale-100" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
               </div>
             ))}
@@ -379,7 +379,7 @@ export default function WeddingsClient() {
           <div className="absolute top-0 flex animate-marquee2 whitespace-nowrap py-4">
             {[...galleryImages, ...galleryImages].map((src, i) => (
               <div key={i} className="mx-4 w-72 md:w-96 aspect-[4/3] relative rounded-2xl overflow-hidden border border-white/10 group-hover:border-brand-neon/40 transition-colors shadow-2xl">
-                <Image src={src} alt={`Wedding ${i}`} fill className="object-cover transition-all duration-700 scale-110 hover:scale-100" />
+                <Image src={src} alt={`Wedding ${i}`} fill className="object-cover grayscale hover:grayscale-0 transition-all duration-700 scale-110 hover:scale-100" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
               </div>
             ))}
