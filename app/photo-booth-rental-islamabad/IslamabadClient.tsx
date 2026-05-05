@@ -12,25 +12,25 @@ const islamabadBooths = [
   {
     title: "Open Air Photo Booth Islamabad",
     desc: "The elegant choice for Islamabad's formal events. Our open air booth delivers professional group photos with instant branded prints — perfect for corporate dinners, wedding receptions, and government events.",
-    img: "/booth-setup-2.jpg",
+    img: "/Open Air/IMG_0643.JPG",
     slug: "open-air-photo-booth-rental"
   },
   {
     title: "360 Photo Booth Islamabad",
     desc: "Make your Islamabad event go viral. The 360 booth is increasingly popular at Islamabad's high-profile corporate events, product launches, and baraat celebrations. Stunning slow-mo videos delivered instantly.",
-    img: "/booth-setup-3.jpg",
+    img: "/photo-booth-rental-360-cover.png",
     slug: "360-photo-booth-rental"
   },
   {
     title: "Vogue Magazine Photo Booth Islamabad",
     desc: "Islamabad's most exclusive photo booth experience. Perfect for luxury weddings, mehndi nights, and brand events in the capital. Custom magazine covers that make every guest feel like a VIP.",
-    img: "/booth-setup-4.jpg",
+    img: "/Magazine Box/vogue-magazine-photo-booth.jpg",
     slug: "vogue-magazine-photo-booth-rental"
   },
   {
     title: "Digital Photo Booth Islamabad",
     desc: "The ideal choice for Islamabad's corporate conferences, university events, and office parties. Modern, professional, and instantly shareable.",
-    img: "/booth-setup-1.jpg",
+    img: "/Gemini_Generated_Image_4rwqjh4rwqjh4rwq.png",
     slug: "digital-photo-booth-rental"
   }
 ];
@@ -45,19 +45,19 @@ const islamabadTestimonials = [
   {
     id: 1,
     name: "Nadia K.",
-    avatar: "/booth-setup-1.jpg",
+    avatar: "/avatar_islamabad_1_1778005263234.png",
     text: "We used Peek-A-Booth PK for our annual corporate conference in F-7 Islamabad. The digital photo booth was branded perfectly and our team loved it. Professional and seamless service!",
   },
   {
     id: 2,
     name: "Zaid S.",
-    avatar: "/booth-setup-2.jpg",
+    avatar: "/avatar_islamabad_2_1778005303084.png",
     text: "The 360 booth at our wedding in Bahria Town Phase 7 was spectacular. The quality of the videos and the professionalism of the team was top-notch.",
   },
   {
     id: 3,
     name: "Marium A.",
-    avatar: "/booth-setup-3.jpg",
+    avatar: "/avatar_islamabad_3_1778005343834.png",
     text: "Best decision for our brand launch in F-6. The Vogue booth attracted so many people and the social media engagement was amazing!",
   }
 ];
@@ -319,7 +319,7 @@ export default function IslamabadClient() {
             <div className="w-full lg:w-1/2">
               <div className="relative aspect-square max-w-[500px] mx-auto bg-brand-neon/5 rounded-full flex items-center justify-center border border-white/5 p-12 overflow-hidden group">
                 {/* Background Map with higher visibility */}
-                <Image src="/Gemini_Generated_Image_xnzea2xnzea2xnze.png" alt="Islamabad Area Coverage Map" fill className="object-contain opacity-20 group-hover:opacity-40 transition-opacity duration-700" />
+                <Image src="/map_islamabad_rawalpindi_1778005747286.png" alt="Islamabad Area Coverage Map" fill className="object-contain opacity-80 transition-opacity duration-700" />
                 
                 {/* Glowing effects */}
                 <div className="absolute inset-0 border border-brand-neon/20 rounded-full animate-pulse" />

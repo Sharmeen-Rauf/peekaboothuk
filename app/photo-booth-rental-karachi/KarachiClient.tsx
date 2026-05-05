@@ -316,7 +316,7 @@ export default function KarachiClient() {
                   src="/map-karachi.png" 
                   alt="Karachi Area Coverage Map" 
                   fill 
-                  className="object-contain opacity-20 brightness-[0.5] grayscale hover:grayscale-0 transition-all duration-700" 
+                  className="object-contain opacity-80 transition-all duration-700" 
                 />
                 
                 {/* Subtle glow behind image */}

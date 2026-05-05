@@ -12,25 +12,25 @@ const multanBooths = [
   {
     title: "Open Air Photo Booth Multan",
     desc: "Our most popular and versatile setup. Perfect for Multan's large wedding gatherings and family celebrations. Custom backdrops, branded prints, and unlimited photos for all your guests.",
-    img: "/booth-setup-2.jpg",
+    img: "/Open Air/IMG_0643.JPG",
     slug: "open-air-photo-booth-rental"
   },
   {
     title: "360 Photo Booth Multan",
     desc: "Experience the excitement of the 360 booth in Multan! Stunning slow-motion videos perfect for Multan's energetic baraat celebrations and corporate events.",
-    img: "/booth-setup-3.jpg",
+    img: "/photo-booth-rental-360-cover.png",
     slug: "360-photo-booth-rental"
   },
   {
     title: "Vogue Magazine Photo Booth Multan",
     desc: "Bring the glamour of a magazine cover to your Multan wedding or birthday event. Life-sized, custom magazine covers that every guest will love.",
-    img: "/booth-setup-4.jpg",
+    img: "/Magazine Box/vogue-magazine-photo-booth.jpg",
     slug: "vogue-magazine-photo-booth-rental"
   },
   {
     title: "Digital Photo Booth Multan",
     desc: "Perfect for modern Multan events — instant GIFs, boomerangs, and WhatsApp sharing. Great for corporate events, university functions, and parties.",
-    img: "/booth-setup-1.jpg",
+    img: "/Gemini_Generated_Image_4rwqjh4rwqjh4rwq.png",
     slug: "digital-photo-booth-rental"
   }
 ];
@@ -45,19 +45,19 @@ const multanTestimonials = [
   {
     id: 1,
     name: "Zara & Usman",
-    avatar: "/booth-setup-1.jpg",
+    avatar: "/avatar_multan_1_1778005388985.png",
     text: "We were so excited to find out Peek-A-Booth PK now serves Multan. The open air photo booth at our walima was absolutely beautiful — branded with our wedding monogram and every guest took home a print. Amazing service!",
   },
   {
     id: 2,
     name: "Omar F.",
-    avatar: "/booth-setup-2.jpg",
+    avatar: "/avatar_multan_2_1778005427801.png",
     text: "The 360 booth was a massive hit at our corporate event in Multan Cantt. Highly professional and the video quality was incredible.",
   },
   {
     id: 3,
     name: "Sana M.",
-    avatar: "/booth-setup-3.jpg",
+    avatar: "/avatar_multan_3_1778005469098.png",
     text: "Loved the Vogue booth for my sister's mehndi in Multan. It was the talk of the night! Thank you Peek-A-Booth PK.",
   }
 ];
@@ -310,7 +310,7 @@ export default function MultanClient() {
             <div className="w-full lg:w-1/2">
               <div className="relative aspect-square max-w-[500px] mx-auto bg-brand-neon/5 rounded-full flex items-center justify-center border border-white/5 p-12 overflow-hidden group">
                 {/* Background Map with higher visibility */}
-                <Image src="/world-map.png" alt="Multan Area Coverage Map" fill className="object-contain opacity-20 group-hover:opacity-40 transition-opacity duration-700 brightness-50 contrast-150 grayscale invert" />
+                <Image src="/map_multan_1778005788555.png" alt="Multan Area Coverage Map" fill className="object-contain opacity-80 transition-opacity duration-700" />
                 
                 {/* Glowing effects */}
                 <div className="absolute inset-0 border border-brand-neon/20 rounded-full animate-pulse" />
