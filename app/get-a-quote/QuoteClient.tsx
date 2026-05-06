@@ -28,7 +28,7 @@ const cities = [
 const booths = [
   { id: "air", name: "Open Air Photo Booth", baseHours: 2, extraRate: 10000, img: "/Open Air/IMG_0643.JPG", desc: "Studio quality with instant prints", prices: { LHE: 35000, MUX: 35000, ISB: 40000, KHI: 40000 } },
   { id: "360", name: "360 Video Booth", baseHours: 2, extraRate: 10000, img: "/photo-booth-rental-360-cover.png", desc: "Viral slow-motion 360° videos", prices: { LHE: 45000, MUX: 45000, ISB: 55000, KHI: 55000 } },
-  { id: "digital", name: "Digital Photo Booth", baseHours: 2, extraRate: 5000, img: "/Gemini_Generated_Image_4rwqjh4rwqjh4rwq.png", desc: "Social media focused & eco-friendly", prices: { LHE: 25000, MUX: 25000, ISB: 35000, KHI: 35000 } },
+  { id: "digital", name: "Digital Photo Booth", baseHours: 2, extraRate: 5000, img: "/booth-setup-19.jpg", desc: "Social media focused & eco-friendly", prices: { LHE: 25000, MUX: 25000, ISB: 35000, KHI: 35000 } },
   { id: "vogue", name: "Vogue Magazine Box", baseHours: 2, extraRate: 25000, img: "/Magazine Box/vogue-magazine-photo-booth.jpg", desc: "Premium celebrity experience", prices: { LHE: 75000, MUX: 75000, ISB: 85000, KHI: 85000 } },
 ];
 

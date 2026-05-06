@@ -46,7 +46,7 @@ const boothOptions = [
     title: "DIGITAL PHOTO BOOTH",
     desc: "A sleek, modern, and print-free digital experience delivered directly to phones.",
     features: ["GIFs, boomerangs & photos", "Instant WhatsApp delivery", "Custom digital overlays", "Modern & sleek setup"],
-    image: "/Gemini_Generated_Image_4rwqjh4rwqjh4rwq.png",
+    image: "/booth-setup-19.jpg",
     icon: MonitorSmartphone,
     link: "/digital-photo-booth-rental"
   }

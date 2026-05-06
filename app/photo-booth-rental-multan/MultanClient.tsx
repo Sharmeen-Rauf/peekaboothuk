@@ -30,7 +30,7 @@ const multanBooths = [
   {
     title: "Digital Photo Booth Multan",
     desc: "Perfect for modern Multan events — instant GIFs, boomerangs, and WhatsApp sharing. Great for corporate events, university functions, and parties.",
-    img: "/Gemini_Generated_Image_4rwqjh4rwqjh4rwq.png",
+    img: "/booth-setup-19.jpg",
     slug: "digital-photo-booth-rental"
   }
 ];

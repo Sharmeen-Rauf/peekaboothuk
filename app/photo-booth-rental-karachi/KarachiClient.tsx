@@ -30,7 +30,7 @@ const karachiBooths = [
   {
     title: "Digital Photo Booth Rental Karachi",
     desc: "Modern, sleek, and instantly shareable. Perfect for Karachi corporate events, university functions, and parties. GIFs, boomerangs, and instant WhatsApp delivery.",
-    img: "/Gemini_Generated_Image_4rwqjh4rwqjh4rwq.png",
+    img: "/booth-setup-19.jpg",
     slug: "digital-photo-booth-rental"
   }
 ];

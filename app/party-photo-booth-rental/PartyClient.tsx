@@ -46,7 +46,7 @@ const boothOptions = [
     title: "DIGITAL PHOTO BOOTH",
     desc: "Modern selfie fun with boomerangs and GIFs sent directly to guests' phones.",
     features: ["GIFs & Boomerangs", "Instant WhatsApp sharing", "Custom birthday frames", "Simple & universally loved"],
-    image: "/Gemini_Generated_Image_4rwqjh4rwqjh4rwq.png",
+    image: "/booth-setup-19.jpg",
     icon: MonitorSmartphone,
     link: "/digital-photo-booth-rental"
   }

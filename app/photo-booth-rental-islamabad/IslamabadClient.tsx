@@ -30,7 +30,7 @@ const islamabadBooths = [
   {
     title: "Digital Photo Booth Islamabad",
     desc: "The ideal choice for Islamabad's corporate conferences, university events, and office parties. Modern, professional, and instantly shareable.",
-    img: "/Gemini_Generated_Image_4rwqjh4rwqjh4rwq.png",
+    img: "/booth-setup-19.jpg",
     slug: "digital-photo-booth-rental"
   }
 ];

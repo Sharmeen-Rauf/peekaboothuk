@@ -36,7 +36,7 @@ const collectionOptions = [
   {
     title: "Digital Photo Booth With GIF's",
     desc: "Create branded GIFs, boomerangs, and still shots with instant sharing to keep guests engaged and your brand visible long after the event ends.",
-    image: "/Gemini_Generated_Image_4rwqjh4rwqjh4rwq.png",
+    image: "/booth-setup-19.jpg",
     icon: MonitorSmartphone,
     link: "/digital-photo-booth-rental"
   },

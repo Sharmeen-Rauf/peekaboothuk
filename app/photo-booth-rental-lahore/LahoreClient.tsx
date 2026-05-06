@@ -30,7 +30,7 @@ const lahoreBooths = [
   {
     title: "Digital Photo Booth Lahore",
     desc: "Sleek, modern, and perfectly suited to Lahore's corporate events and university functions. GIFs, boomerangs, and instant WhatsApp sharing.",
-    img: "/Gemini_Generated_Image_4rwqjh4rwqjh4rwq.png",
+    img: "/booth-setup-19.jpg",
     slug: "digital-photo-booth-rental"
   }
 ];
