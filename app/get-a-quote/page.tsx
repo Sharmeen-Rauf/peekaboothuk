@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import QuoteClient from "./QuoteClient";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: "Get a Free Photo Booth Quote in Pakistan | Peek-A-Booth PK",
@@ -10,5 +11,9 @@ export const metadata: Metadata = {
 };
 
 export default function GetAQuotePage() {
-  return <QuoteClient />;
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-slate-950 flex items-center justify-center text-white/50">Loading quote form...</div>}>
+      <QuoteClient />
+    </Suspense>
+  );
 }

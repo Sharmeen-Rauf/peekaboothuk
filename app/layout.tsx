@@ -3,7 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import SiteShell from "@/components/layout/SiteShell";
 
-import { ClerkProvider } from "@clerk/nextjs";
+import { Toaster } from "react-hot-toast";
 
 import MarketingPixels from "@/components/marketing/Pixels";
 import { LocalBusinessSchema } from "@/components/seo/Schema";
@@ -66,35 +66,36 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider>
-      <html lang="en" className="scroll-smooth">
-        <head>
-          <link
-            rel="preload"
-            href="/photo-booth-rental-herro.png"
-            as="image"
-            type="image/png"
-            fetchPriority="high"
-          />
-          <Script
-            src="https://www.googletagmanager.com/gtag/js?id=G-K01M0D03KP"
-            strategy="lazyOnload"
-          />
-          <Script id="google-analytics" strategy="lazyOnload">
-            {`
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-K01M0D03KP');
-            `}
-          </Script>
-          <MarketingPixels />
-          <LocalBusinessSchema />
-        </head>
-        <body className={`${inter.className} antialiased min-h-screen flex flex-col selection:bg-brand-neon/30 selection:text-white`}>
-          <SiteShell>{children}</SiteShell>
-        </body>
-      </html>
-    </ClerkProvider>
+    <html lang="en" className="scroll-smooth">
+      <head>
+        <link
+          rel="preload"
+          href="/photo-booth-rental-herro.png"
+          as="image"
+          type="image/png"
+          fetchPriority="high"
+        />
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-K01M0D03KP"
+          strategy="lazyOnload"
+        />
+        <Script id="google-analytics" strategy="lazyOnload">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-K01M0D03KP');
+          `}
+        </Script>
+        <MarketingPixels />
+        <LocalBusinessSchema />
+      </head>
+      <body className={`${inter.className} antialiased min-h-screen flex flex-col selection:bg-brand-neon/30 selection:text-white`}>
+        <SiteShell>
+          {children}
+          <Toaster position="top-right" toastOptions={{ duration: 4000 }} />
+        </SiteShell>
+      </body>
+    </html>
   );
 }

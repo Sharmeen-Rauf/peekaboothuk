@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, useMotionValueEvent, useScroll, AnimatePresence } from "framer-motion";
 import { Menu, X, Facebook, Instagram, ChevronDown, Phone, Mail, Youtube, ArrowRight, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { useUser, UserButton } from "@clerk/nextjs";
+import { createClient } from "@/lib/supabase/client";
 import Image from "next/image";
 
 interface DropdownItem {
@@ -71,6 +71,53 @@ export default function Navbar() {
   const [activeMobileSubmenu, setActiveMobileSubmenu] = useState<string | null>(null);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const { scrollY } = useScroll();
+
+  const supabase = createClient();
+  const [user, setUser] = useState<any>(null);
+  const [role, setRole] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const getSession = async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session?.user) {
+        setUser(session.user);
+        const { data: profile } = await supabase
+          .from("users")
+          .select("role")
+          .eq("id", session.user.id)
+          .single();
+        setRole(profile?.role || "client");
+      }
+      setLoading(false);
+    };
+    getSession();
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (session?.user) {
+        setUser(session.user);
+        supabase
+          .from("users")
+          .select("role")
+          .eq("id", session.user.id)
+          .single()
+          .then(({ data: profile }) => {
+            setRole(profile?.role || "client");
+          });
+      } else {
+        setUser(null);
+        setRole(null);
+      }
+      setLoading(false);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    window.location.href = "/";
+  };
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setIsScrolled(latest > 50);
@@ -188,12 +235,43 @@ export default function Navbar() {
 
             {/* Right side widgets */}
             <div className="hidden lg:flex items-center gap-4 ml-8 xl:ml-12">
-               <UserButton afterSignOutUrl="/" />
+              {!loading && (
+                user ? (
+                  <div className="flex items-center gap-4">
+                    <Link
+                      href={role === "admin" ? "/admin" : "/portal"}
+                      className="px-4 py-2 bg-brand-neon hover:bg-white text-white hover:text-brand-neon text-[10px] md:text-xs font-bold rounded-full transition-colors tracking-widest uppercase shadow-[0_0_15px_rgba(0,242,254,0.3)]"
+                    >
+                      Dashboard
+                    </Link>
+                    <button
+                      onClick={handleLogout}
+                      className="text-white/60 hover:text-brand-neon text-[10px] md:text-xs font-bold tracking-widest uppercase transition-colors"
+                    >
+                      Log Out
+                    </button>
+                  </div>
+                ) : (
+                  <Link
+                    href="/login"
+                    className="px-5 py-2 border border-white/20 hover:border-brand-neon text-white hover:text-brand-neon text-[10px] md:text-xs font-bold rounded-full transition-all tracking-widest uppercase"
+                  >
+                    Client Login
+                  </Link>
+                )
+              )}
             </div>
 
             {/* Mobile Menu Toggle */}
             <div className="lg:hidden flex items-center gap-4 ml-auto">
-              <UserButton afterSignOutUrl="/" />
+              {!loading && user && (
+                <Link
+                  href={role === "admin" ? "/admin" : "/portal"}
+                  className="px-3 py-1.5 bg-brand-neon text-white text-[10px] font-bold rounded-full tracking-widest uppercase"
+                >
+                  Portal
+                </Link>
+              )}
               <button
                 className="relative z-10 text-white hover:text-brand-neon transition-colors p-2"
                 onClick={() => setIsMobileOpen(!isMobileOpen)}
@@ -295,6 +373,33 @@ export default function Navbar() {
           variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: 0.4 } } }}
           className="mt-10 flex flex-col items-center gap-6"
         >
+          {!loading && (
+            user ? (
+              <div className="flex flex-col items-center gap-4 w-full px-4">
+                <Link
+                  href={role === "admin" ? "/admin" : "/portal"}
+                  onClick={() => setIsMobileOpen(false)}
+                  className="w-full py-3 bg-brand-neon text-center text-white text-xs font-bold rounded-xl tracking-widest uppercase shadow-lg"
+                >
+                  Go To Dashboard
+                </Link>
+                <button
+                  onClick={() => { handleLogout(); setIsMobileOpen(false); }}
+                  className="text-white/60 hover:text-brand-neon text-xs font-bold tracking-widest uppercase transition-colors"
+                >
+                  Log Out
+                </button>
+              </div>
+            ) : (
+              <Link
+                href="/login"
+                onClick={() => setIsMobileOpen(false)}
+                className="w-full py-3 border border-white/20 text-center text-white hover:text-brand-neon text-xs font-bold rounded-xl tracking-widest uppercase transition-all"
+              >
+                Client Login
+              </Link>
+            )
+          )}
           <div className="flex flex-col text-center leading-tight">
             <span className="text-sm font-medium text-white/60 mb-2 uppercase tracking-widest">Call Us Today</span>
             <a href="tel:+923260760786" className="text-brand-neon font-bold text-2xl tracking-wide">
