@@ -93,7 +93,7 @@ export default async function PortalBookingDetailPage({ params }: { params: { id
               {booking.booking_services?.length === 0 ? (
                 <p className="text-sm text-slate-400">No services selected.</p>
               ) : (
-                booking.booking_services?.map((bs) => (
+                booking.booking_services?.map((bs: any) => (
                   <div key={bs.id} className="flex justify-between items-center py-3 text-sm">
                     <div className="space-y-0.5">
                       <p className="font-semibold text-slate-800">{bs.service?.name}</p>
