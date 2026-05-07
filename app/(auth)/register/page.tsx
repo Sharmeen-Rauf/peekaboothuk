@@ -42,8 +42,8 @@ export default function RegisterPage() {
 
       if (data.user) {
         toast.success('Registration successful! Redirecting...');
-        router.push('/portal');
-        router.refresh();
+        // Full page reload ensures auth cookies are sent to server middleware
+        window.location.href = '/portal';
       }
     } catch (err) {
       toast.error('An unexpected error occurred');

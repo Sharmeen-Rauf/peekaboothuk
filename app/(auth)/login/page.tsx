@@ -42,12 +42,13 @@ export default function LoginPage() {
         .eq('id', data.user?.id)
         .single();
 
+      // Use window.location.href for full page reload so auth cookies
+      // are properly sent to the server-side middleware on next request
       if (userProfile?.role === 'admin') {
-        router.push('/admin');
+        window.location.href = '/admin';
       } else {
-        router.push('/portal');
+        window.location.href = '/portal';
       }
-      router.refresh();
     } catch (err) {
       toast.error('An unexpected error occurred');
     } finally {

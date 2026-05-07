@@ -4,13 +4,31 @@ import type { User, UserRole } from '@/types/database';
 
 export async function getUser(): Promise<User | null> {
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return null;
+
+  // Try getUser first, fall back to getSession
+  let authUser = null;
+  try {
+    const { data: { user } } = await supabase.auth.getUser();
+    authUser = user;
+  } catch {
+    // Fall back to session
+  }
+
+  if (!authUser) {
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      authUser = session?.user ?? null;
+    } catch {
+      // Session also failed
+    }
+  }
+
+  if (!authUser) return null;
 
   const { data } = await supabase
     .from('users')
     .select('*')
-    .eq('id', user.id)
+    .eq('id', authUser.id)
     .single();
 
   return data as User | null;
