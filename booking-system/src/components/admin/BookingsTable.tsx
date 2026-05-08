@@ -94,7 +94,7 @@ export default function BookingsTable({ initialBookings }: BookingsTableProps) {
               ) : (
                 filteredBookings.map((booking) => {
                   const payment = booking.payments?.[0];
-                  const servicesList = booking.booking_services?.map((bs) => bs.service?.name).join(', ') || 'N/A';
+                  const servicesList = booking.booking_services?.map((bs: any) => bs.service?.name).join(', ') || 'N/A';
                   
                   return (
                     <tr key={booking.id} className="hover:bg-slate-50/50 transition-colors">

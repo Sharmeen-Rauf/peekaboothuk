@@ -5,7 +5,7 @@ import type { Booking } from '@/types/database';
 
 export default function BookingCard({ booking }: { booking: Booking }) {
   const payment = booking.payments?.[0];
-  const servicesList = booking.booking_services?.map((bs) => bs.service?.name).join(', ') || 'General Booth';
+  const servicesList = booking.booking_services?.map((bs: any) => bs.service?.name).join(', ') || 'General Booth';
 
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:shadow-md hover:border-slate-300">

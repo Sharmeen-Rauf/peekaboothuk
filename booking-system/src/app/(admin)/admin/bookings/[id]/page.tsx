@@ -166,7 +166,7 @@ export default async function BookingDetailPage({ params }: { params: { id: stri
               {booking.files?.length === 0 ? (
                 <p className="text-sm text-slate-400">No files uploaded yet.</p>
               ) : (
-                booking.files?.map((file) => (
+                booking.files?.map((file: any) => (
                   <div key={file.id} className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50/50 p-3 hover:bg-slate-50 transition-colors">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <FileText className="h-5 w-5 text-violet-500 shrink-0" />
