@@ -185,7 +185,7 @@ export default function QuoteClient() {
         client_phone: details.phone,
         event_type: currentEvent?.name || eventType || "",
         event_date: details.date,
-        event_time: details.startTime,
+        event_time: details.startTime || undefined,
         venue: `${details.venue} (${cities.find(c => c.id === city)?.name || city})`,
         hours,
         notes: details.notes,
