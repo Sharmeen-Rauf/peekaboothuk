@@ -1,9 +1,8 @@
-import { Resend } from 'resend';
+import * as postmark from 'postmark';
 
-// Initialize Resend with API key from environment variables.
-// If RESEND_API_KEY is not set, we will mock the email sending.
-const resendApiKey = process.env.RESEND_API_KEY;
-const resend = resendApiKey ? new Resend(resendApiKey) : null;
+// Initialize Postmark with API key from environment variables or use the provided token.
+const postmarkToken = process.env.POSTMARK_API_TOKEN || "9152c995-436f-42ae-b008-04fb6b3df398";
+const client = new postmark.ServerClient(postmarkToken);
 
 interface EmailPayload {
   to: string;
@@ -12,31 +11,20 @@ interface EmailPayload {
 }
 
 export async function sendEmail({ to, subject, html }: EmailPayload) {
-  if (!resend) {
-    console.log("---------------------------------------------------------");
-    console.log("Mock Email Sent (No RESEND_API_KEY found in .env)");
-    console.log(`To: ${to}`);
-    console.log(`Subject: ${subject}`);
-    console.log("---------------------------------------------------------");
-    return { success: true, mocked: true };
-  }
-
   try {
-    const { data, error } = await resend.emails.send({
-      from: 'Peek-A-Booth <hello@peekaboothpk.com>', // Update this verified domain later
-      to: [to],
-      subject: subject,
-      html: html,
+    const response = await client.sendEmail({
+      "From": "info@peekaboothpk.com",
+      "To": to,
+      "Subject": subject,
+      "HtmlBody": html,
+      "TextBody": "Please enable HTML to view this email.",
+      "MessageStream": "outbound"
     });
 
-    if (error) {
-      console.error("Resend API Error:", error);
-      return { success: false, error: error.message };
-    }
-
-    return { success: true, data };
+    console.log("Postmark Email Sent successfully:", response.MessageID);
+    return { success: true, data: response };
   } catch (err: any) {
-    console.error("Email Sending Failed:", err);
+    console.error("Email Sending Failed (Postmark):", err);
     return { success: false, error: err.message };
   }
 }

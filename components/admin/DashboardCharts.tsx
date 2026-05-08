@@ -25,7 +25,11 @@ const eventTypesData = [
 
 const COLORS = ['#8b5cf6', '#d946ef', '#f43f5e', '#3b82f6'];
 
-export function DashboardCharts() {
+interface DashboardChartsProps {
+  bookings?: any[];
+}
+
+export function DashboardCharts({ bookings }: DashboardChartsProps) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-8">
       
