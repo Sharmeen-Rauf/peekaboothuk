@@ -96,3 +96,21 @@ export async function deleteBookingFile(
     return { data: null, error: 'Failed to delete file' };
   }
 }
+
+export async function getAllFiles(): Promise<ApiResponse<any[]>> {
+  try {
+    const admin = createAdminClient();
+    
+    // Join with bookings and users to get client context
+    const { data, error } = await admin
+      .from('files')
+      .select('*, booking:bookings(id, short_id, event_type, client:users(name))')
+      .order('created_at', { ascending: false });
+
+    if (error) return { data: null, error: error.message };
+    
+    return { data, error: null };
+  } catch {
+    return { data: null, error: 'Failed to fetch files' };
+  }
+}
