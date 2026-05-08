@@ -36,6 +36,23 @@ export default function CalendarClient({ bookings }: CalendarClientProps) {
   const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const daysOfWeek = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
+  const variants = {
+    enter: (direction: number) => ({
+      x: direction > 0 ? 100 : -100,
+      opacity: 0
+    }),
+    center: {
+      zIndex: 1,
+      x: 0,
+      opacity: 1
+    },
+    exit: (direction: number) => ({
+      zIndex: 0,
+      x: direction < 0 ? 100 : -100,
+      opacity: 0
+    })
+  };
+
   // Generate grid cells (including empty padding for start of month)
   const days = [];
   for (let i = 0; i < firstDay; i++) {
@@ -118,9 +135,10 @@ export default function CalendarClient({ bookings }: CalendarClientProps) {
             <motion.div
               key={`${year}-${month}`}
               custom={direction}
-              initial={(d) => ({ opacity: 0, x: d > 0 ? 100 : -100 })}
-              animate={{ opacity: 1, x: 0 }}
-              exit={(d) => ({ opacity: 0, x: d > 0 ? -100 : 100 })}
+              variants={variants}
+              initial="enter"
+              animate="center"
+              exit="exit"
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
               className="grid grid-cols-7 absolute inset-0 auto-rows-[minmax(120px,1fr)]"
             >
