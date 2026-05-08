@@ -47,14 +47,14 @@ export async function middleware(request: NextRequest) {
   }
 
   // Protect portal routes
-  if (pathname.startsWith('/portal')) {
+  if (pathname.startsWith('/portal') && !pathname.startsWith('/portal/login')) {
     if (!user) {
-      return NextResponse.redirect(new URL('/login', request.url));
+      return NextResponse.redirect(new URL('/portal/login', request.url));
     }
   }
 
   // Redirect logged-in users away from auth pages
-  if ((pathname === '/login' || pathname === '/register') && user) {
+  if ((pathname === '/login' || pathname === '/register' || pathname === '/portal/login') && user) {
     const { data: profile } = await supabase
       .from('users')
       .select('role')

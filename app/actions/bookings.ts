@@ -4,6 +4,7 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { createClient } from '@/lib/supabase/server';
 import { revalidatePath } from 'next/cache';
 import type { BookingStatus, ApiResponse } from '@/types/database';
+import { sendOrderConfirmationEmail } from '@/lib/email';
 
 export interface CreateBookingInput {
   client_name: string;
@@ -174,6 +175,27 @@ export async function updateBookingStatus(
       .eq('id', bookingId);
 
     if (error) return { data: null, error: error.message };
+
+    // Send email if confirmed
+    if (status === 'confirmed') {
+      const { data: bookingData } = await admin
+        .from('bookings')
+        .select(`
+          short_id,
+          client:clients(email, name)
+        `)
+        .eq('id', bookingId)
+        .single();
+      
+      if (bookingData && bookingData.client && bookingData.short_id) {
+        // Suppress errors so it doesn't break status update if email fails
+        await sendOrderConfirmationEmail(
+          (bookingData.client as any).email,
+          (bookingData.client as any).name,
+          bookingData.short_id
+        ).catch(console.error);
+      }
+    }
 
     // Log activity
     await admin.from('activity_log').insert({
