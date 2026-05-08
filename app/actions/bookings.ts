@@ -20,7 +20,7 @@ export interface CreateBookingInput {
 
 export async function createBooking(
   input: CreateBookingInput
-): Promise<ApiResponse<{ booking_id: string; checkout_url?: string }>> {
+): Promise<ApiResponse<{ booking_id: string; short_id?: string; checkout_url?: string }>> {
   try {
     const supabase = await createClient();
     const admin = createAdminClient();
