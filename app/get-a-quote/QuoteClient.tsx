@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { Check, ArrowRight, ChevronLeft, Send, Phone, MapPin, Sparkles, Star, Plus, Minus } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { createBooking } from "@/lib/actions/booking";
+import { createBooking } from "@/app/actions/bookings";
 
 /* --- DATA & CONFIG --- */
 
@@ -178,17 +178,22 @@ export default function QuoteClient() {
     setIsSubmitting(true);
     setError(null);
     try {
+      const service_ids = [selectedBooth, ...addons].filter(Boolean) as string[];
       const result = await createBooking({
-        ...details,
-        eventType: currentEvent?.name || eventType || "",
-        city: cities.find(c => c.id === city)?.name || city,
-        boothId: selectedBooth,
+        client_name: `${details.firstName} ${details.lastName}`.trim(),
+        client_email: details.email,
+        client_phone: details.phone,
+        event_type: currentEvent?.name || eventType || "",
+        event_date: details.date,
+        event_time: details.startTime,
+        venue: `${details.venue} (${cities.find(c => c.id === city)?.name || city})`,
         hours,
-        addons
+        notes: details.notes,
+        service_ids
       });
       setIsSubmitting(false);
-      if (result.success) {
-        window.location.href = "/thankyou";
+      if (!result.error && result.data?.short_id) {
+        window.location.href = `/thankyou?orderId=${result.data.short_id}`;
       } else {
         setError(result.error || "Failed to submit quote. Please try again.");
       }

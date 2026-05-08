@@ -48,7 +48,11 @@ export interface Booking {
   hours: number;
   status: BookingStatus;
   notes: string | null;
+  admin_notes: string | null;
+  attendant_name: string | null;
+  contract_signed: boolean;
   stripe_session_id: string | null;
+  short_id: string | null;
   created_at: string;
   updated_at: string;
   // Joined fields

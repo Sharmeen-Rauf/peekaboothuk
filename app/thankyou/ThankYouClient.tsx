@@ -2,9 +2,13 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { CheckCircle2, MessageSquare, ArrowRight, Instagram, Facebook, Youtube } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { CheckCircle2, MessageSquare, ArrowRight, Instagram, Facebook, Youtube, Key } from "lucide-react";
 
 export default function ThankYouClient() {
+  const searchParams = useSearchParams();
+  const orderId = searchParams.get("orderId");
+
   const nextSteps = [
     { step: "Step 1", title: "Our team reviews your event details" },
     { step: "Step 2", title: "We prepare a customised photo booth package for your event" },
@@ -37,9 +41,28 @@ export default function ThankYouClient() {
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6">
             Thank You - We&apos;ve <span className="text-brand-neon">Received Your Message!</span>
           </h1>
-          <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto leading-relaxed mb-12">
+          <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto leading-relaxed mb-8">
             Your enquiry has been successfully submitted. Our team will review your event details and get back to you within 24 hours with a custom quote and all the information you need.
           </p>
+
+          {orderId && (
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.3 }}
+              className="inline-block bg-brand-neon/10 border border-brand-neon/30 rounded-2xl p-6 mb-12 shadow-[0_0_30px_rgba(247,54,168,0.15)]"
+            >
+              <p className="text-white/60 text-sm uppercase tracking-widest font-bold mb-2 flex items-center justify-center gap-2">
+                <Key className="w-4 h-4 text-brand-neon" /> Your Order ID
+              </p>
+              <p className="text-3xl md:text-4xl font-black tracking-tighter text-white">
+                {orderId}
+              </p>
+              <p className="text-brand-neon text-sm mt-3 font-medium">
+                Keep this ID safe. We will email you login details to access your portal.
+              </p>
+            </motion.div>
+          )}
         </motion.div>
 
         {/* Next Steps */}

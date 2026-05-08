@@ -9,6 +9,12 @@ export const metadata: Metadata = {
   }
 };
 
+import { Suspense } from "react";
+
 export default function ThankYouPage() {
-  return <ThankYouClient />;
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-black" />}>
+      <ThankYouClient />
+    </Suspense>
+  );
 }

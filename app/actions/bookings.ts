@@ -54,6 +54,8 @@ export async function createBooking(
 
     const totalAmount = services?.reduce((sum, s) => sum + s.price, 0) ?? 0;
 
+    const shortId = 'ORD-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+
     // Create booking
     const { data: booking, error: bookingError } = await admin
       .from('bookings')
@@ -67,6 +69,7 @@ export async function createBooking(
         hours: input.hours,
         notes: input.notes ?? null,
         status: 'pending',
+        short_id: shortId,
       })
       .select()
       .single();
@@ -99,7 +102,7 @@ export async function createBooking(
     revalidatePath('/admin/bookings');
     revalidatePath('/portal/bookings');
 
-    return { data: { booking_id: booking.id }, error: null };
+    return { data: { booking_id: booking.id, short_id: shortId }, error: null };
   } catch (err) {
     return { data: null, error: 'An unexpected error occurred' };
   }
@@ -184,8 +187,47 @@ export async function updateBookingStatus(
     revalidatePath('/portal/bookings');
 
     return { data: null, error: null };
-  } catch {
+  } catch (err) {
     return { data: null, error: 'Failed to update status' };
+  }
+}
+
+export async function updateAdminNotes(
+  bookingId: string,
+  notes: string
+): Promise<ApiResponse<null>> {
+  try {
+    const admin = createAdminClient();
+    const { error } = await admin
+      .from('bookings')
+      .update({ admin_notes: notes })
+      .eq('id', bookingId);
+    
+    if (error) return { data: null, error: error.message };
+    revalidatePath(`/admin/bookings/${bookingId}`);
+    return { data: null, error: null };
+  } catch {
+    return { data: null, error: 'Failed to update admin notes' };
+  }
+}
+
+export async function updateAttendant(
+  bookingId: string,
+  attendant: string
+): Promise<ApiResponse<null>> {
+  try {
+    const admin = createAdminClient();
+    const { error } = await admin
+      .from('bookings')
+      .update({ attendant_name: attendant })
+      .eq('id', bookingId);
+    
+    if (error) return { data: null, error: error.message };
+    revalidatePath(`/admin/bookings/${bookingId}`);
+    revalidatePath(`/portal/bookings/${bookingId}`);
+    return { data: null, error: null };
+  } catch {
+    return { data: null, error: 'Failed to update attendant' };
   }
 }
 
