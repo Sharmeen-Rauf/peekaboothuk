@@ -1,7 +1,7 @@
 import { getBookings } from '@/app/actions/bookings';
 import { BarChart3, TrendingUp, Users, DollarSign, Target } from 'lucide-react';
 import { formatCurrency } from '@/lib/utils';
-import DashboardCharts from '@/components/admin/DashboardCharts';
+import { DashboardCharts } from '@/components/admin/DashboardCharts';
 
 export const revalidate = 0;
 
