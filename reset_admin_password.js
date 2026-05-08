@@ -7,12 +7,41 @@ const supabase = createClient(
 );
 
 async function run() {
-  const adminId = 'd17c68be-1bbe-4bad-8003-91df71753f2e'; // sharmeepakistan8@gmail.com
-  const newPassword = 'Admin@Peek2026';
+  const adminEmail = 'sharmeepakistan8@gmail.com';
+  const newPassword = 'peek1234';
 
-  console.log("Resetting password for admin: sharmeepakistan8@gmail.com");
+  // Find admin user by email
+  const { data: { users }, error: listError } = await supabase.auth.admin.listUsers();
   
-  const { data, error } = await supabase.auth.admin.updateUserById(adminId, {
+  if (listError) {
+    console.error("List users failed:", listError);
+    return;
+  }
+
+  const adminUser = users.find(u => u.email === adminEmail);
+  
+  if (!adminUser) {
+    console.error("Admin user not found with email:", adminEmail);
+    console.log("Available emails:", users.map(u => u.email));
+    return;
+  }
+
+  console.log("Found admin user:", adminUser.id, adminUser.email);
+  console.log("Email confirmed?", adminUser.email_confirmed_at ? "YES" : "NO");
+
+  // First confirm email if not confirmed
+  if (!adminUser.email_confirmed_at) {
+    console.log("Confirming email first...");
+    const { error: confirmError } = await supabase.auth.admin.updateUserById(adminUser.id, {
+      email_confirm: true
+    });
+    if (confirmError) console.error("Email confirm failed:", confirmError);
+    else console.log("✅ Email confirmed!");
+  }
+
+  // Reset password
+  console.log("Setting new password...");
+  const { data, error } = await supabase.auth.admin.updateUserById(adminUser.id, {
     password: newPassword
   });
 
@@ -20,8 +49,24 @@ async function run() {
     console.error("❌ Password reset failed:", error);
   } else {
     console.log("✅ Password reset successful!");
-    console.log("Email: sharmeepakistan8@gmail.com");
-    console.log("New Password:", newPassword);
+    console.log("");
+    console.log("=== ADMIN LOGIN CREDENTIALS ===");
+    console.log("Email:    " + adminEmail);
+    console.log("Password: " + newPassword);
+    console.log("===============================");
+  }
+
+  // Now test login
+  console.log("\nTesting login...");
+  const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({
+    email: adminEmail,
+    password: newPassword,
+  });
+
+  if (signInError) {
+    console.error("❌ Login test FAILED:", signInError.message);
+  } else {
+    console.log("✅ Login test PASSED! User ID:", signInData.user?.id);
   }
 }
 
