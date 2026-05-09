@@ -58,6 +58,6 @@ export function deleteBooking(id: string) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
 }
 
-export function formatPKR(num: number) {
-  return new Intl.NumberFormat("en-PK").format(num);
+export function formatGBP(num: number) {
+  return new Intl.NumberFormat("en-GB").format(num);
 }

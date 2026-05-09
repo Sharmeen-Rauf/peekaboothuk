@@ -19,33 +19,33 @@ const eventTypes = [
 ];
 
 const cities = [
-  { id: "LHE", name: "Lahore" },
-  { id: "ISB", name: "Islamabad" },
-  { id: "MUX", name: "Multan" },
-  { id: "KHI", name: "Karachi" }
+  { id: "LDN", name: "London" },
+  { id: "BHX", name: "Birmingham" },
+  { id: "MAN", name: "Manchester" },
+  { id: "LDS", name: "Leeds" }
 ];
 
 const booths = [
-  { id: "air", name: "Open Air Photo Booth", baseHours: 2, extraRate: 10000, img: "/Open Air/IMG_0643.JPG", desc: "Studio quality with instant prints", prices: { LHE: 35000, MUX: 35000, ISB: 40000, KHI: 40000 } },
-  { id: "360", name: "360 Video Booth", baseHours: 2, extraRate: 10000, img: "/photo-booth-rental-360-cover.png", desc: "Viral slow-motion 360° videos", prices: { LHE: 45000, MUX: 45000, ISB: 55000, KHI: 55000 } },
-  { id: "digital", name: "Digital Photo Booth", baseHours: 2, extraRate: 5000, img: "/booth-setup-19.jpg", desc: "Social media focused & eco-friendly", prices: { LHE: 25000, MUX: 25000, ISB: 35000, KHI: 35000 } },
-  { id: "vogue", name: "Vogue Magazine Box", baseHours: 2, extraRate: 25000, img: "/Magazine Box/vogue-magazine-photo-booth.jpg", desc: "Premium celebrity experience", prices: { LHE: 75000, MUX: 75000, ISB: 85000, KHI: 85000 } },
+  { id: "air", name: "Open Air Photo Booth", baseHours: 2, extraRate: 100, img: "/Open Air/IMG_0643.JPG", desc: "Studio quality with instant prints", prices: { LDN: 400, BHX: 350, MAN: 350, LDS: 350 } },
+  { id: "360", name: "360 Video Booth", baseHours: 2, extraRate: 100, img: "/photo-booth-rental-360-cover.png", desc: "Viral slow-motion 360° videos", prices: { LDN: 500, BHX: 450, MAN: 450, LDS: 450 } },
+  { id: "digital", name: "Digital Photo Booth", baseHours: 2, extraRate: 50, img: "/booth-setup-19.jpg", desc: "Social media focused & eco-friendly", prices: { LDN: 300, BHX: 250, MAN: 250, LDS: 250 } },
+  { id: "vogue", name: "Vogue Magazine Box", baseHours: 2, extraRate: 150, img: "/Magazine Box/vogue-magazine-photo-booth.jpg", desc: "Premium celebrity experience", prices: { LDN: 750, BHX: 650, MAN: 650, LDS: 650 } },
 ];
 
 // Synced with PricingClient.tsx
 const addonsList = [
-  { id: "redcarpet", name: "Red Carpet & Ropes", price: 10000, icon: "🎥" },
-  { id: "balloons", name: "Balloon Garland", price: 20000, icon: "🎈" },
-  { id: "flowers", name: "Flower Frame", price: 20000, icon: "🌸" },
-  { id: "ledbox", name: "LED Inflatable Box", price: 15000, icon: "🟩" },
-  { id: "grasswall", name: "Grass Wall Backdrop", price: 20000, icon: "🌿" },
-  { id: "rgb", name: "LED RGB Lighting", price: 15000, icon: "💡" },
-  { id: "ledoval", name: "LED Inflatable Oval", price: 15000, icon: "⭕" },
-  { id: "premiumbackdrop", name: "Premium Backdrop", price: 13000, icon: "🖼️" },
-  { id: "videobook", name: "Video Scrap Book", price: 25000, icon: "📼" },
-  { id: "printing", name: "Unlimited Printing", price: 30000, icon: "🖨️" },
-  { id: "digital", name: "Digital Sharing", price: 20000, icon: "📱" },
-  { id: "guestbook", name: "Scrapbook Service", price: 10000, icon: "📖" },
+  { id: "redcarpet", name: "Red Carpet & Ropes", price: 100, icon: "🎥" },
+  { id: "balloons", name: "Balloon Garland", price: 200, icon: "🎈" },
+  { id: "flowers", name: "Flower Frame", price: 200, icon: "🌸" },
+  { id: "ledbox", name: "LED Inflatable Box", price: 150, icon: "🟩" },
+  { id: "grasswall", name: "Grass Wall Backdrop", price: 200, icon: "🌿" },
+  { id: "rgb", name: "LED RGB Lighting", price: 150, icon: "💡" },
+  { id: "ledoval", name: "LED Inflatable Oval", price: 150, icon: "⭕" },
+  { id: "premiumbackdrop", name: "Premium Backdrop", price: 130, icon: "🖼️" },
+  { id: "videobook", name: "Video Scrap Book", price: 250, icon: "📼" },
+  { id: "printing", name: "Unlimited Printing", price: 300, icon: "🖨️" },
+  { id: "digital", name: "Digital Sharing", price: 200, icon: "📱" },
+  { id: "guestbook", name: "Scrapbook Service", price: 100, icon: "📖" },
 ];
 
 const stepsConfig = [
@@ -62,7 +62,7 @@ export default function QuoteClient() {
   const searchParams = useSearchParams();
   const [step, setStep] = useState(1);
   const [eventType, setEventType] = useState(null as string | null);
-  const [city, setCity] = useState("LHE");
+  const [city, setCity] = useState("LDN");
   const [selectedBooth, setSelectedBooth] = useState(null as string | null);
   const [hours, setHours] = useState(2);
   const [addons, setAddons] = useState([] as string[]);
@@ -126,7 +126,7 @@ export default function QuoteClient() {
     let total = 0;
     if (currentBooth) {
       const priceMap = currentBooth.prices as Record<string, number>;
-      const basePrice = priceMap[city] || currentBooth.prices.LHE;
+      const basePrice = priceMap[city] || currentBooth.prices.LDN;
       total += basePrice;
       if (hours > currentBooth.baseHours) {
         const extra = hours - currentBooth.baseHours;
@@ -140,8 +140,8 @@ export default function QuoteClient() {
     return total;
   }, [currentBooth, hours, addons, city]);
 
-  const formatPKR = (num: number) => {
-    return new Intl.NumberFormat("en-PK").format(num);
+  const formatPrice = (num: number) => {
+    return new Intl.NumberFormat("en-GB").format(num);
   };
 
   const nextStep = () => {
@@ -375,7 +375,7 @@ export default function QuoteClient() {
                             <div key={a.id} onClick={() => toggleAddon(a.id)} className={cardClass}>
                               <span className="text-2xl">{a.icon}</span>
                               <p className="font-bold text-sm tracking-wide">{a.name}</p>
-                              <p className="text-xs text-white/40">PKR {formatPKR(a.price)}</p>
+                              <p className="text-xs text-white/40">£{formatPrice(a.price)}</p>
                             </div>
                           );
                         })}
@@ -441,7 +441,7 @@ export default function QuoteClient() {
               <div className="space-y-6 mb-8">
                 <div className="flex justify-between items-center group">
                   <span className="text-white/40 text-xs font-bold uppercase tracking-widest">Base Pkg</span>
-                  <span className="text-white font-medium">PKR {formatPKR(estimatedTotal)}</span>
+                  <span className="text-white font-medium">£{formatPrice(estimatedTotal)}</span>
                 </div>
                 
                 <div className="flex justify-between items-center group">
@@ -461,7 +461,7 @@ export default function QuoteClient() {
                 <div className="flex flex-col gap-1">
                   <span className="text-white/40 text-[10px] font-black uppercase tracking-[0.2em]">Estimated Total</span>
                   <div className="flex justify-between items-end">
-                    <span className="text-4xl font-black text-brand-neon tracking-tighter">PKR {formatPKR(estimatedTotal)}</span>
+                    <span className="text-4xl font-black text-brand-neon tracking-tighter">£{formatPrice(estimatedTotal)}</span>
                   </div>
                 </div>
               </div>

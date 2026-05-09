@@ -2,9 +2,9 @@ import { Metadata } from "next";
 import LocationsClient from "./LocationsClient";
 
 export const metadata: Metadata = {
-  title: "Photo Booth Rental Locations in Pakistan",
-  description: "Find Peek-A-Booth PK photo booth rentals near you. We serve Karachi, Lahore, Islamabad, Multan & other major cities across Pakistan. Book your event today!",
-  keywords: ["photo booth rental pakistan", "photo booth cities pakistan", "photo booth near me pakistan", "karachi photo booth", "lahore photo booth"],
+  title: "Photo Booth Rental Locations in the UK",
+  description: "Find Peek-A-Booth UK photo booth rentals near you. We serve London, Birmingham, Manchester, Leeds & other major areas across the UK. Book your event today!",
+  keywords: ["photo booth rental uk", "photo booth cities uk", "photo booth near me uk", "london photo booth", "birmingham photo booth", "manchester photo booth"],
 };
 
 export default function LocationsPage() {

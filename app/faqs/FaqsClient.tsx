@@ -11,9 +11,9 @@ const faqs = [
     category: "General Questions",
     icon: <HelpCircle className="w-5 h-5" />,
     items: [
-      { q: "What is Peek-A-Booth PK?", a: "Peek-A-Booth PK is Pakistan's leading photo booth rental company, offering premium photo booth experiences for weddings, birthday parties, corporate events, and private gatherings. We operate across Karachi, Lahore, Islamabad, and Multan." },
+      { q: "What is Peek-A-Booth UK?", a: "Peek-A-Booth UK is the UK's leading photo booth rental company, offering premium photo booth experiences for weddings, birthday parties, corporate events, and private gatherings. We operate across London, Birmingham, Manchester, and Leeds." },
       { q: "What types of photo booths do you offer?", a: "We offer four main types of photo booths: Open Air Photo Booth, 360 Photo Booth, Vogue Magazine Photo Booth, and Digital Photo Booth. Each is designed for different event styles and guest experiences." },
-      { q: "What cities do you serve?", a: "We currently serve Karachi, Lahore, Islamabad, and Multan. We also travel for events in other cities — contact us for availability and travel charges." },
+      { q: "What cities do you serve?", a: "We currently serve London, Birmingham, Manchester, and Leeds. We also travel for events in other cities — contact us for availability and travel charges." },
       { q: "Are your photo booths suitable for outdoor events?", a: "Yes! Our photo booths can be set up at indoor and outdoor venues. For outdoor events, we'll assess the weather conditions and venue setup to ensure the best possible experience." }
     ]
   },
@@ -21,8 +21,8 @@ const faqs = [
     category: "Booking & Availability",
     icon: <CalendarCheck className="w-5 h-5" />,
     items: [
-      { q: "How do I book a photo booth?", a: "Simply fill out our Get a Quote form on the website, or contact us via WhatsApp or phone. Our team will respond within 24 hours with a custom quote and booking details." },
-      { q: "How far in advance should I book?", a: "We recommend booking at least 2–4 weeks in advance, and 4–6 weeks for weddings during peak season. Popular dates fill up quickly — book early to avoid disappointment!" },
+      { q: "How do I book a photo booth?", a: "Simply fill out our Get a Quote form on the website, or contact us via WhatsApp or email. Our team will respond within 24 hours with a custom quote and booking details." },
+      { q: "How far in advance should I book?", a: "We recommend booking at least 4–8 weeks in advance, and 8–12 weeks for weddings during peak summer season. Popular dates fill up quickly — book early to avoid disappointment!" },
       { q: "Do I need to pay a deposit?", a: "Yes. A deposit is required to confirm your booking. The remaining balance is due on or before the event date. Full details are provided with your booking confirmation." },
       { q: "Can I change my booking date after confirming?", a: "Date changes are subject to availability and our booking terms. Contact us as early as possible if you need to reschedule and we'll do our best to accommodate you." }
     ]
@@ -41,8 +41,8 @@ const faqs = [
     category: "Photos, Prints & Digital Sharing",
     icon: <ImageIcon className="w-5 h-5" />,
     items: [
-      { q: "Do guests get printed photos?", a: "Printed photos are included with our Open Air and Vogue Magazine Photo Booth rentals. Our Digital Photo Booth is digital-only, with instant WhatsApp and email delivery. The 360 booth delivers video clips digitally." },
-      { q: "How quickly do guests receive their photos?", a: "Printed photos are ready within seconds of taking the shot. Digital photos and videos are shared via WhatsApp or AirDrop instantly — usually within 1–2 minutes of the photo being taken." },
+      { q: "Do guests get printed photos?", a: "Printed photos are included with our Open Air and Vogue Magazine Photo Booth rentals. Our Digital Photo Booth is digital-only, with instant sharing. The 360 booth delivers video clips digitally." },
+      { q: "How quickly do guests receive their photos?", a: "Printed photos are ready within seconds of taking the shot. Digital photos and videos are shared via QR code, AirDrop, or email instantly — usually within seconds of being taken." },
       { q: "Can the prints and digital photos be customised with our event branding?", a: "Absolutely! Every booth includes custom branded print templates or digital overlays featuring your event name, date, theme, and any branding you require." },
       { q: "Will we receive a digital gallery after the event?", a: "Yes! We send a complete digital gallery of all photos and videos taken at your event after the night is over. The gallery is available for download for a set period after the event." }
     ]
@@ -51,9 +51,9 @@ const faqs = [
     category: "Pricing & Payments",
     icon: <CreditCard className="w-5 h-5" />,
     items: [
-      { q: "How much does a photo booth rental cost in Pakistan?", a: "Our pricing varies based on booth type, rental duration, city, and customisation. Visit our Pricing page for package overviews, or contact us for a custom quote." },
+      { q: "How much does a photo booth rental cost in the UK?", a: "Our pricing varies based on booth type, rental duration, city, and customisation. Visit our Pricing page for package overviews, or contact us for a custom quote starting from £250." },
       { q: "Are there any hidden charges?", a: "None. Our quotes are fully transparent and itemised. Any optional add-ons or travel charges are communicated before booking confirmation." },
-      { q: "What payment methods do you accept?", a: "We accept bank transfers, Easypaisa, JazzCash, and cash. Full payment details are provided with your booking confirmation." }
+      { q: "What payment methods do you accept?", a: "We accept bank transfers, credit/debit cards, and Stripe payments. Full payment details are provided with your booking confirmation." }
     ]
   }
 ];
@@ -82,7 +82,7 @@ export default function FaqsClient() {
             Frequently Asked <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Questions</span>
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }} className="text-white/70 text-lg md:text-xl font-light leading-relaxed mb-10 max-w-2xl mx-auto">
-            Everything you need to know about renting a photo booth from Peek-A-Booth PK. If you don't find what you're looking for, we're always happy to help.
+            Everything you need to know about renting a photo booth from Peek-A-Booth UK. If you don&apos;t find what you&apos;re looking for, we&apos;re always happy to help.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3 }}>
             <Link 

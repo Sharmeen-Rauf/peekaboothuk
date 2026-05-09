@@ -5,30 +5,30 @@ export function LocalBusinessSchema() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': ['LocalBusiness', 'Organization'],
-    '@id': 'https://peekaboothpk.com/#organization',
-    name: 'Peek-A-Booth PK',
-    description: 'Premium photo booth rental services in Pakistan, specializing in Vogue Magazine Booths, 360 Video Booths, and Open Air setups for weddings and corporate events.',
-    url: 'https://peekaboothpk.com',
-    telephone: '+92 326 0760786',
-    email: 'info@peekaboothpk.com',
-    logo: 'https://peekaboothpk.com/icon.png',
-    image: 'https://peekaboothpk.com/premium-photobooth.png',
+    '@id': 'https://peekaboothuk.com/#organization',
+    name: 'Peek-A-Booth UK',
+    description: 'Premium photo booth rental services in the UK, specializing in Vogue Magazine Booths, 360 Video Booths, and Open Air setups for weddings and corporate events.',
+    url: 'https://peekaboothuk.com',
+    telephone: '+44 20 7946 0192',
+    email: 'info@peekaboothuk.com',
+    logo: 'https://peekaboothuk.com/icon.png',
+    image: 'https://peekaboothuk.com/premium-photobooth.png',
     address: {
       '@type': 'PostalAddress',
-      addressCountry: 'PK',
-      addressLocality: 'Karachi', // Primary Hub
-      addressRegion: 'Sindh'
+      addressCountry: 'GB',
+      addressLocality: 'London', // Primary Hub
+      addressRegion: 'Greater London'
     },
     areaServed: [
-      { '@type': 'City', name: 'Karachi' },
-      { '@type': 'City', name: 'Lahore' },
-      { '@type': 'City', name: 'Islamabad' },
-      { '@type': 'City', name: 'Multan' }
+      { '@type': 'City', name: 'London' },
+      { '@type': 'City', name: 'Birmingham' },
+      { '@type': 'City', name: 'Manchester' },
+      { '@type': 'City', name: 'Leeds' }
     ],
-    priceRange: '₨₨',
+    priceRange: '££',
     sameAs: [
-      'https://www.instagram.com/peekaboothpk/',
-      'https://www.facebook.com/peekaboothpk/'
+      'https://www.instagram.com/peekaboothuk/',
+      'https://www.facebook.com/peekaboothuk/'
     ],
     makesOffer: [
       {
@@ -36,7 +36,7 @@ export function LocalBusinessSchema() {
         itemOffered: {
           '@type': 'Service',
           name: 'Vogue Magazine Photo Booth Rental',
-          url: 'https://peekaboothpk.com/vogue-magazine-photo-booth-rental'
+          url: 'https://peekaboothuk.com/vogue-magazine-photo-booth-rental'
         }
       },
       {
@@ -44,7 +44,7 @@ export function LocalBusinessSchema() {
         itemOffered: {
           '@type': 'Service',
           name: '360 Video Booth Rental',
-          url: 'https://peekaboothpk.com/360-photo-booth-rental'
+          url: 'https://peekaboothuk.com/360-photo-booth-rental'
         }
       }
     ]

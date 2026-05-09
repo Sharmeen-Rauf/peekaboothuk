@@ -4,61 +4,61 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, MapPin, CheckCircle2, Star, Camera, Zap, Heart, Utensils, Moon, Music, Sparkles, Plus, Minus } from "lucide-react";
+import { ArrowRight, MapPin, CheckCircle2, Star, Camera, Zap, Heart, Sparkles, Plus, Minus } from "lucide-react";
 import Contact from "@/components/sections/Contact";
 import Testimonials from "@/components/sections/Testimonials";
 
-const lahoreBooths = [
+const birminghamBooths = [
   {
-    title: "Open Air Photo Booth Lahore",
-    desc: "Perfect for Lahore's grand wedding receptions and corporate dinners. Fully customised with your event theme and delivering beautiful instant prints for hundreds of guests.",
+    title: "Open Air Photo Booth Birmingham",
+    desc: "Our most popular choice for Birmingham weddings and corporate events. Spacious, elegant, and completely customisable — the open air photo booth delivers beautiful group photos and instant prints for all your guests.",
     img: "/Open Air/IMG_0643.JPG",
     slug: "open-air-photo-booth-rental"
   },
   {
-    title: "360 Photo Booth Lahore",
-    desc: "The most exciting photo booth experience in Lahore! Slow-motion 360 videos that your guests will share on Instagram and TikTok immediately. Hugely popular at Lahore's baraat celebrations and brand events.",
+    title: "360 Photo Booth Birmingham",
+    desc: "The most exciting photo booth experience in Birmingham. Perfect for grand wedding receptions, brand activations, and VIP corporate events. Slow-motion 360 videos shared instantly via WhatsApp.",
     img: "/photo-booth-rental-360-cover.png",
     slug: "360-photo-booth-rental"
   },
   {
-    title: "Vogue Magazine Photo Booth Lahore",
-    desc: "Lahore's most glamorous photo experience! Custom life-sized magazine covers for mehndi nights, birthday bashes, and luxury events. The perfect addition to any high-end Lahori celebration.",
+    title: "Vogue Magazine Photo Booth Birmingham",
+    desc: "Make your Birmingham party or birthday bash unforgettable with our glamorous Vogue Magazine booth. Life-sized magazine covers — the most unique and Instagram-worthy experience available in the West Midlands.",
     img: "/Magazine Box/vogue-magazine-photo-booth.jpg",
     slug: "vogue-magazine-photo-booth-rental"
   },
   {
-    title: "Digital Photo Booth Lahore",
-    desc: "Sleek, modern, and perfectly suited to Lahore's corporate events and university functions. GIFs, boomerangs, and instant WhatsApp sharing.",
+    title: "Digital Photo Booth Birmingham",
+    desc: "Modern, sleek, and instantly shareable. Perfect for Birmingham corporate events, university proms, and private parties. GIFs, boomerangs, and instant digital sharing.",
     img: "/booth-setup-19.jpg",
     slug: "digital-photo-booth-rental"
   }
 ];
 
 const faqsData = [
-  { q: "Do you offer photo booth rental near me in Lahore?", a: "Yes! We cover all areas of Lahore. Fill out our quote form with your venue location and we'll confirm availability immediately." },
-  { q: "How much does photo booth rental cost in Lahore?", a: "Pricing depends on the booth type, event duration, and customisation. Contact us for a free, custom Lahore quote." },
-  { q: "How early should I book a photo booth in Lahore?", a: "We recommend 2–4 weeks in advance, and 4–6 weeks for weddings. Lahore's event calendar fills up fast — especially during wedding season!" }
+  { q: "Do you offer photo booth rental near me in Birmingham?", a: "Yes! We cover all areas of Birmingham and the wider West Midlands. Fill out our quote form with your venue location and we'll confirm availability immediately." },
+  { q: "How much does photo booth rental cost in Birmingham?", a: "Pricing depends on the booth type, event duration, and customisation. We offer premium packages starting from £250 — contact us for a free, custom Birmingham quote." },
+  { q: "How early should I book a photo booth in Birmingham?", a: "We recommend 4–8 weeks in advance, especially for weddings and summer/Christmas corporate seasons! Birmingham's event calendars fill up fast." }
 ];
 
-const lahoreTestimonials = [
+const birminghamTestimonials = [
   {
     id: 1,
-    name: "Alina & Hamza",
-    avatar: "/avatar_lahore_1_1778004802002.png",
-    text: "Every couple in Lahore needs Peek-A-Booth PK's 360 booth at their baraat. The slow-mo videos were the highlight of our night. Guests are still talking about it!",
+    name: "Sophie H.",
+    avatar: "/avatar_karachi_1_1778004593306.png",
+    text: "The 360 booth was the absolute highlight of our wedding reception in Solihull! Everyone loved the instant slow-mo videos. Highly recommended!",
   },
   {
     id: 2,
-    name: "Ahmad R.",
-    avatar: "/avatar_lahore_2_1778004846113.png",
-    text: "The branded open air photo booth at our Lahore product launch was incredibly professional. Peek-A-Booth PK's team was outstanding. Highly recommend!",
+    name: "Mohammed A.",
+    avatar: "/avatar_karachi_2_1778004631521.png",
+    text: "Peek-A-Booth UK delivered an amazing experience for our corporate launch in Edgbaston. Very professional and friendly team.",
   },
   {
     id: 3,
-    name: "Zainab S.",
-    avatar: "/avatar_lahore_3_1778004888744.png",
-    text: "Best photo booth service in Lahore. The props were high quality and the attendant was very helpful during the whole event in Gulberg.",
+    name: "Jessica L.",
+    avatar: "/avatar_karachi_3_1778004668937.png",
+    text: "Loved the Vogue magazine booth for my 30th birthday party in Sutton Coldfield. It was so unique and the pictures came out amazing!",
   }
 ];
 
@@ -73,7 +73,7 @@ const galleryImages = [
   "/booth-setup-16.jpg",
 ];
 
-export default function LahoreClient() {
+export default function BirminghamClient() {
   return (
     <div className="bg-[#050505] min-h-screen text-white selection:bg-brand-neon/30 pt-16">
       
@@ -81,8 +81,8 @@ export default function LahoreClient() {
       <section className="relative h-[85vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image 
-            src="/Gemini_Generated_Image_fe9tbife9tbife9t.png" 
-            alt="Lahore Skyline Photo Booth" 
+            src="/birmingham.png" 
+            alt="Birmingham Skyline Photo Booth" 
             fill 
             className="object-cover opacity-30 grayscale brightness-[0.6]"
             priority
@@ -100,30 +100,30 @@ export default function LahoreClient() {
         >
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="flex items-center justify-center gap-3 mb-6">
             <span className="w-10 h-px bg-brand-neon" />
-            <span className="text-brand-neon font-bold tracking-[0.3em] uppercase text-[10px]">Lahore&apos;s #1 Photo Experience</span>
+            <span className="text-brand-neon font-bold tracking-[0.3em] uppercase text-[10px]">Birmingham&apos;s #1 Photo Experience</span>
           </motion.div>
           
           <motion.h1 
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.2 }}
             className="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-[1.1] max-w-4xl mx-auto text-white"
           >
-            Photo Booth Rental <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Lahore</span> for Unforgettable Events
+            Photo Booth Rental in <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Birmingham</span>
           </motion.h1>
           
           <motion.p 
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.4 }}
             className="text-base md:text-lg text-foreground/80 mb-10 max-w-4xl mx-auto font-light leading-relaxed"
           >
-            Lahore is the heart of Pakistani celebrations — and every Lahori event deserves the best! Peek-A-Booth PK brings Pakistan&apos;s most premium photo booth rental services to Lahore, serving the city&apos;s vibrant weddings, grand corporate events, and lively birthday parties.
+            Looking for the best photo booth rental in Birmingham? You&apos;ve found it. Peek-A-Booth UK is the West Midlands&apos; most trusted photo booth company, delivering premium experiences for weddings, birthdays, corporate events, and private gatherings across the city.
           </motion.p>
           
           <motion.div 
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.6 }}
             className="flex flex-col sm:flex-row justify-center gap-4"
           >
-            <Link href="/get-a-quote?city=lahore" className="w-full sm:w-auto">
+            <Link href="/get-a-quote?city=BHX" className="w-full sm:w-auto">
               <button className="w-full bg-brand-neon text-white font-bold text-base px-8 py-3 md:px-10 md:py-4 rounded-full hover:bg-brand-glow transition-all shadow-[0_0_30px_rgba(247,54,168,0.4)] group flex items-center justify-center">
-                Book your Lahore photo booth
+                Book your Birmingham photo booth
                 <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
               </button>
             </Link>
@@ -135,7 +135,6 @@ export default function LahoreClient() {
           </motion.div>
         </motion.div>
 
-
       </section>
 
       {/* ━━ WHY CHOOSE US ━━ */}
@@ -144,15 +143,15 @@ export default function LahoreClient() {
           <div className="flex flex-col lg:flex-row gap-16 items-center">
              <div className="w-full lg:w-1/2">
                 <motion.h2 initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="text-3xl md:text-5xl font-black mb-8 leading-tight tracking-tight">
-                  Why Lahore loves <br/><span className="text-brand-neon">Peek-A-Booth PK</span>
+                  Why Birmingham chooses <br/><span className="text-brand-neon">Peek-A-Booth UK</span>
                 </motion.h2>
                 <ul className="space-y-4">
                   {[
-                    "Serving all major areas of Lahore — DHA, Gulberg, Model Town, Bahria Town, Johar Town & more",
-                    "Premium photo booth setups tailored to Lahore's grand events",
-                    "Professional, punctual team with a passion for Lahori celebrations",
-                    "Flexible packages for all event sizes and budgets",
-                    "Trusted by hundreds of Lahore families, brands, and event planners"
+                    "Based locally in the West Midlands — responsive team and local logistics",
+                    "Serving all major areas: Solihull, Sutton Coldfield, Edgbaston, Harborne, Moseley, Coventry, Wolverhampton & more",
+                    "Premium photo booths with instant setup and friendly, energetic attendants",
+                    "Trusted by leading Birmingham venues, brands, and premium wedding planners",
+                    "Fully customised physical printouts and interactive digital event microsites"
                   ].map((point, i) => (
                     <motion.li key={i} initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.1 }} className="flex items-start gap-3">
                        <CheckCircle2 className="w-5 h-5 text-brand-neon shrink-0 mt-1" />
@@ -161,14 +160,14 @@ export default function LahoreClient() {
                   ))}
                 </ul>
                 <div className="mt-10">
-                   <Link href="/get-a-quote?city=lahore" className="inline-flex items-center gap-3 bg-brand-neon text-white px-8 py-4 rounded-full font-bold text-sm hover:scale-105 transition-all">
-                      Get a Lahore quote <ArrowRight className="w-5 h-5" />
+                   <Link href="/get-a-quote?city=BHX" className="inline-flex items-center gap-3 bg-brand-neon text-white px-8 py-4 rounded-full font-bold text-sm hover:scale-105 transition-all">
+                      Get a Birmingham quote <ArrowRight className="w-5 h-5" />
                    </Link>
                 </div>
              </div>
              <div className="w-full lg:w-1/2">
                 <div className="relative aspect-video rounded-[2rem] overflow-hidden border border-white/10 group">
-                   <Image src="/Gemini_Generated_Image_fe9tbife9tbife9t (1).png" alt="Why Lahore loves Peek-A-Booth" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
+                   <Image src="/birmingham.png" alt="Why Birmingham chooses Peek-A-Booth" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 </div>
              </div>
@@ -176,7 +175,7 @@ export default function LahoreClient() {
         </div>
       </section>
 
-      {/* ━━ SECTION 1: PHOTO BOOTH MOMENTS ACROSS LAHORE ━━ */}
+      {/* ━━ SECTION 1: PHOTO BOOTH MOMENTS ACROSS BIRMINGHAM ━━ */}
       <section id="moments" className="py-12 md:py-16 relative overflow-hidden">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
@@ -226,7 +225,7 @@ export default function LahoreClient() {
                       </div>
                     ))}
                   </div>
-                  <span className="text-sm font-bold text-white/80 tracking-widest uppercase">Loved by 500+ Lahore events</span>
+                  <span className="text-sm font-bold text-white/80 tracking-widest uppercase">Loved by 500+ Birmingham events</span>
                 </div>
               </div>
             </motion.div>
@@ -236,14 +235,14 @@ export default function LahoreClient() {
               <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                 <h2 className="text-3xl md:text-5xl font-black mb-6 leading-tight tracking-tight">
                   Photo booth rental <br/>
-                  <span className="text-brand-neon">for all Lahore events</span>
+                  <span className="text-brand-neon">for all Birmingham events</span>
                 </h2>
                 <ul className="space-y-4 mb-8">
                   {[
-                    { title: "Wedding Photo Booth Rental Lahore", desc: "The city's grandest celebrations deserve the best" },
-                    { title: "Birthday Photo Booth Lahore", desc: "Milestone birthdays and children's parties" },
-                    { title: "Corporate Photo Booth Lahore", desc: "Brand activations, annual events, and product launches" },
-                    { title: "Party Photo Booth Lahore", desc: "Eid, farewell, private parties" }
+                    { title: "Wedding Photo Booth Rental Birmingham", desc: "Solihull, Sutton Coldfield, Edgbaston" },
+                    { title: "Birthday Party Photo Booth Birmingham", desc: "For all milestones and themes" },
+                    { title: "Corporate Event Photo Booth Birmingham", desc: "Brand activations at the NEC, conferences, annual galas" },
+                    { title: "Social Gatherings & Parties", desc: "Proms, university balls, house parties" }
                   ].map((item, i) => (
                     <li key={i} className="flex items-center gap-3">
                        <Zap className="w-5 h-5 text-brand-neon" />
@@ -257,8 +256,8 @@ export default function LahoreClient() {
               </motion.div>
 
               <div className="pt-6">
-                <Link href="/get-a-quote?city=lahore" className="inline-flex items-center gap-4 bg-brand-neon text-white px-10 py-5 rounded-full font-black text-sm tracking-widest group shadow-xl">
-                  Book for your Lahore event <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                <Link href="/get-a-quote?city=BHX" className="inline-flex items-center gap-4 bg-brand-neon text-white px-10 py-5 rounded-full font-black text-sm tracking-widest group">
+                  Book for your Birmingham event <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
             </div>
@@ -270,11 +269,11 @@ export default function LahoreClient() {
       <section className="py-12 md:py-16">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-5xl font-black mb-6 tracking-tight">Our photo booths available in Lahore</h2>
-            <p className="text-white/50 max-w-2xl mx-auto text-base md:text-lg">The most premium selection of photo experiences tailored for Lahore events.</p>
+            <h2 className="text-3xl md:text-5xl font-black mb-6 tracking-tight">Our photo booths available in Birmingham</h2>
+            <p className="text-white/50 max-w-2xl mx-auto text-base md:text-lg">The most premium selection of photo experiences tailored for West Midlands events.</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {lahoreBooths.map((booth, i) => (
+            {birminghamBooths.map((booth, i) => (
               <motion.div 
                 key={i}
                 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
@@ -298,7 +297,7 @@ export default function LahoreClient() {
           </div>
           <div className="text-center mt-12">
              <Link href="/photo-booths" className="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-8 py-4 rounded-full font-bold text-sm hover:bg-white/10 transition-all">
-                Explore Lahore photo booths <ArrowRight className="w-4 h-4" />
+                Explore all booths <ArrowRight className="w-4 h-4" />
              </Link>
           </div>
         </div>
@@ -313,8 +312,8 @@ export default function LahoreClient() {
               <div className="relative aspect-square max-w-[600px] mx-auto overflow-hidden group">
                 {/* Background Map with higher visibility */}
                 <Image 
-                  src="/Gemini_Generated_Image_fe9tbife9tbife9t (3).png" 
-                  alt="Lahore Area Coverage Map" 
+                  src="/map-birmingham.png" 
+                  alt="Birmingham Area Coverage Map" 
                   fill 
                   className="object-contain opacity-80 transition-all duration-700" 
                 />
@@ -326,14 +325,14 @@ export default function LahoreClient() {
 
             {/* Text Side (Left) */}
             <div className="w-full lg:w-1/2">
-              <h2 className="text-4xl md:text-5xl font-black mb-8 leading-tight tracking-tight">Areas we cover in <span className="text-brand-neon">Lahore</span></h2>
+              <h2 className="text-4xl md:text-5xl font-black mb-8 leading-tight tracking-tight">Areas we cover in <span className="text-brand-neon">Birmingham & West Midlands</span></h2>
               <p className="text-white/60 mb-8 text-lg font-light leading-relaxed">
-                We provide photo booth rental services across all major areas of Lahore, delivering premium experiences for your grand celebrations.
+                We provide premium photo booth rentals throughout Birmingham and surrounding West Midlands regions, ensuring a flawless integration of visuals and entertainment.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
-                  "DHA Lahore — Phase 1 to Phase 9", "Gulberg I, II, III, and IV", "Model Town and Garden Town", "Bahria Town Lahore",
-                  "Johar Town and Township", "Cantt and Shadman", "Iqbal Town and Allama Iqbal Town", "Faisal Town and Wapda Town"
+                  "Birmingham City Centre & Jewellery Quarter", "Solihull, Shirley & Knowle", "Sutton Coldfield & Four Oaks", "Edgbaston, Harborne & Moseley",
+                  "Coventry & Kenilworth", "Wolverhampton & Dudley", "Walsall & West Bromwich", "Halesowen & Stourbridge"
                 ].map(area => (
                   <div key={area} className="flex items-center gap-3 bg-white/5 p-4 rounded-2xl border border-white/5 hover:border-brand-neon/30 transition-all duration-300">
                     <Zap className="w-4 h-4 text-brand-neon" />
@@ -342,12 +341,12 @@ export default function LahoreClient() {
                 ))}
               </div>
               <p className="mt-10 text-white/50 text-base italic">
-                Don&apos;t see your area? Contact us — we cover every corner of Lahore!
+                Don&apos;t see your area? Contact us — we cover the entire Midlands!
               </p>
               <div className="mt-8">
-                 <Link href="/get-a-quote?city=lahore" className="inline-flex items-center gap-2 bg-brand-neon text-white px-8 py-4 rounded-full font-bold text-sm shadow-xl group hover:scale-105 transition-all">
-                    Check Lahore availability <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                 </Link>
+                <Link href="/get-a-quote?city=BHX" className="inline-flex items-center gap-3 bg-brand-neon text-white px-8 py-4 rounded-full font-bold text-sm shadow-xl group hover:scale-105 transition-all">
+                    Check availability in your area <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </Link>
               </div>
             </div>
           </div>
@@ -356,14 +355,14 @@ export default function LahoreClient() {
 
       {/* ━━ TESTIMONIALS ━━ */}
       <section className="py-12 md:py-16">
-        <Testimonials testimonialsData={lahoreTestimonials} />
+        <Testimonials testimonialsData={birminghamTestimonials} />
       </section>
 
       {/* ━━ FAQ SECTION ━━ */}
       <section className="py-12 md:py-16 bg-white/[0.02]">
         <div className="container mx-auto px-6 max-w-4xl">
           <div className="text-center mb-16">
-             <h2 className="text-3xl md:text-5xl font-black tracking-tight">FAQs — Photo booth rental Lahore</h2>
+             <h2 className="text-3xl md:text-5xl font-black tracking-tight">FAQs — Photo booth rental Birmingham</h2>
              <p className="text-white/40 mt-4 tracking-widest uppercase font-bold text-xs italic">Everything you need to know.</p>
           </div>
           
@@ -391,8 +390,8 @@ export default function LahoreClient() {
           </div>
 
           <div className="text-center mt-12">
-             <Link href="/get-a-quote?city=lahore" className="inline-flex items-center gap-4 bg-brand-neon text-white px-10 py-5 rounded-full font-black text-sm tracking-widest group shadow-xl">
-                Book photo booth rental Lahore <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+             <Link href="/get-a-quote?city=BHX" className="inline-flex items-center gap-4 bg-brand-neon text-white px-10 py-5 rounded-full font-black text-sm tracking-widest group shadow-xl">
+                Book photo booth rental Birmingham <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
              </Link>
           </div>
         </div>
@@ -402,8 +401,6 @@ export default function LahoreClient() {
       <section className="py-12 md:py-16">
         <Contact />
       </section>
-
-
 
     </div>
   );

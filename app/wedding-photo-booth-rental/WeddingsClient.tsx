@@ -20,23 +20,23 @@ const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.12 } } };
 const boothOptions = [
   {
     title: "360 PHOTO BOOTH",
-    desc: "The most sought-after addition to Pakistani weddings — cinematic slow-motion videos.",
-    features: ["Slow-motion video capture", "Custom wedding overlays", "Instant WhatsApp sharing", "Dedicated on-site director"],
+    desc: "The most sought-after addition to premium UK weddings — cinematic slow-motion videos.",
+    features: ["Slow-motion video capture", "Custom wedding overlays", "Instant digital sharing", "Dedicated on-site director"],
     image: "/photo-booth-rental-360-cover.png",
     icon: Video,
     link: "/360-photo-booth-rental"
   },
   {
     title: "VOGUE MAGAZINE BOOTH",
-    desc: "Create full-length magazine cover photos — the dream addition to any mehndi night.",
-    features: ["Life-sized magazine box", "Custom bridal cover design", "High-quality instant prints", "Instagram-worthy experience"],
+    desc: "Create full-length magazine cover photos — the dream addition to any luxury wedding reception.",
+    features: ["Life-sized magazine box", "Custom wedding cover design", "High-quality instant prints", "Instagram-worthy experience"],
     image: "/Magazine Box/vogue-magazine-photo-booth.jpg",
     icon: Sparkles,
     link: "/vogue-magazine-photo-booth-rental"
   },
   {
     title: "OPEN AIR BOOTH",
-    desc: "A timeless choice for walima celebrations — spacious enough for large family groups.",
+    desc: "A timeless choice for elegant wedding parties — spacious enough for large family and friend groups.",
     features: ["Custom wedding backdrops", "Personalised wedding monogram", "Unlimited instant prints", "Professional DSLR setup"],
     image: "/Open Air/IMG_0643.JPG",
     icon: Camera,
@@ -45,7 +45,7 @@ const boothOptions = [
   {
     title: "DIGITAL PHOTO BOOTH",
     desc: "A sleek, modern, and print-free digital experience delivered directly to phones.",
-    features: ["GIFs, boomerangs & photos", "Instant WhatsApp delivery", "Custom digital overlays", "Modern & sleek setup"],
+    features: ["GIFs, boomerangs & photos", "Instant digital delivery", "Custom digital overlays", "Modern & sleek setup"],
     image: "/booth-setup-19.jpg",
     icon: MonitorSmartphone,
     link: "/digital-photo-booth-rental"
@@ -77,23 +77,23 @@ const caseStudies = [
 const customTestimonials: TestimonialItem[] = [
   {
     id: 1,
-    name: "Anum & Faisal",
-    avatar: "https://i.pravatar.cc/150?u=anum",
-    text: "The 360 booth was the star of our baraat! Every single guest used it and the slow-motion videos were absolutely stunning. Best wedding decision we made!"
+    name: "Anna & Fraser",
+    avatar: "https://i.pravatar.cc/150?u=anna",
+    text: "The 360 booth was the star of our wedding! Every single guest used it and the slow-motion videos were absolutely stunning. Best wedding decision we made!"
   },
   {
     id: 2,
-    name: "Rabia M.",
-    avatar: "https://i.pravatar.cc/150?u=rabia",
-    text: "The Vogue Magazine booth at my mehndi night was breathtaking. Every girl wanted to be on the cover and the prints were so beautiful. 100% recommend!"
+    name: "Rebecca M.",
+    avatar: "https://i.pravatar.cc/150?u=rebecca",
+    text: "The Vogue Magazine booth at my wedding reception was breathtaking. Every guest wanted to be on the cover and the prints were so beautiful. 100% recommend!"
   }
 ];
 
 const faqs = [
-  { q: "What is the cost of a wedding photo booth rental in Pakistan?", a: "Wedding photo booth rental pricing varies based on your chosen booth type, number of hours, location, and customisation requirements. Contact us for a custom wedding quote tailored to your budget and vision." },
-  { q: "Can you cover multiple wedding functions?", a: "Yes! We offer multi-function packages for couples who want a photo booth at their mehndi, baraat, and walima. Contact us for bundled pricing." },
-  { q: "How early should I book for my wedding?", a: "We recommend booking at least 4—6 weeks before your wedding, especially during peak wedding seasons. Popular dates book out fast - get in touch as early as possible!" },
-  { q: "Do you travel for destination weddings?", a: "Yes! We travel across Pakistan and can arrange coverage for events in cities beyond our standard service areas. Contact us for travel arrangements." }
+  { q: "What is the cost of a wedding photo booth rental in the UK?", a: "Wedding photo booth rental pricing varies based on your chosen booth type, number of hours, location, and customisation requirements. Contact us for a custom wedding quote starting from £250." },
+  { q: "Can you cover full day wedding events?", a: "Yes! We offer full day packages for couples who want a photo booth active during afternoon cocktails and evening receptions. Contact us for bundle options." },
+  { q: "How early should I book for my wedding?", a: "We recommend booking at least 8–12 weeks before your wedding, especially during peak summer wedding seasons. Popular weekend dates book out fast - get in touch as early as possible!" },
+  { q: "Do you travel across the UK?", a: "Yes! We serve London, Birmingham, Manchester, and Leeds as standard hubs, and can easily arrange travel to surrounding counties and regions across the UK." }
 ];
 
 /* MAIN COMPONENT */
@@ -107,7 +107,7 @@ export default function WeddingsClient() {
       {/* HERO SECTION */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
         <div className="absolute inset-0 z-0">
-          <Image src="/Open Air/IMG_0585.JPG" alt="Desi Wedding Celebration" fill priority sizes="100vw" className="object-cover opacity-30" />
+          <Image src="/Open Air/IMG_0585.JPG" alt="Wedding Celebration" fill priority sizes="100vw" className="object-cover opacity-30" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-background" />
         </div>
 
@@ -133,7 +133,7 @@ export default function WeddingsClient() {
             className="text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1]"
           >
             Wedding Photo Booth <br className="hidden md:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Rental in Pakistan</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Rental in the UK</span>
           </motion.h1>
 
           <motion.p
@@ -142,7 +142,7 @@ export default function WeddingsClient() {
             transition={{ duration: 1.2, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="text-base md:text-xl text-foreground/80 mb-10 max-w-3xl mx-auto font-light leading-relaxed"
           >
-            Your wedding is the most important event of your life - and every moment deserves to be captured beautifully. At Peek-A-Booth PK, we specialise in wedding photo booth rental for Pakistani weddings.
+            Your wedding is the most important event of your life - and every moment deserves to be captured beautifully. At Peek-A-Booth UK, we specialise in luxury wedding photo booth rentals.
           </motion.p>
 
           <motion.div
@@ -171,20 +171,20 @@ export default function WeddingsClient() {
         <div className="container mx-auto px-6 max-w-7xl relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <motion.div initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="relative h-[400px] md:h-[600px] w-full rounded-[2rem] overflow-hidden border border-white/10 shadow-[0_0_50px_rgba(247,54,168,0.1)]">
-              <Image src="/Open Air/IMG_0643.JPG" alt="Desi Wedding Reception" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+              <Image src="/Open Air/IMG_0643.JPG" alt="Wedding Reception" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
               <div className="absolute inset-0 bg-brand-neon/10 mix-blend-overlay" />
               <div className="absolute bottom-6 left-6 right-6 p-6 bg-black/60 backdrop-blur-xl border border-white/10 rounded-2xl">
-                <p className="text-white/90 text-sm font-medium">"A one-of-a-kind interactive experience for cocktail hours and receptions."</p>
+                <p className="text-white/90 text-sm font-medium">&quot;A one-of-a-kind interactive experience for cocktail hours and wedding receptions.&quot;</p>
               </div>
             </motion.div>
             
             <motion.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.2 }}>
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-[1.1]">
-                Why Every Pakistani <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-neon to-brand-glow">Wedding Needs</span> a Photo Booth
+                Why Every Wedding <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-neon to-brand-glow">Needs</span> a Photo Booth
               </h2>
               <div className="w-20 h-1 bg-brand-neon rounded-full mb-8" />
               <p className="text-white/70 text-base md:text-lg leading-relaxed mb-6">
-                From intimate mehndi nights to grand baraat receptions, our photo booths keep guests entertained, capture candid moments formal photography misses, and generate instant social media content. Fully customisable to match your shaadi theme and colour palette.
+                From intimate daytime ceremonies to grand evening wedding receptions, our photo booths keep guests entertained, capture candid moments formal photography misses, and generate instant high-resolution print or digital memories. Fully customisable to match your wedding style, theme, and colour palette.
               </p>
               <Link href="/get-a-quote" className="inline-flex items-center gap-2 text-brand-neon font-bold uppercase tracking-widest text-sm hover:text-white transition-colors group">
                 Reserve your date <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -228,7 +228,7 @@ export default function WeddingsClient() {
                 Customize your <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-neon to-brand-glow">Experience</span>
               </h2>
               <p className="text-white/70 text-base md:text-lg leading-relaxed mb-8">
-                Design a template that fits with your wedding—s style. Choose from our pre-set templates, or create something entirely new. Either way, you—ll be able to create an instant print that guests will love from their experience with your photo booth!
+                Design a template that fits with your wedding style. Choose from our pre-set templates, or create something entirely new. Either way, you will be able to create an instant print that guests will love from their experience with your photo booth!
               </p>
               </motion.div>
           </div>
@@ -283,7 +283,7 @@ export default function WeddingsClient() {
             >
               <div className="space-y-6">
                 <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-brand-neon/10 border border-brand-neon/20 text-brand-neon text-[10px] font-black tracking-[0.4em] uppercase">
-                  <Heart className="w-3 h-3 fill-brand-neon" /> 2025 Wedding Favorite
+                  <Heart className="w-3 h-3 fill-brand-neon" /> Wedding Favorite
                 </div>
                 
                 <h2 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tight text-white leading-tight">
@@ -396,16 +396,16 @@ export default function WeddingsClient() {
 
         <div className="container mx-auto px-6 max-w-6xl relative z-10">
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
-            <motion.p variants={fadeUp} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Case Studies</motion.p>
-            <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">Explore our last weddings</motion.h2>
+            <motion.p variants={fadeUp} className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Service Areas</motion.p>
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">Available in UK hubs</motion.h2>
           </motion.div>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { city: "Karachi", label: "Available for all events", img: "/karachi_cityscape_photo_booth_1777593495920.png", href: "/photo-booth-rental-karachi" },
-              { city: "Lahore", label: "Pakistan's party capital", img: "/lahore_cityscape_photo_booth_1777593523477.png", href: "/lahore-photo-booth-rental" },
-              { city: "Islamabad", label: "Corporate & private events", img: "/islamabad_cityscape_photo_booth_1777593552039.png", href: "/islamabad-photo-booth-rental" },
-              { city: "Multan", label: "Now available!", img: "/multan_cityscape_photo_booth_1777593576583.png", href: "/photo-booth-rental-multan" }
+              { city: "London", label: "Available for all events", img: "/karachi_cityscape_photo_booth_1777593495920.png", href: "/photo-booth-rental-london" },
+              { city: "Birmingham", label: "Premium event experiences", img: "/lahore_cityscape_photo_booth_1777593523477.png", href: "/photo-booth-rental-birmingham" },
+              { city: "Manchester", label: "Elegant celebrations", img: "/islamabad_cityscape_photo_booth_1777593552039.png", href: "/photo-booth-rental-manchester" },
+              { city: "Leeds", label: "Now available!", img: "/multan_cityscape_photo_booth_1777593576583.png", href: "/photo-booth-rental-leeds" }
             ].map((study, i) => (
               <Link key={i} href={study.href} className="group relative border border-white/10 hover:border-brand-neon/40 rounded-[2rem] overflow-hidden flex flex-col items-center justify-center text-center h-48 transition-all shadow-[0_0_0_rgba(247,54,168,0)] hover:shadow-[0_0_30px_rgba(247,54,168,0.15)] cursor-pointer bg-[#0a0a0a]">
                 <Image src={study.img} alt={study.city} fill className="object-cover opacity-20 group-hover:opacity-40 transition-opacity" />
@@ -451,10 +451,9 @@ export default function WeddingsClient() {
         </div>
       </section>
 
-      {/* ΓöÇΓöÇ CONTACT ΓöÇΓöÇ */}
+      {/* ━━ CONTACT ━━ */}
       <Contact />
 
     </div>
   );
 }
-

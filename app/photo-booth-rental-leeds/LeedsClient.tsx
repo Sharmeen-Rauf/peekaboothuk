@@ -4,61 +4,61 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, MapPin, CheckCircle2, Star, Camera, Zap, Heart, Utensils, Moon, Music, Sparkles, Plus, Minus } from "lucide-react";
+import { ArrowRight, MapPin, CheckCircle2, Star, Camera, Zap, Heart, Sparkles, Plus, Minus } from "lucide-react";
 import Contact from "@/components/sections/Contact";
 import Testimonials from "@/components/sections/Testimonials";
 
-const karachiBooths = [
+const leedsBooths = [
   {
-    title: "Open Air Photo Booth Rental Karachi",
-    desc: "Our most popular choice for Karachi weddings and corporate events. Spacious, elegant, and completely customisable — the open air photo booth delivers beautiful group photos and instant prints for all your guests.",
+    title: "Open Air Photo Booth Leeds",
+    desc: "Our most popular and versatile setup. Perfect for Leeds weddings and large corporate events. Custom backdrops, branded prints, and unlimited photos for all your guests.",
     img: "/Open Air/IMG_0643.JPG",
     slug: "open-air-photo-booth-rental"
   },
   {
-    title: "360 Photo Booth Rental Karachi",
-    desc: "The most exciting photo booth experience in Karachi. Perfect for baraat nights, brand activations, and VIP corporate events. Slow-motion 360 videos shared instantly via WhatsApp.",
+    title: "360 Photo Booth Leeds",
+    desc: "Experience the excitement of the 360 booth in Leeds! Stunning slow-motion videos perfect for high-profile brand launches, university balls, and grand wedding receptions.",
     img: "/photo-booth-rental-360-cover.png",
     slug: "360-photo-booth-rental"
   },
   {
-    title: "Vogue Magazine Photo Booth Rental Karachi",
-    desc: "Make your Karachi mehndi night or birthday bash unforgettable with our glamorous Vogue Magazine booth. Life-sized magazine covers — the most unique and Instagram-worthy experience available in Karachi.",
+    title: "Vogue Magazine Photo Booth Leeds",
+    desc: "Bring the glamour of a fashion shoot to your Leeds wedding, prom, or brand activation. Life-sized, custom magazine covers that every guest will absolutely love.",
     img: "/Magazine Box/vogue-magazine-photo-booth.jpg",
     slug: "vogue-magazine-photo-booth-rental"
   },
   {
-    title: "Digital Photo Booth Rental Karachi",
-    desc: "Modern, sleek, and instantly shareable. Perfect for Karachi corporate events, university functions, and parties. GIFs, boomerangs, and instant WhatsApp delivery.",
+    title: "Digital Photo Booth Leeds",
+    desc: "Perfect for modern Leeds events — instant GIFs, boomerangs, and digital sharing. Great for corporate conferences, student events, and birthdays.",
     img: "/booth-setup-19.jpg",
     slug: "digital-photo-booth-rental"
   }
 ];
 
 const faqsData = [
-  { q: "Do you offer photo booth rental near me in Karachi?", a: "Yes! We cover all areas of Karachi. Fill out our quote form with your venue location and we'll confirm availability immediately." },
-  { q: "How much does photo booth rental cost in Karachi?", a: "Pricing depends on the booth type, event duration, and customisation. Contact us for a free, custom Karachi quote." },
-  { q: "How early should I book a photo booth in Karachi?", a: "We recommend 2–4 weeks in advance, and 4–6 weeks for weddings. Karachi's event calendar fills up fast — especially during wedding season!" }
+  { q: "Do you offer photo booth rental near me in Leeds?", a: "Yes! We cover all areas of Leeds and West Yorkshire. Fill out our quote form with your venue location and we'll confirm availability immediately." },
+  { q: "How much does photo booth rental cost in Leeds?", a: "Pricing depends on the booth type, event duration, and customisation. We offer packages starting from £250 — contact us for a free, custom Leeds quote." },
+  { q: "How early should I book a photo booth in Leeds?", a: "We recommend booking 4–8 weeks in advance to secure your date, especially during busy wedding seasons or corporate holiday party seasons!" }
 ];
 
-const karachiTestimonials = [
+const leedsTestimonials = [
   {
     id: 1,
-    name: "Sarah K.",
-    avatar: "/avatar_karachi_1_1778004593306.png",
-    text: "The 360 booth was the highlight of our wedding at DHA Golf Club! Everyone loved the instant videos. Highly recommended!",
+    name: "Charlotte & Noah",
+    avatar: "/avatar_multan_1_1778005388985.png",
+    text: "We were so thrilled with Peek-A-Booth UK. The open air photo booth at our wedding in Roundhay was absolutely beautiful — branded with our custom wedding monogram, and every guest got to take home a physical print. Outstanding service!",
   },
   {
     id: 2,
-    name: "Faisal M.",
-    avatar: "/avatar_karachi_2_1778004631521.png",
-    text: "Peek-A-Booth PK delivered an amazing experience for our corporate launch at Pearl Continental. Very professional team.",
+    name: "Harry F.",
+    avatar: "/avatar_multan_2_1778005427801.png",
+    text: "The 360 video booth was a massive hit at our corporate celebration in Leeds City Centre. Extremely professional team and the video quality was amazing.",
   },
   {
     id: 3,
-    name: "Ayesha R.",
-    avatar: "/avatar_karachi_3_1778004668937.png",
-    text: "Loved the Vogue magazine booth for my birthday at Clifton. It was so unique and the pictures came out amazing!",
+    name: "Amelia M.",
+    avatar: "/avatar_multan_3_1778005469098.png",
+    text: "Loved the Vogue magazine booth for my sister's birthday party in Headingley. It was the talk of the night! Thank you Peek-A-Booth UK.",
   }
 ];
 
@@ -73,26 +73,26 @@ const galleryImages = [
   "/booth-setup-16.jpg",
 ];
 
-export default function KarachiClient() {
+export default function LeedsClient() {
   return (
     <div className="bg-[#050505] min-h-screen text-white selection:bg-brand-neon/30 pt-16">
-      
+
       {/* ━━ HERO SECTION ━━ */}
       <section className="relative h-[85vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <Image 
-            src="/karachi.png" 
-            alt="Karachi Skyline Photo Booth" 
-            fill 
-            className="object-cover opacity-30 grayscale brightness-[0.6]"
+          <Image
+            src="/leeds.png"
+            alt="Leeds Skyline Photo Booth"
+            fill
+            className="object-cover opacity-40 grayscale brightness-75"
             priority
             quality={90}
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/60 to-background"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-background"></div>
         </div>
 
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
@@ -100,30 +100,30 @@ export default function KarachiClient() {
         >
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="flex items-center justify-center gap-3 mb-6">
             <span className="w-10 h-px bg-brand-neon" />
-            <span className="text-brand-neon font-bold tracking-[0.3em] uppercase text-[10px]">Karachi&apos;s #1 Photo Experience</span>
+            <span className="text-brand-neon font-bold tracking-[0.3em] uppercase text-[10px]">Leeds&apos;s #1 Photo Experience</span>
           </motion.div>
-          
-          <motion.h1 
+
+          <motion.h1
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.2 }}
-            className="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-[1.1] max-w-4xl mx-auto text-white"
+            className="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-[1.1] max-w-6xl mx-auto text-white"
           >
-            Photo Booth Rental in <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Karachi</span>
+            Photo Booth Rental <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Leeds</span> – Premium Event Experiences
           </motion.h1>
-          
-          <motion.p 
+
+          <motion.p
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.4 }}
             className="text-base md:text-lg text-foreground/80 mb-10 max-w-4xl mx-auto font-light leading-relaxed"
           >
-            Looking for the best photo booth rental in Karachi? You&apos;ve found it. Peek-A-Booth PK is Karachi&apos;s most trusted photo booth company, delivering premium experiences for weddings, birthdays, corporate events, and private gatherings across the city.
+            Peek-A-Booth UK is proud to bring Yorkshire&apos;s most premium photo booth rental services to Leeds. Known for its rich industrial heritage, vibrant nightlife, and spectacular events, Leeds deserves a photo experience company that sets a new gold standard.
           </motion.p>
-          
-          <motion.div 
+
+          <motion.div
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.6 }}
             className="flex flex-col sm:flex-row justify-center gap-4"
           >
-            <Link href="/get-a-quote?city=karachi" className="w-full sm:w-auto">
+            <Link href="/get-a-quote?city=LDS" className="w-full sm:w-auto">
               <button className="w-full bg-brand-neon text-white font-bold text-base px-8 py-3 md:px-10 md:py-4 rounded-full hover:bg-brand-glow transition-all shadow-[0_0_30px_rgba(247,54,168,0.4)] group flex items-center justify-center">
-                Book your Karachi photo booth
+                Book your Leeds photo booth
                 <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
               </button>
             </Link>
@@ -134,54 +134,52 @@ export default function KarachiClient() {
             </Link>
           </motion.div>
         </motion.div>
-
-
       </section>
 
-      {/* ━━ WHY CHOOSE US ━━ */}
+      {/* ━━ WHY LEEDS ━━ */}
       <section className="py-12 md:py-16 relative overflow-hidden bg-white/[0.02] border-y border-white/5">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="flex flex-col lg:flex-row gap-16 items-center">
-             <div className="w-full lg:w-1/2">
-                <motion.h2 initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="text-3xl md:text-5xl font-black mb-8 leading-tight tracking-tight">
-                  Why Karachi chooses <br/><span className="text-brand-neon">Peek-A-Booth PK</span>
-                </motion.h2>
-                <ul className="space-y-4">
-                  {[
-                    "Based in Karachi — we know the city and its events inside out",
-                    "Serving all major areas: DHA, Clifton, Defence, Gulshan, PECHS, North Karachi, Bahria Town & more",
-                    "Premium photo booths with instant setup and professional attendants",
-                    "Trusted by Karachi's leading families, brands, and event planners",
-                    "Flexible packages for every budget — from intimate gatherings to large-scale events"
-                  ].map((point, i) => (
-                    <motion.li key={i} initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.1 }} className="flex items-start gap-3">
-                       <CheckCircle2 className="w-5 h-5 text-brand-neon shrink-0 mt-1" />
-                       <span className="text-white/80 font-medium">{point}</span>
-                    </motion.li>
-                  ))}
-                </ul>
-                <div className="mt-10">
-                   <Link href="/get-a-quote?city=karachi" className="inline-flex items-center gap-3 bg-brand-neon text-white px-8 py-4 rounded-full font-bold text-sm hover:scale-105 transition-all">
-                      Get a Karachi quote <ArrowRight className="w-5 h-5" />
-                   </Link>
-                </div>
-             </div>
-             <div className="w-full lg:w-1/2">
-                <div className="relative aspect-video rounded-[2rem] overflow-hidden border border-white/10 group">
-                   <Image src="/karachi-vibes.png" alt="Why Karachi chooses Peek-A-Booth" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
-                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                </div>
-             </div>
+            <div className="w-full lg:w-1/2">
+              <motion.h2 initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="text-3xl md:text-5xl font-black mb-8 leading-tight tracking-tight">
+                Peek-A-Booth UK in Leeds <br /><span className="text-brand-neon">— What We Offer</span>
+              </motion.h2>
+              <ul className="space-y-4">
+                {[
+                  "Full range of premium interactive photo booths available in Leeds",
+                  "Serving all major areas: Leeds City Centre, Headingley, Roundhay, Chapel Allerton, Alwoodley, Horsforth & more",
+                  "Highly trained, local attendants to ensure a flawless guest experience",
+                  "Fully customised graphic print templates and corporate branding options",
+                  "Competitive and transparent packages designed for both private parties and brand activations"
+                ].map((point, i) => (
+                  <motion.li key={i} initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.1 }} className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-brand-neon shrink-0 mt-1" />
+                    <span className="text-white/80 font-medium">{point}</span>
+                  </motion.li>
+                ))}
+              </ul>
+              <div className="mt-10">
+                <Link href="/get-a-quote?city=LDS" className="inline-flex items-center gap-3 bg-brand-neon text-white px-8 py-4 rounded-full font-bold text-sm hover:scale-105 transition-all">
+                  Get a Leeds quote <ArrowRight className="w-5 h-5" />
+                </Link>
+              </div>
+            </div>
+            <div className="w-full lg:w-1/2">
+              <div className="relative aspect-video rounded-[2rem] overflow-hidden border border-white/10 group">
+                <Image src="/leeds.png" alt="Why Leeds chooses Peek-A-Booth" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ━━ SECTION 1: PHOTO BOOTH MOMENTS ACROSS KARACHI ━━ */}
+      {/* ━━ PHOTO BOOTH FOR LEEDS EVENTS ━━ */}
       <section id="moments" className="py-12 md:py-16 relative overflow-hidden">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
             {/* Visual Storytelling Reel (Left) */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -220,13 +218,13 @@ export default function KarachiClient() {
               <div className="absolute bottom-10 left-10 right-10 z-30">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="flex -space-x-3">
-                    {[1,2,3,4].map(i => (
+                    {[1, 2, 3, 4].map(i => (
                       <div key={i} className="w-10 h-10 rounded-full border-2 border-brand-neon overflow-hidden">
                         <Image src={`/booth-setup-${i}.jpg`} alt="User" width={40} height={40} className="object-cover" />
                       </div>
                     ))}
                   </div>
-                  <span className="text-sm font-bold text-white/80 tracking-widest uppercase">Loved by 500+ Karachi events</span>
+                  <span className="text-sm font-bold text-white/80 tracking-widest uppercase">Loved by 500+ Leeds events</span>
                 </div>
               </div>
             </motion.div>
@@ -235,30 +233,30 @@ export default function KarachiClient() {
             <div className="space-y-8">
               <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                 <h2 className="text-3xl md:text-5xl font-black mb-6 leading-tight tracking-tight">
-                  Photo booth rental <br/>
-                  <span className="text-brand-neon">for all Karachi events</span>
+                  Photo booth rental <br />
+                  <span className="text-brand-neon">for Leeds events</span>
                 </h2>
                 <ul className="space-y-4 mb-8">
                   {[
-                    { title: "Wedding Photo Booth Rental Karachi", desc: "Mehndi, Baraat, Walima" },
-                    { title: "Birthday Party Photo Booth Karachi", desc: "All ages and themes" },
-                    { title: "Corporate Event Photo Booth Karachi", desc: "Brand activations, annual dinners, product launches" },
-                    { title: "Party Photo Booth Karachi", desc: "Eid, farewell, house parties, university events" }
+                    { title: "Wedding Photo Booth Rental Leeds", desc: "Elegant celebrations in West Yorkshire's finest venues" },
+                    { title: "Birthday Photo Booth Leeds", desc: "Milestone birthdays and local celebrations" },
+                    { title: "Corporate Photo Booth Leeds", desc: "High-end brand events, conferences, and celebrations" },
+                    { title: "Proms, Graduation Balls & Parties", desc: "Spectacular, high-energy interactive captures" }
                   ].map((item, i) => (
                     <li key={i} className="flex items-center gap-3">
-                       <Zap className="w-5 h-5 text-brand-neon" />
-                       <div>
-                          <span className="font-bold text-white tracking-tight">{item.title}</span>
-                          <span className="text-white/40 text-sm ml-2">— {item.desc}</span>
-                       </div>
+                      <Zap className="w-5 h-5 text-brand-neon" />
+                      <div>
+                        <span className="font-bold text-white tracking-tight">{item.title}</span>
+                        <span className="text-white/40 text-sm ml-2">— {item.desc}</span>
+                      </div>
                     </li>
                   ))}
                 </ul>
               </motion.div>
 
               <div className="pt-6">
-                <Link href="/get-a-quote?city=karachi" className="inline-flex items-center gap-4 bg-brand-neon text-white px-10 py-5 rounded-full font-black text-sm tracking-widest group">
-                  Book for your Karachi event <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                <Link href="/get-a-quote?city=LDS" className="inline-flex items-center gap-4 bg-brand-neon text-white px-10 py-5 rounded-full font-black text-sm tracking-widest group">
+                  Book for your Leeds event <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
             </div>
@@ -270,12 +268,12 @@ export default function KarachiClient() {
       <section className="py-12 md:py-16">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-5xl font-black mb-6 tracking-tight">Our photo booths available in Karachi</h2>
-            <p className="text-white/50 max-w-2xl mx-auto text-base md:text-lg">The most premium selection of photo experiences tailored for Karachi events.</p>
+            <h2 className="text-3xl md:text-5xl font-black mb-6 tracking-tight">Photo booths available in Leeds</h2>
+            <p className="text-white/50 max-w-2xl mx-auto text-base md:text-lg">The most premium selection of photo experiences tailored for Leeds events.</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {karachiBooths.map((booth, i) => (
-              <motion.div 
+            {leedsBooths.map((booth, i) => (
+              <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
                 className="group relative bg-[#0a0a0a] border border-white/10 rounded-3xl overflow-hidden hover:border-brand-neon/30 transition-all flex flex-col h-full"
@@ -297,9 +295,9 @@ export default function KarachiClient() {
             ))}
           </div>
           <div className="text-center mt-12">
-             <Link href="/photo-booths" className="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-8 py-4 rounded-full font-bold text-sm hover:bg-white/10 transition-all">
-                Explore all booths <ArrowRight className="w-4 h-4" />
-             </Link>
+            <Link href="/photo-booths" className="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-8 py-4 rounded-full font-bold text-sm hover:bg-white/10 transition-all">
+              Explore all Leeds booths <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>
@@ -310,30 +308,34 @@ export default function KarachiClient() {
           <div className="flex flex-col lg:flex-row-reverse gap-16 items-center">
             {/* Map Side (Right) */}
             <div className="w-full lg:w-1/2">
-              <div className="relative aspect-square max-w-[600px] mx-auto overflow-hidden group">
+              <div className="relative aspect-square max-w-[500px] mx-auto bg-brand-neon/5 rounded-full flex items-center justify-center border border-white/5 p-12 overflow-hidden group">
                 {/* Background Map with higher visibility */}
-                <Image 
-                  src="/map-karachi.png" 
-                  alt="Karachi Area Coverage Map" 
-                  fill 
-                  className="object-contain opacity-80 transition-all duration-700" 
-                />
+                <Image src="/map_leeds_greater_1778005788555.png" alt="Leeds Area Coverage Map" fill className="object-contain opacity-80 transition-opacity duration-700" />
                 
-                {/* Subtle glow behind image */}
-                <div className="absolute inset-0 bg-brand-neon/5 blur-[100px] rounded-full opacity-30 pointer-events-none" />
+                {/* Glowing effects */}
+                <div className="absolute inset-0 border border-brand-neon/20 rounded-full animate-pulse" />
+                <div className="absolute inset-20 border border-brand-neon/10 rounded-full animate-[ping_3s_linear_infinite]" />
+                
+                <div className="relative z-10 text-center">
+                   <div className="w-16 h-16 bg-brand-neon rounded-full flex items-center justify-center mx-auto mb-4 shadow-[0_0_30px_rgba(247,54,168,0.5)]">
+                     <MapPin className="w-8 h-8 text-white" />
+                   </div>
+                   <p className="text-white font-black uppercase tracking-[0.2em] text-lg">Leeds<br/><span className="text-brand-neon">Coverage</span></p>
+                </div>
               </div>
             </div>
 
             {/* Text Side (Left) */}
             <div className="w-full lg:w-1/2">
-              <h2 className="text-4xl md:text-5xl font-black mb-8 leading-tight tracking-tight">Areas we cover in <span className="text-brand-neon">Karachi</span></h2>
+              <h2 className="text-4xl md:text-5xl font-black mb-8 leading-tight tracking-tight">Areas we cover in <span className="text-brand-neon">Leeds & West Yorkshire</span></h2>
               <p className="text-white/60 mb-8 text-lg font-light leading-relaxed">
-                We provide photo booth rental services across all major areas of Karachi, delivering the best premium experiences for your special events.
+                We provide premium photo booth rental services across all major areas of Leeds and West Yorkshire, bringing a bespoke touch to every single event.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
-                  "DHA (Phase 1–8)", "Clifton and Boat Basin", "Gulshan-e-Iqbal", "PECHS and Tariq Road",
-                  "Bahria Town Karachi", "North Karachi and New Karachi", "Malir and Korangi", "Landhi and surrounding areas"
+                  "Leeds City Centre, Holbeck & Hunset", "Headingley, Hyde Park & Far Headingley", "Roundhay, Oakwood & Moortown",
+                  "Chapel Allerton, Meanwood & Alwoodley", "Horsforth, Rawdon & Yeadon", "Pudsey, Farsley & Calverley",
+                  "Bradford, Shipley & Saltaire", "Wakefield, Huddersfield & Halifax"
                 ].map(area => (
                   <div key={area} className="flex items-center gap-3 bg-white/5 p-4 rounded-2xl border border-white/5 hover:border-brand-neon/30 transition-all duration-300">
                     <Zap className="w-4 h-4 text-brand-neon" />
@@ -341,12 +343,9 @@ export default function KarachiClient() {
                   </div>
                 ))}
               </div>
-              <p className="mt-10 text-white/50 text-base italic">
-                Don&apos;t see your area? Contact us — we cover every corner of Karachi!
-              </p>
-              <div className="mt-8">
-                <Link href="/get-a-quote?city=karachi" className="inline-flex items-center gap-3 bg-brand-neon text-white px-8 py-4 rounded-full font-bold text-sm shadow-xl group hover:scale-105 transition-all">
-                    Check availability in your area <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              <div className="mt-10">
+                <Link href="/get-a-quote?city=LDS" className="inline-flex items-center gap-3 bg-brand-neon text-white px-8 py-4 rounded-full font-bold text-sm shadow-xl group hover:scale-105 transition-all">
+                  Check Leeds availability <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
             </div>
@@ -355,18 +354,15 @@ export default function KarachiClient() {
       </section>
 
       {/* ━━ TESTIMONIALS ━━ */}
-      <section className="py-12 md:py-16">
-        <Testimonials testimonialsData={karachiTestimonials} />
-      </section>
+      <Testimonials testimonialsData={leedsTestimonials} />
 
       {/* ━━ FAQ SECTION ━━ */}
       <section className="py-12 md:py-16 bg-white/[0.02]">
         <div className="container mx-auto px-6 max-w-4xl">
           <div className="text-center mb-16">
-             <h2 className="text-3xl md:text-5xl font-black tracking-tight">FAQs — Photo booth rental Karachi</h2>
-             <p className="text-white/40 mt-4 tracking-widest uppercase font-bold text-xs italic">Everything you need to know.</p>
+            <h2 className="text-3xl md:text-5xl font-black tracking-tight">Leeds FAQ</h2>
           </div>
-          
+
           <div className="space-y-4">
             {faqsData.map((faq, i) => {
               const [isOpen, setIsOpen] = useState(i === 0);
@@ -391,9 +387,9 @@ export default function KarachiClient() {
           </div>
 
           <div className="text-center mt-12">
-             <Link href="/get-a-quote?city=karachi" className="inline-flex items-center gap-4 bg-brand-neon text-white px-10 py-5 rounded-full font-black text-sm tracking-widest group shadow-xl">
-                Book photo booth rental Karachi <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-             </Link>
+            <Link href="/get-a-quote?city=LDS" className="inline-flex items-center gap-4 bg-brand-neon text-white px-10 py-5 rounded-full font-black text-sm tracking-widest group shadow-xl">
+              Book photo booth rental Leeds <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </Link>
           </div>
         </div>
       </section>
@@ -402,8 +398,6 @@ export default function KarachiClient() {
       <section className="py-12 md:py-16">
         <Contact />
       </section>
-
-
 
     </div>
   );

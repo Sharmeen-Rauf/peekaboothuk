@@ -36,7 +36,7 @@ export default function AboutClient() {
             transition={{ duration: 1, delay: 0.3 }}
             className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-6"
           >
-            About Peek-A-Booth PK
+            About Peek-A-Booth UK
           </motion.p>
 
           <motion.h1
@@ -45,7 +45,7 @@ export default function AboutClient() {
             transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1]"
           >
-            Pakistan&apos;s Most Trusted <br className="hidden md:block" />
+            The UK&apos;s Most Trusted <br className="hidden md:block" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Photo Booth Rental</span>
           </motion.h1>
 
@@ -55,7 +55,7 @@ export default function AboutClient() {
             transition={{ duration: 1.2, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="text-base md:text-xl text-foreground/80 mb-10 max-w-3xl mx-auto font-light leading-relaxed"
           >
-            Welcome to Peek-A-Booth PK — where every event becomes an unforgettable experience. We are Pakistan&apos;s leading photo booth rental company.
+            Welcome to Peek-A-Booth UK — where every event becomes an unforgettable experience. We are the UK&apos;s leading photo booth rental company.
           </motion.p>
 
           <motion.div
@@ -93,10 +93,10 @@ export default function AboutClient() {
               <p className="text-brand-neon text-xs font-bold tracking-[0.4em] uppercase mb-3">Our Roots</p>
               <h2 className="text-3xl md:text-5xl font-extrabold mb-8 tracking-tight">Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-neon to-brand-glow">Story</span></h2>
               <p className="text-white/70 text-base md:text-lg leading-relaxed mb-6">
-                Peek-A-Booth PK was born from a simple belief: every event — no matter how big or small — deserves a memorable, high-quality entertainment experience. We saw a gap in Pakistan's events industry for a professional, reliable, and truly premium photo booth service, and we built Peek-A-Booth PK to fill it.
+                Peek-A-Booth UK was born from a simple belief: every event — no matter how big or small — deserves a memorable, high-quality entertainment experience. We saw a gap in the UK's events industry for a professional, reliable, and truly premium photo booth service, and we built Peek-A-Booth UK to fill it.
               </p>
               <p className="text-white/70 text-base md:text-lg leading-relaxed">
-                What started as a small team with a big vision has grown into Pakistan's most loved photo booth company — serving hundreds of events every year across Karachi, Lahore, Islamabad, and Multan. From intimate family gatherings to high-profile brand activations, we've had the honour of being part of thousands of unforgettable moments.
+                What started as a small team with a big vision has grown into the UK's most loved photo booth company — serving hundreds of events every year across London, Birmingham, Manchester, and Leeds. From intimate family gatherings to high-profile brand activations, we've had the honour of being part of thousands of unforgettable moments.
               </p>
             </motion.div>
             <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} className="relative aspect-square lg:aspect-[4/5] rounded-[2.5rem] overflow-hidden border border-white/10 group">
@@ -112,7 +112,7 @@ export default function AboutClient() {
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">Our <span className="text-brand-neon">Mission</span></h2>
-            <p className="text-white/60 max-w-2xl mx-auto text-lg">Our mission is simple: to deliver the best photo booth experience in Pakistan — every single time. We are committed to:</p>
+            <p className="text-white/60 max-w-2xl mx-auto text-lg">Our mission is simple: to deliver the best photo booth experience in the UK — every single time. We are committed to:</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
             {[
@@ -120,7 +120,7 @@ export default function AboutClient() {
               { t: "Fully Customised", d: "Experiences tailored to each client's unique vision.", icon: Target },
               { t: "Professional Service", d: "Punctual, friendly service from enquiry to completion.", icon: CheckCircle2 },
               { t: "Lasting Memories", d: "Creating genuine, lasting memories for every guest.", icon: Heart },
-              { t: "Constant Innovation", d: "Bringing the latest, most exciting booths to Pakistan.", icon: Zap }
+              { t: "Constant Innovation", d: "Bringing the latest, most exciting booths to the UK.", icon: Zap }
             ].map((item, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className={`bg-[#0a0a0a] border border-white/10 p-8 rounded-3xl hover:border-brand-neon/40 transition-all ${i === 4 ? "md:col-span-2 lg:col-span-1" : ""}`}>
                 <div className="w-12 h-12 rounded-2xl bg-brand-neon/10 flex items-center justify-center mb-6">
@@ -139,7 +139,7 @@ export default function AboutClient() {
                 { title: "Premium Equipment, Every Time", desc: "We invest in the best — professional DSLR cameras, studio-grade lighting, high-resolution printers, and state-of-the-art 360 booth technology. Every rental delivers a premium experience that reflects our commitment to quality." },
                 { title: "Fully Personalised Service", desc: "No two events are the same, and neither are our setups. From the backdrop and props to the print design and digital overlay — everything is customised to your event's theme, colours, and personality." },
                 { title: "Professional & Passionate Team", desc: "Our team isn't just technically skilled — they're passionate about people and events. Our on-site attendants are friendly, energetic, and dedicated to ensuring your guests have the absolute best time at the booth." },
-                { title: "Trusted by Hundreds of Clients", desc: "With hundreds of successfully executed events and a 5-star reputation, Peek-A-Booth PK is the most trusted photo booth company in Pakistan. From families and couples to Pakistan's leading brands — our clients keep coming back." }
+                { title: "Trusted by Hundreds of Clients", desc: "With hundreds of successfully executed events and a 5-star reputation, Peek-A-Booth UK is the most trusted photo booth company in the UK. From families and couples to the UK's leading brands — our clients keep coming back." }
               ].map((feature, i) => (
                 <div key={i} className="flex gap-4">
                   <div className="w-6 h-6 mt-1 shrink-0 rounded-full bg-brand-neon/20 flex items-center justify-center">
@@ -209,13 +209,13 @@ export default function AboutClient() {
             {/* Locations */}
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}>
               <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-8">Where We <span className="text-brand-neon">Operate</span></h2>
-              <p className="text-white/60 mb-8">Peek-A-Booth PK currently serves events across four major cities in Pakistan. We're always growing! Follow us on Instagram <a href="https://instagram.com/peekaboothpk" className="text-brand-neon hover:underline">@peekaboothpk</a> for updates on new city launches.</p>
+              <p className="text-white/60 mb-8">Peek-A-Booth UK currently serves events across major cities in the UK. We're always growing! Follow us on Instagram <a href="https://instagram.com/peekaboothuk" className="text-brand-neon hover:underline">@peekaboothuk</a> for updates on new city launches.</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
-                  { c: "Karachi", d: "Pakistan's largest city and business capital", href: "/karachi-photo-booth-rental" },
-                  { c: "Lahore", d: "The city of culture, weddings, and celebrations", href: "/lahore-photo-booth-rental" },
-                  { c: "Islamabad", d: "Pakistan's capital, home to corporate events", href: "/islamabad-photo-booth-rental" },
-                  { c: "Multan", d: "The City of Saints, now served by Peek-A-Booth", href: "/photo-booth-rental-multan" }
+                  { c: "London", d: "The UK's largest city, serving premium venues & royal boroughs", href: "/photo-booth-rental-london" },
+                  { c: "Birmingham", d: "The vibrant heart of the West Midlands & corporate events", href: "/photo-booth-rental-birmingham" },
+                  { c: "Manchester", d: "Vibrant capital of the North, weddings & media launches", href: "/photo-booth-rental-manchester" },
+                  { c: "Leeds", d: "The bustling cultural hub of Yorkshire, parties & university galas", href: "/photo-booth-rental-leeds" }
                 ].map((city, i) => (
                   <Link key={i} href={city.href} className="bg-[#0a0a0a] border border-white/10 p-6 rounded-2xl group hover:border-brand-neon/30 transition-all cursor-pointer">
                     <MapPin className="w-6 h-6 text-brand-neon mb-3" />

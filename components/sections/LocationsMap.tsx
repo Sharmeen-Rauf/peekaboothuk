@@ -25,19 +25,19 @@ export default function LocationsMap() {
           className="text-center flex flex-col items-center"
         >
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-8 tracking-tight max-w-4xl leading-tight drop-shadow-2xl">
-            Premium Photo Booth Rentals <br className="hidden md:block" /> Across Pakistan
+            Premium Photo Booth Rentals <br className="hidden md:block" /> Across the United Kingdom
           </h2>
           
           <div className="space-y-6 max-w-4xl mx-auto">
             <p className="text-foreground/90 font-medium text-[11px] md:text-sm leading-loose md:leading-relaxed tracking-wide drop-shadow-md">
-              Photo Booth Rental For Wedding <span className="text-brand-neon mx-1">|</span> Corporate Event <span className="text-brand-neon mx-1">|</span> Birthday <span className="text-brand-neon mx-1">|</span> Mehndi <span className="text-brand-neon mx-1">|</span> Walima <span className="text-brand-neon mx-1">|</span> Graduation <span className="text-brand-neon mx-1">|</span> Brand Activation <span className="text-brand-neon mx-1">|</span> University Events <span className="text-brand-neon mx-1">|</span> &amp; Much More
+              Photo Booth Rental For Wedding <span className="text-brand-neon mx-1">|</span> Corporate Event <span className="text-brand-neon mx-1">|</span> Birthday <span className="text-brand-neon mx-1">|</span> Christmas Party <span className="text-brand-neon mx-1">|</span> Prom &amp; Graduation <span className="text-brand-neon mx-1">|</span> Brand Activation <span className="text-brand-neon mx-1">|</span> University Event <span className="text-brand-neon mx-1">|</span> Gala Dinner <span className="text-brand-neon mx-1">|</span> &amp; Much More
             </p>
             
             <p className="text-foreground/50 text-xs md:text-sm leading-loose md:leading-relaxed max-w-3xl mx-auto font-medium">
-              <Link href="/photo-booth-rental-karachi" className="hover:text-brand-neon transition-colors">Photo Booth Rental Karachi</Link> <span className="text-brand-neon mx-1">|</span> 
-              <Link href="/lahore-photo-booth-rental" className="hover:text-brand-neon transition-colors">Photo Booth Rental Lahore</Link> <span className="text-brand-neon mx-1">|</span> 
-              <Link href="/islamabad-photo-booth-rental" className="hover:text-brand-neon transition-colors">Photo Booth Rental Islamabad</Link> <span className="text-brand-neon mx-1">|</span> 
-              <Link href="/photo-booth-rental-multan" className="hover:text-brand-neon transition-colors">Photo Booth Rental Multan</Link>
+              <Link href="/photo-booth-rental-london" className="hover:text-brand-neon transition-colors">Photo Booth Rental London</Link> <span className="text-brand-neon mx-1">|</span> 
+              <Link href="/photo-booth-rental-birmingham" className="hover:text-brand-neon transition-colors">Photo Booth Rental Birmingham</Link> <span className="text-brand-neon mx-1">|</span> 
+              <Link href="/photo-booth-rental-manchester" className="hover:text-brand-neon transition-colors">Photo Booth Rental Manchester</Link> <span className="text-brand-neon mx-1">|</span> 
+              <Link href="/photo-booth-rental-leeds" className="hover:text-brand-neon transition-colors">Photo Booth Rental Leeds</Link>
             </p>
           </div>
         </motion.div>

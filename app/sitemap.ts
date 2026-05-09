@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 
-const DOMAIN = 'https://peekaboothpk.com';
+const DOMAIN = 'https://peekaboothuk.com';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
@@ -24,10 +24,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/blogs',
     '/faqs',
     '/locations',
-    '/photo-booth-rental-karachi',
-    '/photo-booth-rental-lahore',
-    '/photo-booth-rental-islamabad',
-    '/photo-booth-rental-multan',
+    '/photo-booth-rental-london',
+    '/photo-booth-rental-birmingham',
+    '/photo-booth-rental-manchester',
+    '/photo-booth-rental-leeds',
     '/terms-and-conditions',
     '/privacy-policy',
   ];

@@ -11,28 +11,28 @@ import { LocalBusinessSchema } from "@/components/seo/Schema";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://peekaboothpk.com'),
-  title: "Pakistan's #1 Photo Booth Rental | Peek-A-Booth PK",
-  description: "Elevate your events with our high-end, immersive photo booth experiences. Serving luxury weddings, corporate events, and exclusive parties in Pakistan (Karachi, Lahore, Islamabad, Multan).",
-  keywords: ["photo booth rental pakistan", "360 photo booth", "vogue magazine booth", "wedding photo booth karachi", "corporate event photo booth lahore"],
+  metadataBase: new URL('https://peekaboothuk.com'),
+  title: "UK's #1 Photo Booth Rental | Peek-A-Booth UK",
+  description: "Elevate your events with our high-end, immersive photo booth experiences. Serving luxury weddings, corporate events, and exclusive parties in the UK (London, Birmingham, Manchester, Leeds).",
+  keywords: ["photo booth rental uk", "360 photo booth", "vogue magazine booth", "wedding photo booth london", "corporate event photo booth manchester"],
   openGraph: {
     type: "website",
-    locale: "en_PK",
-    url: "https://peekaboothpk.com",
-    title: "Pakistan's #1 Photo Booth Rental | Peek-A-Booth PK",
-    description: "Elevate your events with our high-end, immersive photo booth experiences. Serving luxury weddings, corporate events, and exclusive parties in Pakistan.",
-    siteName: "Peekabooth PK",
+    locale: "en_GB",
+    url: "https://peekaboothuk.com",
+    title: "UK's #1 Photo Booth Rental | Peek-A-Booth UK",
+    description: "Elevate your events with our high-end, immersive photo booth experiences. Serving luxury weddings, corporate events, and exclusive parties in the UK.",
+    siteName: "Peekabooth UK",
     images: [{
       url: "/premium-photobooth.png",
       width: 1200,
       height: 630,
-      alt: "Peekabooth PK Photo Booth Setup"
+      alt: "Peekabooth UK Photo Booth Setup"
     }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Open Air Photo Booth Rental in Pakistan | Peek-A-Booth PK",
-    description: "High-end photo booth rentals in Pakistan.",
+    title: "Open Air Photo Booth Rental in the UK | Peek-A-Booth UK",
+    description: "High-end photo booth rentals in the UK.",
     images: ["/premium-photobooth.png"],
   },
   icons: {

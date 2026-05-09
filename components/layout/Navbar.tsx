@@ -50,10 +50,10 @@ const boothDropdown = [
 ];
 
 const locationsDropdown: DropdownItem[] = [
-  { name: "Karachi", href: "/photo-booth-rental-karachi" },
-  { name: "Lahore", href: "/photo-booth-rental-lahore" },
-  { name: "Islamabad", href: "/photo-booth-rental-islamabad" },
-  { name: "Multan", href: "/photo-booth-rental-multan" },
+  { name: "London", href: "/photo-booth-rental-london" },
+  { name: "Birmingham", href: "/photo-booth-rental-birmingham" },
+  { name: "Manchester", href: "/photo-booth-rental-manchester" },
+  { name: "Leeds", href: "/photo-booth-rental-leeds" },
 ];
 
 const navLinks: NavLink[] = [
@@ -133,21 +133,21 @@ export default function Navbar() {
       >
         <div className="container mx-auto px-4 md:px-6 flex justify-between items-center h-full">
           <div className="flex items-center gap-6 text-[11px] md:text-xs text-white/80 font-medium tracking-wide">
-            <a href="tel:+923260760786" className="flex items-center gap-2 hover:text-brand-neon transition-colors" aria-label="Call us at +92 326 0760786">
+            <a href="tel:+447700900077" className="flex items-center gap-2 hover:text-brand-neon transition-colors" aria-label="Call us at +44 7700 900077">
               <Phone size={12} className="text-brand-neon" />
-              +92 326 0760786
+              +44 7700 900077
             </a>
-            <a href="mailto:info@peekaboothpk.com" className="hidden sm:flex items-center gap-2 hover:text-brand-neon transition-colors" aria-label="Email us at info@peekaboothpk.com">
+            <a href="mailto:info@peekaboothuk.com" className="hidden sm:flex items-center gap-2 hover:text-brand-neon transition-colors" aria-label="Email us at info@peekaboothuk.com">
               <Mail size={12} className="text-brand-neon" />
-              info@peekaboothpk.com
+              info@peekaboothuk.com
             </a>
           </div>
           <div className="flex items-center h-full">
             <div className="flex items-center gap-2 mr-4">
-              <a href="https://www.facebook.com/peekaboothpk" target="_blank" rel="noopener noreferrer" className="w-5 h-5 md:w-6 md:h-6 rounded-full bg-brand-neon text-white flex items-center justify-center hover:bg-white hover:text-brand-neon transition-colors" aria-label="Follow us on Facebook">
+              <a href="https://www.facebook.com/peekaboothuk" target="_blank" rel="noopener noreferrer" className="w-5 h-5 md:w-6 md:h-6 rounded-full bg-brand-neon text-white flex items-center justify-center hover:bg-white hover:text-brand-neon transition-colors" aria-label="Follow us on Facebook">
                 <Facebook size={10} className="md:w-3 md:h-3" />
               </a>
-              <a href="https://www.instagram.com/peekaboothpk" target="_blank" rel="noopener noreferrer" className="w-5 h-5 md:w-6 md:h-6 rounded-full bg-brand-neon text-white flex items-center justify-center hover:bg-white hover:text-brand-neon transition-colors" aria-label="Follow us on Instagram">
+              <a href="https://www.instagram.com/peekaboothuk" target="_blank" rel="noopener noreferrer" className="w-5 h-5 md:w-6 md:h-6 rounded-full bg-brand-neon text-white flex items-center justify-center hover:bg-white hover:text-brand-neon transition-colors" aria-label="Follow us on Instagram">
                 <Instagram size={10} className="md:w-3 md:h-3" />
               </a>
               <a href="#" className="w-5 h-5 md:w-6 md:h-6 rounded-full bg-brand-neon text-white flex items-center justify-center hover:bg-white hover:text-brand-neon transition-colors" aria-label="Follow us on Youtube">
@@ -174,10 +174,10 @@ export default function Navbar() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex items-center">
             {/* Logo */}
-            <Link href="/" className="flex items-center hover:scale-105 transition-transform duration-300 mr-12 xl:mr-16 shrink-0" aria-label="Peek-A-Booth PK Home">
+            <Link href="/" className="flex items-center hover:scale-105 transition-transform duration-300 mr-12 xl:mr-16 shrink-0" aria-label="Peek-A-Booth UK Home">
               <Image 
                 src="/1.png" 
-                alt="Peek-A-Booth PK Logo" 
+                alt="Peek-A-Booth UK Logo" 
                 width={300}
                 height={106}
                 className="h-9 md:h-12 lg:h-14 w-auto object-contain transition-all duration-300"
@@ -402,15 +402,15 @@ export default function Navbar() {
           )}
           <div className="flex flex-col text-center leading-tight">
             <span className="text-sm font-medium text-white/60 mb-2 uppercase tracking-widest">Call Us Today</span>
-            <a href="tel:+923260760786" className="text-brand-neon font-bold text-2xl tracking-wide">
-              +92 326 0760786
+            <a href="tel:+447700900077" className="text-brand-neon font-bold text-2xl tracking-wide">
+              +44 7700 900077
             </a>
           </div>
           <div className="flex items-center gap-4 mt-4">
-             <a href="https://www.facebook.com/peekaboothpk" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/5 text-white flex items-center justify-center hover:bg-brand-neon hover:text-white transition-colors" aria-label="Facebook">
+             <a href="https://www.facebook.com/peekaboothuk" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/5 text-white flex items-center justify-center hover:bg-brand-neon hover:text-white transition-colors" aria-label="Facebook">
                <Facebook size={18} />
              </a>
-             <a href="https://www.instagram.com/peekaboothpk" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/5 text-white flex items-center justify-center hover:bg-brand-neon hover:text-white transition-colors" aria-label="Instagram">
+             <a href="https://www.instagram.com/peekaboothuk" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/5 text-white flex items-center justify-center hover:bg-brand-neon hover:text-white transition-colors" aria-label="Instagram">
                <Instagram size={18} />
              </a>
              <a href="#" className="w-10 h-10 rounded-full bg-white/5 text-white flex items-center justify-center hover:bg-brand-neon hover:text-white transition-colors" aria-label="Youtube">

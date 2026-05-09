@@ -87,21 +87,21 @@ export default function Contact({ hideHeader = false }: ContactProps) {
                     <div className="w-10 h-10 rounded-full border border-border flex items-center justify-center bg-foreground/5 shrink-0 group-hover:border-brand-neon/50 transition-colors">
                       <Phone className="w-4 h-4 text-foreground group-hover:text-brand-neon transition-colors" />
                     </div>
-                    <span className="text-foreground font-medium text-sm md:text-base tracking-wide">+92 326 0760786</span>
+                    <span className="text-foreground font-medium text-sm md:text-base tracking-wide">+44 20 7946 0192</span>
                   </div>
                   
                   <div className="flex items-center gap-4 group">
                     <div className="w-10 h-10 rounded-full border border-border flex items-center justify-center bg-foreground/5 shrink-0 group-hover:border-brand-neon/50 transition-colors">
                       <Mail className="w-4 h-4 text-foreground group-hover:text-brand-neon transition-colors" />
                     </div>
-                    <span className="text-foreground font-medium text-sm md:text-base tracking-wide">info@peekaboothpk.com</span>
+                    <span className="text-foreground font-medium text-sm md:text-base tracking-wide">info@peekaboothuk.com</span>
                   </div>
                   
                   <div className="flex items-center gap-4 group">
                     <div className="w-10 h-10 rounded-full border border-border flex items-center justify-center bg-foreground/5 shrink-0 group-hover:border-brand-neon/50 transition-colors">
                       <MapPin className="w-4 h-4 text-foreground group-hover:text-brand-neon transition-colors" />
                     </div>
-                    <span className="text-foreground font-medium text-sm md:text-base tracking-wide">Block-6, Block 6 PECHS, Karachi, Pakistan, Karachi, 75050</span>
+                    <span className="text-foreground font-medium text-sm md:text-base tracking-wide">London, United Kingdom</span>
                   </div>
                 </div>
               </div>
@@ -188,10 +188,10 @@ export default function Contact({ hideHeader = false }: ContactProps) {
                     className="w-full bg-transparent border-b border-border px-0 py-3 text-foreground focus:text-foreground focus:outline-none focus:border-brand-neon transition-colors appearance-none cursor-pointer text-sm"
                   >
                     <option value="" disabled hidden>City</option>
-                    <option value="Karachi" className="bg-card text-foreground">Karachi</option>
-                    <option value="Lahore" className="bg-card text-foreground">Lahore</option>
-                    <option value="Islamabad" className="bg-card text-foreground">Islamabad</option>
-                    <option value="Multan" className="bg-card text-foreground">Multan</option>
+                    <option value="London" className="bg-card text-foreground">London</option>
+                    <option value="Birmingham" className="bg-card text-foreground">Birmingham</option>
+                    <option value="Manchester" className="bg-card text-foreground">Manchester</option>
+                    <option value="Leeds" className="bg-card text-foreground">Leeds</option>
                     <option value="Other" className="bg-card text-foreground">Other</option>
                   </select>
                 </div>

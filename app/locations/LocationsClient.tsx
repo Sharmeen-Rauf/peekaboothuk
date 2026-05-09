@@ -8,36 +8,36 @@ import { ArrowRight, MapPin, Sparkles, Globe } from "lucide-react";
 
 const cities = [
   {
-    name: "Karachi",
-    slug: "karachi",
-    tagline: "Pakistan's Largest City",
-    desc: "Peek-A-Booth PK serves Karachi's diverse event scene — from grand wedding receptions in Defence and Clifton to corporate events and private parties across the city. Karachi is our flagship market, and we deliver our best photo booth experiences here.",
-    image: "/karachi.png",
-    areas: "DHA, Clifton, KDA, Gulshan, North Nazimabad & more."
+    name: "London",
+    slug: "london",
+    tagline: "The Capital Hub",
+    desc: "Peek-A-Booth UK serves London's world-class event scene — from grand wedding receptions in Westminster and Mayfair to corporate events in the City and exclusive private parties in Chelsea. As our flagship market, London events enjoy our most sophisticated photo experience offerings.",
+    image: "/london.png",
+    areas: "Westminster, Mayfair, Chelsea, Kensington, Soho, Shoreditch & more."
   },
   {
-    name: "Lahore",
-    slug: "lahore",
-    tagline: "The City of Culture",
-    desc: "Lahore is famous for its grand celebrations, lively weddings, and vibrant events — and Peek-A-Booth PK is the city's go-to photo booth company. From Model Town and Gulberg to DHA and Bahria Town, we cover all areas of Lahore.",
-    image: "/lahore.png",
-    areas: "DHA, Gulberg, Model Town, Bahria Town, Johar Town & more."
+    name: "Birmingham",
+    slug: "birmingham",
+    tagline: "The Heart of the Midlands",
+    desc: "Birmingham is famous for its grand celebrations, lively weddings, and vibrant corporate events — and Peek-A-Booth UK is the Midlands' go-to photo booth company. From Solihull and Edgbaston to Sutton Coldfield, we deliver state-of-the-art interactive photo experiences.",
+    image: "/birmingham.png",
+    areas: "Solihull, Edgbaston, Sutton Coldfield, Jewellery Quarter, Mailbox & more."
   },
   {
-    name: "Islamabad",
-    slug: "islamabad",
-    tagline: "The Capital City",
-    desc: "For corporate events, government functions, private parties, and weddings in Pakistan's capital — Peek-A-Booth PK delivers the premium photo booth experience Islamabad's discerning clients expect. We serve all sectors and surrounding areas.",
-    image: "/isamabad.png",
-    areas: "E, F, G, H Sectors, Bahria Town, DHA Islamabad & more."
+    name: "Manchester",
+    slug: "manchester",
+    tagline: "The Capital of Northern Style",
+    desc: "From creative product launches in Spinningfields to luxury weddings across Cheshire, Peek-A-Booth UK brings premium, high-contrast visual photo booths to Greater Manchester. We deliver outstanding, professional interactive experiences.",
+    image: "/manchester.png",
+    areas: "Deansgate, Spinningfields, Didsbury, Altrincham, Salford Quays, Chorlton & more."
   },
   {
-    name: "Multan",
-    slug: "multan",
-    tagline: "The City of Saints",
-    desc: "Peek-A-Booth PK is proud to bring premium photo booth rentals to Multan. Whether it's a traditional wedding, a family celebration, or a corporate event in the City of Saints — we're here to make it unforgettable.",
-    image: "/multan.png",
-    areas: "Bosan Road, Gulgasht, DHA Multan, Cantt & more."
+    name: "Leeds",
+    slug: "leeds",
+    tagline: "The Pride of Yorkshire",
+    desc: "Peek-A-Booth UK is proud to bring premium photo booth rentals to Leeds. Whether it's a beautiful wedding in Roundhay, a university graduation ball in Headingley, or a corporate activation in Leeds City Centre — we are here to make your event unforgettable.",
+    image: "/leeds.png",
+    areas: "Leeds City Centre, Headingley, Roundhay, Chapel Allerton, Horsforth & more."
   }
 ];
 
@@ -47,7 +47,7 @@ export default function LocationsClient() {
       {/* ━━ HERO SECTION ━━ */}
       <section className="relative h-[85vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <Image src="/location-hero.png" alt="Photo Booth Rental Network Pakistan" fill priority className="object-cover opacity-30" />
+          <Image src="/location-hero.png" alt="Photo Booth Rental Network UK" fill priority className="object-cover opacity-30" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-background" />
         </div>
 
@@ -73,7 +73,7 @@ export default function LocationsClient() {
             className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-[1.1]"
           >
             Photo Booth Rental <br className="hidden md:block" />
-            Across <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">Pakistan</span>
+            Across the <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-glow to-brand-neon">United Kingdom</span>
           </motion.h1>
 
           <motion.p
@@ -82,7 +82,7 @@ export default function LocationsClient() {
             transition={{ duration: 1.2, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="text-base md:text-lg text-foreground/80 mb-10 max-w-3xl mx-auto font-light leading-relaxed"
           >
-            Peek-A-Booth PK is proud to offer Pakistan&apos;s most trusted photo booth rental services across multiple cities. Karachi, Lahore, Islamabad, or Multan — we bring premium photo booth experiences directly to your event.
+            Peek-A-Booth UK is proud to offer the UK&apos;s most trusted premium photo booth rental services. Across London, Birmingham, Manchester, or Leeds — we bring high-fidelity interactive photo experiences directly to your event.
           </motion.p>
 
           <motion.div
@@ -155,10 +155,10 @@ export default function LocationsClient() {
                   </div>
 
                   <Link 
-                    href={city.name === "Karachi" ? "/photo-booth-rental-karachi" : `/get-a-quote?city=${city.slug}`}
+                    href={`/photo-booth-rental-${city.slug}`}
                     className="inline-flex items-center gap-3 text-brand-neon font-bold tracking-widest uppercase text-sm group"
                   >
-                    {city.name === "Karachi" ? "Explore Karachi Services" : `Book Photo Booth in ${city.name}`} <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform" />
+                    Explore {city.name} Services <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform" />
                   </Link>
                 </div>
               </motion.div>
@@ -180,7 +180,7 @@ export default function LocationsClient() {
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-neon via-brand-glow to-white">Network</span>
                 </h2>
                 <p className="text-white/50 text-xl leading-relaxed max-w-xl font-light">
-                  Strategically positioned across Pakistan's major urban hubs. Our premium logistics ensure every booth arrives in pristine condition.
+                  Strategically positioned across the UK&apos;s major urban hubs. Our premium logistics ensure every booth arrives in pristine condition.
                 </p>
               </div>
 
@@ -217,7 +217,7 @@ export default function LocationsClient() {
                   >
                     <Image 
                       src="/Gemini_Generated_Image_xnzea2xnzea2xnze.png" 
-                      alt="Pakistan Service Map" 
+                      alt="UK Service Map" 
                       fill
                       className="object-contain opacity-70 group-hover:opacity-90 transition-opacity duration-700"
                       style={{ 
@@ -226,12 +226,12 @@ export default function LocationsClient() {
                       }}
                     />
                     
-                    {/* Interactive City Markers */}
+                    {/* Interactive City Markers for the UK map */}
                     {[
-                      { name: "Islamabad", top: "22%", left: "68%", delay: 0 },
-                      { name: "Lahore", top: "35%", left: "75%", delay: 0.5 },
-                      { name: "Multan", top: "45%", left: "55%", delay: 1 },
-                      { name: "Karachi", top: "82%", left: "32%", delay: 1.5 },
+                      { name: "Leeds", top: "45%", left: "55%", delay: 1 },
+                      { name: "Manchester", top: "52%", left: "51%", delay: 0.5 },
+                      { name: "Birmingham", top: "62%", left: "52%", delay: 0 },
+                      { name: "London", top: "78%", left: "68%", delay: 1.5 },
                     ].map((city) => (
                       <motion.div 
                         key={city.name}
@@ -305,7 +305,7 @@ export default function LocationsClient() {
                  </h2>
                  
                  <p className="text-white/50 text-lg md:text-2xl max-w-2xl mx-auto leading-relaxed font-light">
-                   Our premium service knows no boundaries. We are constantly expanding across Pakistan, and our team is ready to travel for high-end events in any city.
+                   Our premium service knows no boundaries. We are constantly expanding across the United Kingdom, and our team is ready to travel for high-end events in any region.
                  </p>
                  
                  <div className="pt-10 flex flex-col sm:flex-row items-center justify-center gap-6">
@@ -314,7 +314,7 @@ export default function LocationsClient() {
                       <div className="absolute inset-0 rounded-full border-2 border-white scale-100 group-hover:scale-110 opacity-100 group-hover:opacity-0 transition-all duration-500" />
                     </Link>
                     
-                    <Link href="tel:+923260760786" className="text-white/40 hover:text-white transition-all font-bold tracking-widest uppercase text-[10px] flex items-center gap-3 group">
+                    <Link href="tel:+447700900077" className="text-white/40 hover:text-white transition-all font-bold tracking-widest uppercase text-[10px] flex items-center gap-3 group">
                        Call Dispatch <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform text-brand-neon" />
                     </Link>
                  </div>
